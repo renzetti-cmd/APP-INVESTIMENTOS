@@ -1,0 +1,14 @@
+{
+  "name": "App de investimentos",
+  "short_name": "Investimentos",
+  "description": "Simulador, carteira, metas e taxas do Banco Central.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e9eaec",
+  "theme_color": "#0b0b0c",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

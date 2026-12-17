@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>App de investimentos</title>
+<meta name="claude:search" content="App de investimentos pessoal com cinco partes: simulador que compara poupança, CDB, LCI/LCA, Tesouro, ações, fundos imobiliários e bolsa americana; carteira para registrar aplicações e estimar o valor líquido de hoje; metas com o aporte mensal necessário; taxas Selic, CDI e IPCA do Banco Central; e explicações sobre cada investimento. Visual de instrumento de precisão em alumínio, preto e laranja.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e9eaec;--card:#f6f6f7;--ink:#0b0b0c;--mute:#5c6068;--line:#cfd1d5;--acc:#ff4f00;--ok:#0d9488}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#141517;--card:#1d1f22;--ink:#eceef0;--mute:#9aa0a8;--line:#2e3136}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#141517;--card:#1d1f22;--ink:#eceef0;--mute:#9aa0a8;--line:#2e3136}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;line-height:1.1;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.panel>h2{font-size:20px;margin-bottom:12px}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.err{color:var(--acc);font-size:14px}
+button,select,input{font:16px Geist,system-ui,sans-serif;color:var(--ink)}
+input:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn{min-height:44px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 16px;cursor:pointer;font-weight:500}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:#0b0b0c;color:#eceef0;padding-top:18px}
+@media(min-width:700px){header{position:sticky;top:0;z-index:5}}
+.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.logo{font-size:20px;font-weight:700;display:flex;align-items:center;gap:10px}
+.logo i{width:22px;height:22px;border-radius:6px;background:var(--acc);display:inline-block}
+.taxas{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#b5bac2;align-items:center}
+.taxas b{color:#fff;font-weight:500}
+.taxas button{background:none;border:1px solid #3a3d42;color:#eceef0;border-radius:99px;font-size:13px;padding:4px 12px;min-height:32px;cursor:pointer}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:14px;scrollbar-width:none}
+nav a{flex:none;color:#b5bac2;text-decoration:none;padding:10px 14px 12px;border-bottom:3px solid transparent;font-weight:500;min-height:44px}
+nav a[aria-current=page]{color:#fff;border-color:var(--acc)}
+</style>
+<header><div class="wrap">
+<div class="hd">
+<div class="logo"><i></i>Investimentos</div>
+<div class="taxas"><span>Selic <b id="tSelic">–</b></span><span>CDI <b id="tCdi">–</b></span><span>IPCA 12m <b id="tIpca">–</b></span><span id="tFonte"></span><button id="tAtual" type="button">Atualizar</button></div>
+</div>
+<nav aria-label="Seções">
+<a href="#simulador">Simulador</a><a href="#carteira">Minha carteira</a><a href="#metas">Metas</a><a href="#aprender">Aprender</a>
+</nav>
+</div></header>
+<p class="wrap note" id="tMsg" role="status" hidden></p>
+
+<!-- ===================== SIMULADOR ===================== -->
+<style>
+.intro{padding-top:22px}
+.intro h1{font-size:clamp(28px,4.5vw,44px)}
+.intro p{color:var(--mute);max-width:62ch;margin:8px 0 0}
+.grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:20px;padding-block:20px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-size:14px;color:var(--mute);margin:14px 0 6px}
+.money{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.money span{padding:0 10px;color:var(--mute)}
+.money input{width:100%;border:0;background:transparent;padding:11px 10px 11px 0;min-height:44px}
+input[type=range]{width:100%;accent-color:var(--acc);min-height:32px}
+.big{font-size:28px;font-weight:500;color:var(--ink)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg button,.chip{font-size:14px;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:10px;cursor:pointer;padding:6px 8px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;align-items:center;gap:8px;text-align:start}
+.chip i{width:12px;height:12px;border-radius:50%;flex:none;border:2px solid currentColor}
+.chip[aria-pressed=true]{border-color:var(--ink);font-weight:500}
+.chip[aria-pressed=true] i{background:var(--c);border-color:var(--c)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pair input,.fld{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px;background:var(--bg)}
+.res{display:grid;gap:20px;align-content:start}
+.chartbox{position:relative;width:100%;height:300px}
+.chart{position:absolute;inset:0;width:100%;height:100%;display:block}
+.chart text{font:12px Geist,sans-serif;fill:var(--mute)}
+.chart .g{stroke:var(--line)}.chart .i{stroke:var(--mute)}
+.inv{font-size:15px;color:var(--mute);margin:0 0 10px}
+.inv b{color:var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.nm{display:flex;align-items:center;gap:8px;font-weight:500}
+.nm i{width:12px;height:12px;border-radius:50%;flex:none}
+.val{font-weight:700;font-size:18px;text-align:end}
+.bar{grid-column:1/-1;height:10px;background:var(--bg);border-radius:6px;overflow:hidden}
+.bar div{height:100%;border-radius:6px}
+.meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)}
+.meta b{color:var(--ink);font-weight:500}
+.top{color:var(--acc)}
+</style>
+<section id="v-simulador" class="view" aria-label="Simulador">
+<div class="wrap intro">
+<h1>Quanto o seu dinheiro viraria em cada investimento?</h1>
+<p>Escolha o valor, o prazo e o que quer comparar. O resultado já desconta o imposto de renda.</p>
+</div>
+<div class="wrap grid">
+<div class="panel">
+<h2>Sua simulação</h2>
+<label for="ini">Valor inicial</label>
+<div class="money"><span>R$</span><input id="ini" type="number" inputmode="decimal" min="0" step="any" value="10000"></div>
+<label for="mes">Aporte todo mês</label>
+<div class="money"><span>R$</span><input id="mes" type="number" inputmode="decimal" min="0" step="any" value="500"></div>
+<label for="anos">Prazo: <b id="anosTxt" class="big"></b></label>
+<input id="anos" type="range" min="1" max="30" value="5">
+<label>Cenário para bolsa e fundos imobiliários</label>
+<div class="seg" id="cen"><button type="button" data-c="0">Pessimista</button><button type="button" data-c="1">Moderado</button><button type="button" data-c="2">Otimista</button></div>
+<p class="note">Renda variável não tem rendimento garantido. Os cenários são hipóteses para estudo, não previsões.</p>
+<label>O que comparar (toque para ligar ou desligar)</label>
+<div class="chips" id="chips"></div>
+<div class="pair" style="margin-top:6px">
+<div><label for="cdi">CDI ao ano (%)</label><input id="cdi" type="number" inputmode="decimal" step="0.05"></div>
+<div><label for="ipca">IPCA 12 meses (%)</label><input id="ipca" type="number" inputmode="decimal" step="0.05"></div>
+</div>
+<p class="note">Esses números vêm do Banco Central pelo botão Atualizar, lá em cima. Você também pode digitar outros para testar.</p>
+</div>
+<div class="res">
+<div class="panel">
+<h2>Evolução do patrimônio</h2>
+<div class="chartbox" id="box"><svg class="chart" id="chart" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gráfico da evolução de cada investimento ao longo do prazo"></svg></div>
+<p class="err" id="err" hidden></p>
+<p class="note">Valores líquidos: quanto você teria se resgatasse naquele mês, já descontado o IR. A linha tracejada é o que você colocou do bolso.</p>
+</div>
+<div class="panel">
+<h2>Ranking no fim do prazo</h2>
+<p class="inv" id="inv"></p>
+<div id="rank"></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===================== CARTEIRA ===================== -->
+<style>
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;padding-top:20px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi span{font-size:13px;color:var(--mute);display:block}
+.kpi b{font-size:clamp(22px,3vw,30px);font-weight:500;display:block;line-height:1.2}
+.kpi small{font-size:13px;color:var(--mute)}
+.kpi.hi b{color:var(--acc)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:20px;padding-block:20px}
+@media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.alloc .r{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px;padding:5px 0}
+.alloc .t{height:12px;background:var(--bg);border-radius:6px;overflow:hidden}
+.alloc b{text-align:end}
+.alloc .t div{height:100%;background:var(--acc);border-radius:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:start;font-weight:500;color:var(--mute);font-size:13px;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:end;white-space:nowrap}
+.pos{font-weight:500}.pos small{display:block;color:var(--mute);font-weight:400}
+.acts{display:flex;gap:6px;justify-content:flex-end}
+.acts button{background:none;border:1px solid var(--line);border-radius:8px;min-height:36px;padding:4px 10px;cursor:pointer;font-size:13px}
+.up{color:var(--ok)}.down{color:var(--acc)}
+.empty{text-align:center;padding:30px 10px;color:var(--mute)}
+.formrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+.formrow>div{grid-column:span 1}.formrow>.full{grid-column:1/-1}
+.fbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+details.bk{margin-top:16px;font-size:14px}
+details.bk summary{cursor:pointer;color:var(--mute);min-height:32px}
+details.bk textarea{width:100%;min-height:90px;font:13px ui-monospace,monospace;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#0b0b0c;color:#fff;padding:10px 12px 10px 16px;border-radius:12px;display:flex;gap:12px;align-items:center;z-index:9;max-width:calc(100% - 24px);font-size:14px}
+.toast button{background:var(--acc);border:0;color:#fff;border-radius:8px;min-height:36px;padding:4px 12px;cursor:pointer;font-weight:500}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}.stack .acts{justify-content:flex-start}}
+</style>
+<section id="v-carteira" class="view" aria-label="Minha carteira" hidden>
+<div class="wrap intro">
+<h1>Minha carteira</h1>
+<p>Registre o que você já aplicou. O app estima quanto cada aplicação vale hoje e quanto sobraria se você resgatasse, depois do IR.</p>
+</div>
+<div class="wrap kpis" id="kpis"></div>
+<div class="wrap cgrid">
+<div class="panel">
+<h2>Aplicações</h2>
+<div id="lista"></div>
+<h2 style="font-size:17px;margin:22px 0 8px">Por tipo</h2>
+<div class="alloc" id="alloc"></div>
+</div>
+<div class="panel">
+<h2 id="fTit">Adicionar aplicação</h2>
+<form id="fCart" autocomplete="off">
+<div class="formrow">
+<div class="full"><label for="cNome">Nome</label><input class="fld" id="cNome" required placeholder="Ex.: CDB Banco X 2028"></div>
+<div><label for="cTipo">Tipo</label><select class="fld" id="cTipo"></select></div>
+<div><label for="cModo">Rendimento</label><select class="fld" id="cModo">
+<option value="cdi">% do CDI</option><option value="pre">Prefixado (% a.a.)</option><option value="ipca">IPCA + %</option><option value="poup">Regra da poupança</option><option value="manual">Informo o valor atual</option></select></div>
+<div><label for="cValor">Valor aplicado (R$)</label><input class="fld" id="cValor" type="number" inputmode="decimal" min="0" step="any" required></div>
+<div><label for="cData">Data da aplicação</label><input class="fld" id="cData" type="date" required></div>
+<div id="wTaxa"><label for="cTaxa" id="lTaxa">Taxa</label><input class="fld" id="cTaxa" type="number" inputmode="decimal" step="0.01"></div>
+<div id="wAtual"><label for="cAtual">Valor atual (R$)</label><input class="fld" id="cAtual" type="number" inputmode="decimal" min="0" step="any"></div>
+</div>
+<div class="fbtns"><button class="btn" type="submit" id="fOk">Adicionar</button><button class="btn ghost" type="button" id="fCancel" hidden>Cancelar edição</button></div>
+</form>
+<p class="note">Renda fixa: o valor de hoje é estimado com as taxas atuais e dias corridos, sem IOF (cobrado só nos primeiros 30 dias) nem taxas. Ações, fundos imobiliários e exterior: você informa o valor atual que aparece na corretora.</p>
+<details class="bk"><summary>Backup da carteira e das metas</summary>
+<p class="note">Os dados ficam só neste aparelho e neste navegador. Copie o backup para guardar ou levar para outro aparelho.</p>
+<div class="fbtns"><button class="btn ghost" type="button" id="bkCopy">Copiar backup</button></div>
+<label for="bkTxt">Colar backup para importar</label>
+<textarea id="bkTxt" spellcheck="false"></textarea>
+<div class="fbtns"><button class="btn ghost" type="button" id="bkImp">Importar</button></div>
+<p class="note" id="bkMsg" role="status"></p>
+</details>
+</div>
+</div>
+</section>
+
+<!-- ===================== METAS ===================== -->
+<style>
+.mlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:8px}
+.mcard h3{font-size:18px}
+.mcard .pm{font-size:clamp(24px,3vw,30px);font-weight:500;color:var(--acc);line-height:1.1}
+.mcard .pm small{display:block;font-size:13px;color:var(--mute);font-weight:400}
+.prog{height:12px;background:var(--bg);border-radius:6px;overflow:hidden}
+.prog div{height:100%;background:var(--ok);border-radius:6px}
+.mcard .meta{font-size:13px}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink);margin-top:14px;min-height:44px}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+</style>
+<section id="v-metas" class="view" aria-label="Metas" hidden>
+<div class="wrap intro">
+<h1>Quanto guardar por mês para chegar lá?</h1>
+<p>Diga quanto quer juntar e até quando. O app calcula o aporte mensal, contando com o rendimento.</p>
+</div>
+<div class="wrap cgrid">
+<div><div class="mlist" id="mlist"></div></div>
+<div class="panel">
+<h2 id="mTit">Nova meta</h2>
+<form id="fMeta" autocomplete="off">
+<div class="formrow">
+<div class="full"><label for="mNome">Nome da meta</label><input class="fld" id="mNome" required placeholder="Ex.: Reserva de emergência"></div>
+<div><label for="mAlvo">Quero juntar (R$)</label><input class="fld" id="mAlvo" type="number" inputmode="decimal" min="0.01" step="any" required></div>
+<div><label for="mData">Até</label><input class="fld" id="mData" type="date" required></div>
+<div><label for="mIni">Já tenho (R$)</label><input class="fld" id="mIni" type="number" inputmode="decimal" min="0" step="any" value="0"></div>
+<div><label for="mTaxa">Rendimento líquido (% a.a.)</label><input class="fld" id="mTaxa" type="number" inputmode="decimal" step="0.1"></div>
+<div class="full"><label class="chk"><input type="checkbox" id="mCart"> Usar o total líquido da minha carteira como o que já tenho</label></div>
+</div>
+<div class="fbtns"><button class="btn" type="submit" id="mOk">Criar meta</button><button class="btn ghost" type="button" id="mCancel" hidden>Cancelar edição</button></div>
+</form>
+<p class="note">O rendimento já vem sugerido como 85% do CDI, perto do que um CDB de 100% do CDI entrega depois do IR no prazo longo. Mude se for investir em outra coisa.</p>
+</div>
+</div>
+</section>
+
+<!-- ===================== APRENDER ===================== -->
+<style>
+.lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;padding-block:20px}
+.lcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.lcard h3{font-size:18px;display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.lcard h3 i{width:12px;height:12px;border-radius:50%;flex:none}
+.lcard p{margin:0 0 10px;font-size:15px}
+.lcard dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0;font-size:14px}
+.lcard dt{color:var(--mute)}.lcard dd{margin:0}
+.glos{background:#0b0b0c;color:#eceef0;padding:26px 0 34px}
+.glos h2{font-size:clamp(24px,3.5vw,32px);margin-bottom:14px}
+.glos dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin:0}
+.glos dt{color:var(--acc);font-weight:500}.glos dd{margin:2px 0 0;color:#c4c8ce;font-size:15px}
+.small{font-size:13px;color:#9aa0a8;margin-top:22px;max-width:90ch}
+</style>
+<section id="v-aprender" class="view" aria-label="Aprender" hidden>
+<div class="wrap intro">
+<h1>O que é cada investimento, em poucas linhas</h1>
+<p>Como rende, quanto paga de imposto, quando dá para sacar e qual o risco.</p>
+</div>
+<div class="wrap lgrid" id="learn"></div>
+<div class="glos"><div class="wrap">
+<h2>Palavras que aparecem o tempo todo</h2>
+<dl id="glos"></dl>
+<p class="small">Conteúdo educativo e simplificado, não é recomendação de investimento. Regras de imposto mudam: confira sempre a regra vigente antes de investir. A cobrança de IR sobre LCI e LCA emitidas a partir de 2027 ainda aguardava sanção em dezembro de 2026 e não está incluída nas contas.</p>
+</div></div>
+</section>
+
+<div class="toast" id="toast" role="status" hidden><span id="toastTxt"></span><button type="button" id="toastBtn">Desfazer</button></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>(isFinite(v)?v:0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const brl2=v=>(isFinite(v)?v:0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const pct=(v,d=2)=>(isFinite(v)?v:0).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})+'%';
+const hoje=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const pd=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const dias=(a,b)=>Math.round((b-a)/864e5);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const reg=d=>d<=180?.225:d<=360?.2:d<=720?.175:.15; // IR regressivo por dias
+
+// ---------- estado (salvo no aparelho) ----------
+const KEY='appinv.v1';
+const DEF={taxas:{selic:13.75,cdi:13.65,ipca:4.5,fonte:'manual',data:'09/12/2026',ts:0},cart:[],metas:[],sim:{cen:1,off:['tsel','tipca','sp']}};
+let S;
+try{S=Object.assign(structuredClone(DEF),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=structuredClone(DEF)}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+// ---------- taxas do Banco Central ----------
+function showTaxas(){
+ $('tSelic').textContent=pct(S.taxas.selic);$('tCdi').textContent=pct(S.taxas.cdi);$('tIpca').textContent=pct(S.taxas.ipca);
+ $('tFonte').textContent=S.taxas.fonte==='bcb'?`Banco Central, ${S.taxas.data}`:`valores de ${S.taxas.data}`;
+ if(document.activeElement!==$('cdi'))$('cdi').value=S.taxas.cdi;
+ if(document.activeElement!==$('ipca'))$('ipca').value=S.taxas.ipca;
+}
+function msg(t){const m=$('tMsg');m.textContent=t;m.hidden=!t;clearTimeout(msg.t);if(t)msg.t=setTimeout(()=>m.hidden=true,7000)}
+async function atualizar(manual){
+ const b=$('tAtual');b.disabled=true;b.textContent='Buscando…';
+ const serie=async n=>{const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),8000);
+  try{const r=await fetch(`https://api.bcb.gov.br/dados/serie/bcdata.sgs.${n}/dados/ultimos/1?formato=json`,{signal:ctl.signal});
+   if(!r.ok)throw new Error(r.status);const j=await r.json();const v=parseFloat(String(j[0].valor).replace(',','.'));if(!isFinite(v))throw new Error('valor');return{v,d:j[0].data}}finally{clearTimeout(to)}};
+ try{
+  // 432 = meta Selic; 4389 = CDI anualizado (base 252); 13522 = IPCA acumulado 12 meses
+  const[s,c,i]=await Promise.all([serie(432),serie(4389),serie(13522)]);
+  S.taxas={selic:s.v,cdi:c.v,ipca:i.v,fonte:'bcb',data:s.d,ts:Date.now()};save();showTaxas();renderAll();
+  if(manual)msg('Taxas atualizadas pelo Banco Central.');
+ }catch(e){if(manual)msg('Não consegui falar com o Banco Central agora. Continuo usando os últimos valores; você pode editar o CDI e o IPCA no simulador.')}
+ b.disabled=false;b.textContent='Atualizar';
+}
+$('tAtual').addEventListener('click',()=>atualizar(true));
+const setTx=(k,el)=>$(el).addEventListener('input',()=>{const v=parseFloat($(el).value);if(isFinite(v)){S.taxas[k]=v;S.taxas.fonte='manual';S.taxas.data=hoje().toLocaleDateString('pt-BR');save();showTaxas();renderAll()}});
+setTx('cdi','cdi');setTx('ipca','ipca');
+
+// ---------- SIMULADOR ----------
+const A=[
+ {id:'poup',n:'Poupança',c:'#8a8f98',r:()=>((1.005**12)-1)*100,ir:()=>0,liq:'Imediata',risco:'Muito baixo'},
+ {id:'cdb',n:'CDB 100% do CDI',c:'#ff4f00',r:T=>T.cdi,ir:reg,liq:'Depende do título',risco:'Baixo (FGC)'},
+ {id:'lci',n:'LCI/LCA 90% do CDI',c:'#2563eb',r:T=>T.cdi*.9,ir:()=>0,liq:'Após carência',risco:'Baixo (FGC)'},
+ {id:'tsel',n:'Tesouro Selic',c:'#0d9488',r:T=>T.selic,ir:reg,liq:'D+1',risco:'Muito baixo'},
+ {id:'tipca',n:'Tesouro IPCA+ (IPCA + 7%)',c:'#65a30d',r:T=>((1+T.ipca/100)*1.07-1)*100,ir:reg,liq:'D+1, com oscilação',risco:'Baixo'},
+ {id:'acoes',n:'Ações Brasil (Ibovespa)',c:'#0b0b0c',dark:'#eceef0',r:(T,s)=>[0,12,20][s],ir:()=>.15,liq:'D+2',risco:'Alto'},
+ {id:'fii',n:'Fundos imobiliários',c:'#db2777',r:(T,s)=>[4,11,16][s],ir:()=>0,fii:true,liq:'D+2',risco:'Médio'},
+ {id:'sp',n:'Bolsa americana (S&P 500, em reais)',c:'#7c3aed',r:(T,s)=>[0,10,18][s],ir:()=>.15,liq:'D+2',risco:'Alto (e câmbio)'}
+];
+const FIIVAL=[-6,0,4],FIIDY=[10,11,12];
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+const col=a=>isDark()&&a.dark?a.dark:a.c;
+const on=a=>!S.sim.off.includes(a.id);
+$('chips').innerHTML=A.map(a=>`<button type="button" class="chip" data-id="${a.id}" style="--c:${a.c}"><i></i>${a.n}</button>`).join('');
+
+function sim(a,ini,mes,meses){
+ const cen=S.sim.cen,ra=a.r(S.taxas,cen)/100,rm=(1+ra)**(1/12)-1;
+ let bal=ini,inv=ini;const pts=[ini];
+ for(let m=1;m<=meses;m++){bal=bal*(1+rm)+mes;inv+=mes;
+  const g=Math.max(0,bal-inv);let t;
+  if(a.fii){const val=FIIVAL[cen],tot=FIIDY[cen]+val;t=g*(tot>0&&val>0?val/tot:0)*.2}
+  else t=g*a.ir(m*30);
+  pts.push(bal-t)}
+ return{pts,inv,fim:pts[pts.length-1]};
+}
+function drawSim(){try{drawSim0();$('err').hidden=true}catch(e){$('err').hidden=false;$('err').textContent='Erro ao desenhar o gráfico: '+e.message}}
+function drawSim0(){
+ const ini=+$('ini').value||0,mes=+$('mes').value||0,anos=+$('anos').value,meses=anos*12;
+ $('anosTxt').textContent=anos+(anos>1?' anos':' ano');
+ document.querySelectorAll('#cen button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===S.sim.cen));
+ document.querySelectorAll('#chips .chip').forEach(b=>b.setAttribute('aria-pressed',on(A.find(a=>a.id===b.dataset.id))));
+ const L=A.filter(on).map(a=>({a,...sim(a,ini,mes,meses)}));
+ const inv=ini+mes*meses;
+ $('inv').innerHTML=`Você colocaria <b>${brl(inv)}</b> em ${anos} ${anos>1?'anos':'ano'}.`;
+ const svg=$('chart'),W=Math.round($('box').getBoundingClientRect().width)||320,H=300,p={l:64,r:12,t:12,b:28};
+ const max=Math.max(inv,...L.map(o=>Math.max(...o.pts)))*1.05,min=Math.min(ini,...L.map(o=>Math.min(...o.pts)))*.95;
+ const x=m=>p.l+(W-p.l-p.r)*m/meses,y=v=>p.t+(H-p.t-p.b)*(1-(v-min)/(max-min||1));
+ const fmt=v=>v>=1e6?(v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi':(v/1e3).toLocaleString('pt-BR',{maximumFractionDigits:0})+' mil';
+ let s='';
+ for(let i=0;i<=4;i++){const v=min+(max-min)*i/4;s+=`<line x1="${p.l}" x2="${W-p.r}" y1="${y(v)}" y2="${y(v)}" class="g"/><text x="${p.l-6}" y="${y(v)+4}" text-anchor="end">${fmt(v)}</text>`}
+ const step=Math.max(1,Math.ceil(anos/(W<480?5:10)));
+ for(let a=0;a<=anos;a+=step)s+=`<text x="${x(a*12)}" y="${H-8}" text-anchor="middle">${a}a</text>`;
+ let ip=`M${x(0)},${y(ini)}`;for(let m=1;m<=meses;m++)ip+=`L${x(m).toFixed(1)},${y(ini+mes*m).toFixed(1)}`;
+ s+=`<path d="${ip}" fill="none" class="i" stroke-dasharray="4 4" stroke-width="1.5"/>`;
+ L.forEach(o=>{s+=`<path d="${o.pts.map((v,m)=>(m?'L':'M')+x(m).toFixed(1)+','+y(v).toFixed(1)).join('')}" fill="none" stroke="${col(o.a)}" stroke-width="2.5" stroke-linejoin="round"/>`});
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
+ L.sort((a,b)=>b.fim-a.fim);
+ const top=L.length?L[0].fim:1;
+ $('rank').innerHTML=L.length?L.map((o,i)=>{const g=o.fim-o.inv;return`<div class="row">
+  <div class="nm"><i style="background:${col(o.a)}"></i>${o.a.n}</div><div class="val ${i===0?'top':''}">${brl(o.fim)}</div>
+  <div class="bar"><div style="width:${Math.max(2,o.fim/top*100)}%;background:${col(o.a)}"></div></div>
+  <div class="meta"><span>Ganho líquido <b>${brl(g)}</b></span><span>Taxa usada <b>${pct(o.a.r(S.taxas,S.sim.cen),1)} a.a.</b></span><span>Liquidez <b>${o.a.liq}</b></span><span>Risco <b>${o.a.risco}</b></span></div></div>`}).join(''):'<p class="note">Escolha pelo menos um investimento.</p>';
+}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const id=b.dataset.id;S.sim.off=on({id})?[...S.sim.off,id]:S.sim.off.filter(x=>x!==id);save();drawSim()});
+$('cen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.sim.cen=+b.dataset.c;save();drawSim()});
+['ini','mes','anos'].forEach(i=>$(i).addEventListener('input',drawSim));
+const roSim=new ResizeObserver(()=>{if(!$('v-simulador').hidden)drawSim()});roSim.observe($('box'));
+
+// ---------- CARTEIRA ----------
+const TIPOS=[
+ {k:'poup',n:'Poupança',ir:'isento',modo:'poup'},
+ {k:'cdb',n:'CDB / RDB',ir:'reg',modo:'cdi',taxa:100},
+ {k:'lci',n:'LCI / LCA',ir:'isento',modo:'cdi',taxa:90},
+ {k:'tsel',n:'Tesouro Selic',ir:'reg',modo:'cdi',taxa:100},
+ {k:'tipca',n:'Tesouro IPCA+',ir:'reg',modo:'ipca',taxa:7},
+ {k:'tpre',n:'Tesouro Prefixado',ir:'reg',modo:'pre',taxa:13},
+ {k:'acoes',n:'Ações',ir:'r15',modo:'manual'},
+ {k:'fii',n:'Fundos imobiliários',ir:'fii',modo:'manual'},
+ {k:'ext',n:'Exterior / BDR / ETF',ir:'r15',modo:'manual'},
+ {k:'outro',n:'Outro',ir:'reg',modo:'manual'}
+];
+const tipo=k=>TIPOS.find(t=>t.k===k)||TIPOS[TIPOS.length-1];
+$('cTipo').innerHTML=TIPOS.map(t=>`<option value="${t.k}">${t.n}</option>`).join('');
+function taxaAno(it){const T=S.taxas;
+ switch(it.modo){case'cdi':return T.cdi*(+it.taxa||0)/100;case'pre':return +it.taxa||0;
+  case'ipca':return((1+T.ipca/100)*(1+(+it.taxa||0)/100)-1)*100;case'poup':return((1.005**12)-1)*100;default:return null}}
+function calc(it){
+ const d=Math.max(0,dias(pd(it.data),hoje())),v=+it.valor||0,r=taxaAno(it);
+ const bruto=it.modo==='manual'?(+it.atual||v):v*(1+r/100)**(d/365);
+ const g=Math.max(0,bruto-v),t=tipo(it.tipo).ir;
+ const al=t==='isento'?0:t==='reg'?reg(d):t==='fii'?.2:.15;
+ return{d,v,bruto,ir:g*al,liq:bruto-g*al,al,r};
+}
+function totais(){return S.cart.reduce((a,it)=>{const c=calc(it);a.v+=c.v;a.b+=c.bruto;a.l+=c.liq;return a},{v:0,b:0,l:0})}
+function renderCart(){
+ const T=totais(),g=T.l-T.v;
+ $('kpis').innerHTML=[
+  ['Total aplicado',brl2(T.v),`${S.cart.length} ${S.cart.length===1?'aplicação':'aplicações'}`],
+  ['Valor estimado hoje',brl2(T.b),'antes do IR'],
+  ['Se resgatar hoje',brl2(T.l),'depois do IR estimado','hi'],
+  ['Ganho líquido',brl2(g),T.v?`${g>=0?'+':''}${pct(g/T.v*100)} sobre o aplicado`:'—']
+ ].map(([a,b,c,h])=>`<div class="kpi ${h||''}"><span>${a}</span><b>${b}</b><small>${c}</small></div>`).join('');
+ if(!S.cart.length){$('lista').innerHTML='<p class="empty">Nenhuma aplicação ainda. Use o formulário “Adicionar aplicação” para registrar a primeira.</p>';$('alloc').innerHTML='<p class="note">Aparece quando houver aplicações.</p>';return}
+ const rows=S.cart.map(it=>({it,c:calc(it)})).sort((a,b)=>b.c.liq-a.c.liq);
+ $('lista').innerHTML=`<table class="stack"><thead><tr><th>Aplicação</th><th>Aplicado</th><th>Hoje (líquido)</th><th>Ganho</th><th></th></tr></thead><tbody>${rows.map(({it,c})=>{const g=c.liq-c.v;
+  const rend=it.modo==='manual'?'valor informado':it.modo==='cdi'?`${pct(+it.taxa,0)} do CDI`:it.modo==='pre'?`${pct(+it.taxa)} a.a.`:it.modo==='ipca'?`IPCA + ${pct(+it.taxa)}`:'regra da poupança';
+  return`<tr><td class="pos">${esc(it.nome)}<small>${tipo(it.tipo).n} · ${rend} · ${c.d} dias</small></td><td class="n">${brl2(c.v)}</td><td class="n">${brl2(c.liq)}</td><td class="n ${g>=0?'up':'down'}">${g>=0?'+':''}${brl2(g)}</td><td><div class="acts"><button type="button" data-ed="${esc(it.id)}">Editar</button><button type="button" data-del="${esc(it.id)}">Excluir</button></div></td></tr>`}).join('')}</tbody></table>`;
+ const by={};rows.forEach(({it,c})=>{const n=tipo(it.tipo).n;by[n]=(by[n]||0)+c.liq});
+ const tot=Object.values(by).reduce((a,b)=>a+b,0)||1;
+ $('alloc').innerHTML=Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([n,v])=>`<div class="r"><span>${n}</span><div class="t"><div style="width:${v/tot*100}%"></div></div><b>${pct(v/tot*100,0)}</b></div>`).join('');
+}
+let editId=null;
+function modoUI(){const m=$('cModo').value;
+ $('wTaxa').hidden=m==='manual'||m==='poup';$('wAtual').hidden=m!=='manual';
+ $('lTaxa').textContent=m==='cdi'?'Percentual do CDI (%)':m==='pre'?'Taxa ao ano (%)':'Taxa acima do IPCA (% a.a.)';
+ $('cAtual').required=m==='manual';$('cTaxa').required=!$('wTaxa').hidden}
+function resetForm(){editId=null;$('fCart').reset();$('cTipo').value='cdb';$('cData').value=ymd(hoje());tipoDefaults();$('fTit').textContent='Adicionar aplicação';$('fOk').textContent='Adicionar';$('fCancel').hidden=true}
+function tipoDefaults(){const t=tipo($('cTipo').value);$('cModo').value=t.modo;$('cTaxa').value=t.taxa??'';modoUI()}
+$('cTipo').addEventListener('change',tipoDefaults);$('cModo').addEventListener('change',modoUI);
+$('fCart').addEventListener('submit',e=>{e.preventDefault();
+ const it={id:editId||uid(),nome:$('cNome').value.trim(),tipo:$('cTipo').value,modo:$('cModo').value,valor:+$('cValor').value,data:$('cData').value,taxa:+$('cTaxa').value||0,atual:+$('cAtual').value||0};
+ if(editId)S.cart=S.cart.map(x=>x.id===editId?it:x);else S.cart.push(it);
+ save();resetForm();renderAll()});
+$('fCancel').addEventListener('click',resetForm);
+$('lista').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.ed){const it=S.cart.find(x=>x.id===b.dataset.ed);if(!it)return;editId=it.id;
+  $('cNome').value=it.nome;$('cTipo').value=it.tipo;$('cModo').value=it.modo;$('cValor').value=it.valor;$('cData').value=it.data;$('cTaxa').value=it.taxa||'';$('cAtual').value=it.atual||'';modoUI();
+  $('fTit').textContent='Editar aplicação';$('fOk').textContent='Salvar';$('fCancel').hidden=false;$('cNome').focus()}
+ if(b.dataset.del){const i=S.cart.findIndex(x=>x.id===b.dataset.del);if(i<0)return;const[it]=S.cart.splice(i,1);save();renderAll();
+  toast(`“${it.nome}” excluída.`,()=>{S.cart.splice(i,0,it);save();renderAll()})}
+});
+// backup
+$('bkCopy').addEventListener('click',async()=>{const t=JSON.stringify({cart:S.cart,metas:S.metas});$('bkTxt').value=t;
+ try{await navigator.clipboard.writeText(t);$('bkMsg').textContent='Backup copiado. Cole num lugar seguro (e-mail para você mesmo, notas).'}catch(e){$('bkMsg').textContent='Não deu para copiar sozinho: o backup está na caixa abaixo, selecione e copie.'}});
+$('bkImp').addEventListener('click',()=>{try{const j=JSON.parse($('bkTxt').value);if(!Array.isArray(j.cart)||!Array.isArray(j.metas))throw 0;
+ const old={cart:S.cart,metas:S.metas};S.cart=j.cart;S.metas=j.metas;save();renderAll();$('bkMsg').textContent=`Importado: ${j.cart.length} aplicações e ${j.metas.length} metas.`;
+ toast('Backup importado.',()=>{S.cart=old.cart;S.metas=old.metas;save();renderAll()})}catch(e){$('bkMsg').textContent='Esse texto não é um backup válido deste app.'}});
+
+// ---------- METAS ----------
+function mesesAte(s){const a=hoje(),b=pd(s);return Math.max(1,(b.getFullYear()-a.getFullYear())*12+(b.getMonth()-a.getMonth())+(b.getDate()>=a.getDate()?0:-1))}
+function calcMeta(m){
+ const n=mesesAte(m.data),PV=m.usarCart?totais().l:(+m.ini||0),FV=+m.alvo||0,i=(1+(+m.taxa||0)/100)**(1/12)-1;
+ const cresce=PV*(1+i)**n;const pmt=cresce>=FV?0:i?(FV-cresce)*i/((1+i)**n-1):(FV-PV)/n;
+ return{n,PV,FV,pmt,prog:FV?Math.min(1,PV/FV):0,juros:FV-PV-pmt*n}
+}
+function renderMetas(){
+ const sug=+(S.taxas.cdi*.85).toFixed(1);if(!editMeta&&document.activeElement!==$('mTaxa')&&!$('mTaxa').dataset.mexeu)$('mTaxa').value=sug;
+ $('mlist').innerHTML=S.metas.length?S.metas.map(m=>{const c=calcMeta(m),passou=pd(m.data)<hoje();
+  return`<article class="mcard"><h3>${esc(m.nome)}</h3>
+  <div class="pm">${c.pmt>0?brl2(c.pmt):'R$ 0'}<small>${c.pmt>0?'por mês':'você já chega lá só com o rendimento'}</small></div>
+  <div class="prog" aria-label="Progresso ${pct(c.prog*100,0)}"><div style="width:${c.prog*100}%"></div></div>
+  <div class="meta"><span>Tem <b>${brl(c.PV)}</b> de <b>${brl(c.FV)}</b> (${pct(c.prog*100,0)})</span><span>${passou?'<b class="down">prazo vencido</b>':`Faltam <b>${c.n} ${c.n>1?'meses':'mês'}</b>`}</span><span>Até <b>${pd(m.data).toLocaleDateString('pt-BR')}</b></span><span>Rendimento <b>${pct(+m.taxa,1)} a.a.</b></span>${c.pmt>0?`<span>O rendimento cobre <b>${brl(Math.max(0,c.juros))}</b></span>`:''}${m.usarCart?'<span>Usa o total da carteira</span>':''}</div>
+  <div class="acts" style="justify-content:flex-start"><button type="button" data-med="${esc(m.id)}">Editar</button><button type="button" data-mdel="${esc(m.id)}">Excluir</button></div></article>`}).join(''):'<div class="panel empty">Nenhuma meta ainda. Crie a primeira no formulário “Nova meta”: por exemplo, uma reserva de emergência de 6 meses de gastos.</div>';
+}
+let editMeta=null;
+$('mTaxa').addEventListener('input',()=>$('mTaxa').dataset.mexeu=1);
+function resetMeta(){editMeta=null;$('fMeta').reset();delete $('mTaxa').dataset.mexeu;const d=hoje();d.setFullYear(d.getFullYear()+1);$('mData').value=ymd(d);$('mIni').value=0;$('mTit').textContent='Nova meta';$('mOk').textContent='Criar meta';$('mCancel').hidden=true;renderMetas()}
+$('fMeta').addEventListener('submit',e=>{e.preventDefault();
+ const m={id:editMeta||uid(),nome:$('mNome').value.trim(),alvo:+$('mAlvo').value,data:$('mData').value,ini:+$('mIni').value||0,taxa:+$('mTaxa').value||0,usarCart:$('mCart').checked};
+ if(editMeta)S.metas=S.metas.map(x=>x.id===editMeta?m:x);else S.metas.push(m);save();resetMeta()});
+$('mCancel').addEventListener('click',resetMeta);
+$('mlist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.med){const m=S.metas.find(x=>x.id===b.dataset.med);if(!m)return;editMeta=m.id;
+  $('mNome').value=m.nome;$('mAlvo').value=m.alvo;$('mData').value=m.data;$('mIni').value=m.ini;$('mTaxa').value=m.taxa;$('mCart').checked=!!m.usarCart;
+  $('mTit').textContent='Editar meta';$('mOk').textContent='Salvar';$('mCancel').hidden=false;$('mNome').focus()}
+ if(b.dataset.mdel){const i=S.metas.findIndex(x=>x.id===b.dataset.mdel);if(i<0)return;const[m]=S.metas.splice(i,1);save();renderMetas();
+  toast(`Meta “${m.nome}” excluída.`,()=>{S.metas.splice(i,0,m);save();renderMetas()})}
+});
+
+// ---------- APRENDER ----------
+const LEARN=[
+ ['#8a8f98','Poupança','Conta que rende automaticamente todo mês, no “aniversário” do depósito.',[['Rende','0,5% ao mês + TR quando a Selic está acima de 8,5% ao ano; abaixo disso, 70% da Selic + TR'],['Imposto','Isenta de IR para pessoa física'],['Saque','A qualquer hora, mas sacar antes do aniversário perde o rendimento do mês'],['Risco','Muito baixo; garantida pelo FGC']]],
+ ['#ff4f00','CDB','Você empresta dinheiro ao banco e ele te paga juros, quase sempre um percentual do CDI.',[['Rende','Ex.: 100% do CDI, ou uma taxa fixa, ou IPCA + taxa'],['Imposto','IR regressivo: 22,5% até 180 dias, 20% até 360, 17,5% até 720 e 15% depois'],['Saque','Depende do título: alguns têm liquidez diária, outros só no vencimento'],['Risco','Baixo; garantido pelo FGC até o limite']]],
+ ['#2563eb','LCI e LCA','Parecidas com o CDB, mas o dinheiro financia o setor imobiliário (LCI) ou o agronegócio (LCA).',[['Rende','Normalmente um percentual do CDI menor que o do CDB, como 90%'],['Imposto','Isentas de IR para pessoa física nas regras atuais'],['Saque','Costuma ter carência mínima antes de poder resgatar'],['Risco','Baixo; garantidas pelo FGC']]],
+ ['#0d9488','Tesouro Selic','Título do governo federal que acompanha a taxa Selic. É o clássico da reserva de emergência.',[['Rende','A Selic do período, mais um pequeno prêmio'],['Imposto','IR regressivo, como o CDB; há taxa de custódia da B3 em parte do saldo'],['Saque','Em D+1 útil, com pouca oscilação'],['Risco','Muito baixo; o garantidor é o Tesouro Nacional']]],
+ ['#65a30d','Tesouro IPCA+','Título do governo que paga a inflação (IPCA) mais uma taxa fixa. Protege o poder de compra no longo prazo.',[['Rende','IPCA + taxa combinada na compra, se levado até o vencimento'],['Imposto','IR regressivo'],['Saque','Em D+1 útil, mas pelo preço do dia: vender antes pode dar prejuízo'],['Risco','Baixo de calote, mas o preço oscila bastante antes do vencimento']]],
+ ['#0b0b0c','Ações','Pedaços de empresas negociados na bolsa. Você ganha com a valorização e com dividendos.',[['Rende','Nada garantido: pode subir ou cair muito'],['Imposto','15% sobre o lucro nas vendas comuns; vendas de até R$ 20 mil no mês são isentas (regra atual para ações)'],['Saque','Venda na bolsa, dinheiro em D+2'],['Risco','Alto; não tem FGC']]],
+ ['#db2777','Fundos imobiliários (FII)','Fundos que têm imóveis ou títulos do setor imobiliário e repassam aluguéis todo mês.',[['Rende','Rendimentos mensais + variação da cota'],['Imposto','Rendimentos mensais isentos para pessoa física (se o fundo cumprir as regras); 20% sobre o lucro na venda das cotas'],['Saque','Venda na bolsa, dinheiro em D+2'],['Risco','Médio; a cota oscila e não tem FGC']]],
+ ['#7c3aed','Bolsa americana','Ações ou fundos dos EUA, comprados por corretora no exterior ou por BDRs e ETFs na B3.',[['Rende','Variação das ações e do dólar'],['Imposto','Depende do produto e de onde você investe; mudou em 2024 para quem investe direto no exterior'],['Saque','D+2 na bolsa; mais lento se for remessa do exterior'],['Risco','Alto, somado ao risco do câmbio']]]
+];
+$('learn').innerHTML=LEARN.map(([c,t,p,l])=>`<article class="lcard"><h3><i style="background:${c}"></i>${t}</h3><p>${p}</p><dl>${l.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></article>`).join('');
+$('glos').innerHTML=[
+ ['Selic','A taxa básica de juros do Brasil, definida pelo Copom a cada 45 dias. Puxa para cima ou para baixo quase todos os outros juros.'],
+ ['CDI','A taxa que os bancos cobram entre si por um dia. Fica sempre colada na Selic e é a régua da renda fixa: “100% do CDI”.'],
+ ['IPCA','O índice oficial de inflação. Se seu investimento rende menos que o IPCA, você perde poder de compra.'],
+ ['FGC','Fundo que devolve até R$ 250 mil por CPF e por instituição se o banco quebrar, com teto de R$ 1 milhão a cada 4 anos. Cobre CDB, LCI, LCA e poupança.'],
+ ['Liquidez','A rapidez para transformar o investimento em dinheiro sem perder valor. D+1 quer dizer: o dinheiro cai um dia útil depois.'],
+ ['IR regressivo','Na renda fixa tributada, quanto mais tempo o dinheiro fica, menor o imposto: de 22,5% até 15%.'],
+ ['IOF','Imposto cobrado só se você resgatar renda fixa nos primeiros 30 dias. Depois disso, é zero.'],
+ ['Reserva de emergência','Dinheiro para imprevistos, em geral de 3 a 12 meses de gastos, guardado em algo seguro e de saque rápido.']
+].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+
+// ---------- geral ----------
+let undoFn=null;
+function toast(t,fn){$('toastTxt').textContent=t;undoFn=fn;$('toast').hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').hidden=true,7000)}
+$('toastBtn').addEventListener('click',()=>{undoFn&&undoFn();undoFn=null;$('toast').hidden=true});
+function renderAll(){drawSim();renderCart();renderMetas()}
+const VIEWS=['simulador','carteira','metas','aprender'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'simulador';
+ VIEWS.forEach(n=>$('v-'+n).hidden=n!==v);
+ document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(v==='simulador')drawSim();if(v==='carteira')renderCart();if(v==='metas')renderMetas()}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+showTaxas();resetForm();resetMeta();route();renderAll();
+if(Date.now()-(S.taxas.ts||0)>12*36e5)atualizar(false);
+if('serviceWorker'in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+}
+</script>
+</body>
+</html>
