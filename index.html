@@ -4,21 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>App de investimentos</title>
-<meta name="claude:search" content="App de investimentos pessoal com cinco partes: simulador que compara poupança, CDB, LCI/LCA, Tesouro, ações, fundos imobiliários e bolsa americana; carteira para registrar aplicações e estimar o valor líquido de hoje; metas com o aporte mensal necessário; taxas Selic, CDI e IPCA do Banco Central; e explicações sobre cada investimento. Visual de instrumento de precisão em alumínio, preto e laranja.">
+<meta name="claude:search" content="App de investimentos pessoal com cinco partes: simulador que compara poupança, CDB, LCI/LCA, Tesouro, ações, fundos imobiliários e bolsa americana; carteira para registrar aplicações e estimar o valor líquido de hoje; metas com o aporte mensal necessário; taxas Selic, CDI e IPCA do Banco Central; e explicações sobre cada investimento. Página inicial com patrimônio, taxas, comparador e metas; visual em preto, branco e laranja, com tema claro e escuro.">
 <meta name="theme-color" content="#0b0b0c">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('appinv.theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#e9eaec;--card:#f6f6f7;--ink:#0b0b0c;--mute:#5c6068;--line:#cfd1d5;--acc:#ff4f00;--ok:#0d9488}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#141517;--card:#1d1f22;--ink:#eceef0;--mute:#9aa0a8;--line:#2e3136}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#141517;--card:#1d1f22;--ink:#eceef0;--mute:#9aa0a8;--line:#2e3136}
+:root{color-scheme:light;--bg:#ecebe7;--card:#fff;--ink:#0b0b0c;--mute:#5f636b;--line:#dcdbd5;--acc:#ff4f00;--ok:#0d9488;--up:#0d9488}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--bg:#0a0a0b;--card:#141416;--ink:#f3f3f1;--mute:#9b9fa7;--line:#26282c;--up:#34d399}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a0a0b;--card:#141416;--ink:#f3f3f1;--mute:#9b9fa7;--line:#26282c;--up:#34d399}
+/* Faixas de cor fixa: pretas e brancas, em qualquer tema */
+.ink{--bg:#0b0b0c;--card:#161719;--ink:#f3f3f1;--mute:#9b9fa7;--line:#2a2c31;--up:#34d399;color-scheme:dark;background:var(--bg);color:var(--ink)}
+.paper{--bg:#ecebe7;--card:#fff;--ink:#0b0b0c;--mute:#5f636b;--line:#dcdbd5;--up:#0d9488;color-scheme:light;background:var(--bg);color:var(--ink)}
+/* Tema escuro: página preta com cartões brancos, alternando */
+[data-theme=dark] .panel,[data-theme=dark] .kpi,[data-theme=dark] .mcard,[data-theme=dark] .lcard{--bg:#ecebe7;--card:#fff;--ink:#0b0b0c;--mute:#5f636b;--line:#dcdbd5;--up:#0d9488;color-scheme:light;color:var(--ink);border-color:transparent}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.view:not([hidden]) .rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.rise.d1{animation-delay:.07s}.rise.d2{animation-delay:.14s}.rise.d3{animation-delay:.21s}
 h1,h2,h3{font-weight:500;line-height:1.1;margin:0}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
 .panel>h2{font-size:20px;margin-bottom:12px}
 .note{font-size:13px;color:var(--mute);margin:8px 0 0}
 .err{color:var(--acc);font-size:14px}
@@ -37,24 +46,192 @@ header{background:#0b0b0c;color:#eceef0;padding-top:18px}
 @media(min-width:700px){header{position:sticky;top:0;z-index:5}}
 .hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
 .logo{font-size:20px;font-weight:700;display:flex;align-items:center;gap:10px}
-.logo i{width:22px;height:22px;border-radius:6px;background:var(--acc);display:inline-block}
+.logo i{width:28px;height:28px;border-radius:8px;background:var(--acc);display:grid;place-items:center;color:#0b0b0c}
+.logo i svg{width:18px;height:18px}
+.hr{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.icb{background:none;border:1px solid #3a3d42;color:#eceef0;border-radius:99px;width:40px;height:40px;display:grid;place-items:center;cursor:pointer;flex:none}
+.icb:hover{border-color:#eceef0}
+.icb svg{width:18px;height:18px}
 .taxas{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#b5bac2;align-items:center}
 .taxas b{color:#fff;font-weight:500}
 .taxas button{background:none;border:1px solid #3a3d42;color:#eceef0;border-radius:99px;font-size:13px;padding:4px 12px;min-height:32px;cursor:pointer}
 nav{display:flex;gap:4px;overflow-x:auto;margin-top:14px;scrollbar-width:none}
-nav a{flex:none;color:#b5bac2;text-decoration:none;padding:10px 14px 12px;border-bottom:3px solid transparent;font-weight:500;min-height:44px}
+nav a{flex:none;color:#b5bac2;text-decoration:none;padding:10px 14px 12px;border-bottom:3px solid transparent;font-weight:500;min-height:44px;display:flex;align-items:center;gap:8px}
+nav a:hover{color:#fff}
 nav a[aria-current=page]{color:#fff;border-color:var(--acc)}
+nav svg{width:18px;height:18px;flex:none}
+@media(max-width:699px){
+ nav{position:fixed;left:0;right:0;bottom:0;z-index:20;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;background:rgba(11,11,12,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid #222327;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+ nav a{flex-direction:column;gap:3px;padding:8px 2px 6px;font-size:11px;border-bottom:0;justify-content:center}
+ nav svg{width:22px;height:22px}
+ nav a[aria-current=page] svg{color:var(--acc)}
+ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+ .toast{bottom:calc(84px + env(safe-area-inset-bottom))!important}
+ header{padding-bottom:14px}
+}
 </style>
 <header><div class="wrap">
 <div class="hd">
-<div class="logo"><i></i>Investimentos</div>
-<div class="taxas"><span>Selic <b id="tSelic">–</b></span><span>CDI <b id="tCdi">–</b></span><span>IPCA 12m <b id="tIpca">–</b></span><span id="tFonte"></span><button id="tAtual" type="button">Atualizar</button></div>
+<div class="logo"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16l5-5 4 3 7-7"/></svg></i>Investimentos</div>
+<div class="taxas"><span>Selic <b id="tSelic">–</b></span><span>CDI <b id="tCdi">–</b></span><span>IPCA 12m <b id="tIpca">–</b></span><span id="tFonte"></span><button id="tAtual" type="button">Atualizar</button><button class="icb" id="thBtn" type="button"></button></div>
 </div>
 <nav aria-label="Seções">
-<a href="#simulador">Simulador</a><a href="#carteira">Minha carteira</a><a href="#metas">Metas</a><a href="#aprender">Aprender</a>
+<a href="#inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Início</a><a href="#simulador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Simulador</a><a href="#carteira"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/></svg>Carteira</a><a href="#metas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Metas</a><a href="#aprender"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h14"/></svg>Aprender</a>
 </nav>
 </div></header>
 <p class="wrap note" id="tMsg" role="status" hidden></p>
+
+<!-- ===================== INÍCIO ===================== -->
+<style>
+.home .band{padding:64px 0}
+.eyb{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:10px;margin:0 0 12px;font-weight:500}
+.eyb::before{content:"";width:22px;height:2px;background:var(--acc)}
+.shead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 24px;margin-bottom:28px}
+.shead h2{font-size:clamp(30px,4.6vw,52px);font-weight:500;letter-spacing:-.035em;line-height:1.02;max-width:16ch}
+.more{display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font-weight:500;border:1px solid var(--line);border-radius:99px;padding:10px 20px;min-height:44px;transition:border-color .2s,background .2s}
+.more:hover{border-color:var(--ink)}
+.more span{transition:transform .2s}.more:hover span{transform:translateX(4px)}
+.num{font-variant-numeric:tabular-nums}
+/* herói */
+.hero{position:relative;overflow:hidden;padding:40px 0 56px;background:radial-gradient(70% 95% at 100% -15%,rgba(255,79,0,.38),transparent 62%),radial-gradient(45% 60% at -5% 115%,rgba(255,79,0,.14),transparent 70%),#0b0b0c}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:end}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.greet{color:var(--mute);font-size:14px;margin:0 0 32px}
+.greet b{color:var(--ink);font-weight:500}
+.bal-l{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.eye{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--ink);border-radius:99px;width:40px;height:40px;display:grid;place-items:center;cursor:pointer}
+.eye:hover{border-color:var(--ink)}
+.eye svg{width:18px;height:18px}
+.bal{font-size:clamp(46px,8.4vw,92px);font-weight:500;letter-spacing:-.05em;line-height:1;margin:12px 0 18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bal small{font-size:.4em;color:var(--mute);letter-spacing:-.01em;margin-left:2px}
+.chg{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:14px;border-radius:99px;padding:7px 14px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--mute)}
+.chg b{font-weight:500;color:var(--ink)}
+.gu{color:#34d399}.gd{color:#ff7a3d}
+.qa{display:flex;gap:6px 14px;margin-top:36px;flex-wrap:wrap}
+.qa a{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font-size:13px;width:72px;text-align:center;line-height:1.2}
+.qa a i{width:58px;height:58px;border-radius:20px;display:grid;place-items:center;background:rgba(255,255,255,.07);border:1px solid var(--line);transition:background .2s,transform .2s}
+.qa a:first-child i{background:var(--acc);border-color:var(--acc);color:#0b0b0c}
+.qa a:hover i{transform:translateY(-3px);background:rgba(255,255,255,.13)}
+.qa a:first-child:hover i{background:#ff6a26}
+.qa svg{width:24px;height:24px}
+.hcard{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.11);border-radius:28px;padding:24px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.hcard .t{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:var(--mute)}
+.hcard .v{font-size:clamp(28px,3.6vw,38px);font-weight:500;letter-spacing:-.035em;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+.hcard .s{font-size:13px;color:var(--mute);margin:0}
+.spark{width:100%;height:130px;display:block;margin-top:18px}
+.pill{font-size:12px;border-radius:99px;padding:4px 10px;background:rgba(255,79,0,.18);color:#ff8a4d;font-weight:500;white-space:nowrap}
+/* faixa laranja de taxas */
+.tick{background:var(--acc);color:#0b0b0c}
+.tick .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.tick .m{padding:24px 20px;border-left:1px solid rgba(0,0,0,.2)}
+.tick .m:first-child{border-left:0;padding-left:16px}
+.tick span{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;opacity:.72}
+.tick b{display:block;font-size:clamp(24px,3vw,34px);font-weight:500;letter-spacing:-.035em;font-variant-numeric:tabular-nums;line-height:1.2;margin-top:2px}
+.tick small{font-size:12px;opacity:.72}
+@media(max-width:860px){.tick .wrap{grid-template-columns:repeat(5,minmax(150px,1fr));overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;padding:0}.tick .m{scroll-snap-align:start}}
+/* carteira */
+.box{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:26px}
+.box h3{font-size:15px;font-weight:500;color:var(--mute);margin-bottom:18px}
+.cw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px}
+@media(max-width:900px){.cw{grid-template-columns:minmax(0,1fr)}}
+.dn{display:grid;grid-template-columns:180px minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:480px){.dn{grid-template-columns:minmax(0,1fr);justify-items:center}}
+.dn svg{width:180px;height:180px;display:block}
+.dn .d1{font:500 30px Geist,sans-serif;fill:var(--ink);letter-spacing:-.03em}
+.dn .d2{font:13px Geist,sans-serif;fill:var(--mute)}
+.lg{display:grid;gap:12px;width:100%;font-size:14px}
+.lg div{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;align-items:center}
+.lg i{width:10px;height:10px;border-radius:3px}
+.lg b{font-weight:500;font-variant-numeric:tabular-nums}
+.apl>.ap:first-child{border-top:0;padding-top:0}
+.ap{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.ap .av{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-weight:700;font-size:11px;letter-spacing:.02em;color:#fff;letter-spacing:-.02em}
+.ap .nm2{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.ap .r{text-align:end;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ap .r small.gu{color:var(--up)}
+.cta{border:1.5px dashed var(--line);border-radius:28px;padding:40px 28px;display:grid;gap:16px;justify-items:start;background:transparent}
+.cta h3{font-size:clamp(22px,2.6vw,28px);font-weight:500;letter-spacing:-.02em;color:var(--ink);margin:0}
+.cta p{margin:0;color:var(--mute);max-width:52ch}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#0b0b0c;text-decoration:none;display:inline-flex;align-items:center}
+/* comparador */
+.seg2{display:inline-flex;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:99px;padding:4px}
+.seg2 button{background:none;border:0;color:var(--mute);border-radius:99px;padding:8px 18px;min-height:40px;cursor:pointer;font-size:14px;font-weight:500}
+.seg2 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.cmp{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:#333 transparent}
+@media(min-width:1100px){.cmp{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cc{scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;display:grid;gap:4px;position:relative;overflow:hidden;align-content:start}
+.cc::before{content:"";position:absolute;left:22px;top:0;width:36px;height:3px;border-radius:0 0 3px 3px;background:var(--c)}
+.cc .n>span:first-child{min-width:0;flex:1}
+.cc .n{font-size:14px;color:var(--mute);display:flex;justify-content:space-between;align-items:start;gap:8px;min-height:42px}
+.cc .v{font-size:30px;font-weight:500;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.cc .g{font-size:14px;color:var(--mute)}.cc .g b{color:#34d399;font-weight:500}
+.cc .x{font-size:12px;color:var(--mute);margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:flex;gap:4px 12px;flex-wrap:wrap}
+.cc.best{background:var(--acc);border-color:var(--acc);color:#0b0b0c}
+.cc.best .n,.cc.best .x,.cc.best .g{color:rgba(0,0,0,.72)}.cc.best .g b{color:#0b0b0c}
+.cc.best .x{border-color:rgba(0,0,0,.18)}.cc.best::before{background:#0b0b0c}
+.badge{flex:none;font-size:10px;letter-spacing:.1em;text-transform:uppercase;background:#0b0b0c;color:#fff;border-radius:99px;padding:4px 9px;white-space:nowrap;font-weight:500}
+.hnote{font-size:13px;color:var(--mute);margin:18px 0 0}
+/* metas */
+.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+.mc{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;display:grid;grid-template-columns:92px minmax(0,1fr);gap:20px;align-items:center}
+.ring{width:92px;height:92px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg);display:block}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:19px;font-weight:500;letter-spacing:-.02em}
+.mc h3{font-size:18px;margin-bottom:6px;letter-spacing:-.01em}
+.mc p{margin:0;font-size:14px;color:var(--mute)}.mc p b{color:var(--ink);font-weight:500}
+.mc .pmt{font-size:22px;font-weight:500;color:var(--acc);letter-spacing:-.02em;margin:2px 0 4px;font-variant-numeric:tabular-nums}
+/* dica */
+.tip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px 56px;align-items:end}
+@media(max-width:860px){.tip{grid-template-columns:minmax(0,1fr)}}
+.tip .term{font-size:clamp(64px,12vw,150px);font-weight:500;letter-spacing:-.065em;line-height:.88;color:var(--acc);overflow-wrap:anywhere}
+.tip p{font-size:clamp(19px,2.3vw,26px);line-height:1.38;letter-spacing:-.01em;margin:0 0 24px;max-width:38ch}
+.tip .acts2{display:flex;flex-wrap:wrap;gap:10px}
+.disc{font-size:12px;color:var(--mute);margin:56px 0 0;padding-top:20px;border-top:1px solid var(--line);max-width:none}
+</style>
+<section id="v-inicio" class="view home" aria-label="Início" hidden>
+<div class="hero ink"><div class="wrap hgrid">
+ <div class="rise">
+  <p class="greet"><b id="hGreet">Olá</b> · <span id="hDate"></span></p>
+  <div class="bal-l">Patrimônio líquido <button class="eye" id="eye" type="button"></button></div>
+  <div class="bal" id="hBal" aria-live="polite"></div>
+  <div class="chg" id="hChg"></div>
+  <div class="qa">
+   <a href="#simulador"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></i>Simular</a>
+   <a href="#carteira" data-focus="cNome"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i>Aplicação</a>
+   <a href="#metas" data-focus="mNome"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></i>Nova meta</a>
+   <a href="#aprender"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h14"/></svg></i>Aprender</a>
+  </div>
+ </div>
+ <div class="hcard rise d2" id="hCard"></div>
+</div></div>
+
+<div class="tick" id="hTick" aria-label="Taxas de hoje"></div>
+
+<div class="band paper"><div class="wrap">
+ <div class="shead"><div><p class="eyb">01 · Carteira</p><h2>Onde está o seu dinheiro</h2></div><a class="more" href="#carteira">Ver carteira <span>→</span></a></div>
+ <div id="hCart"></div>
+</div></div>
+
+<div class="band ink"><div class="wrap">
+ <div class="shead"><div><p class="eyb">02 · Comparador</p><h2>R$ 10 mil hoje, quanto viram?</h2></div>
+  <div class="seg2" id="hAnos" role="group" aria-label="Prazo"><button type="button" data-a="1">1 ano</button><button type="button" data-a="3">3 anos</button><button type="button" data-a="5">5 anos</button><button type="button" data-a="10">10 anos</button></div></div>
+ <div class="cmp" id="hCmp"></div>
+ <p class="hnote">Valores líquidos, já sem IR, com as taxas de hoje. Renda variável no cenário moderado: hipótese, não promessa. <a href="#simulador" style="color:var(--ink)">Abrir o simulador completo</a></p>
+</div></div>
+
+<div class="band paper"><div class="wrap">
+ <div class="shead"><div><p class="eyb">03 · Metas</p><h2>Seus objetivos</h2></div><a class="more" href="#metas">Ver metas <span>→</span></a></div>
+ <div id="hMetas"></div>
+</div></div>
+
+<div class="band ink"><div class="wrap">
+ <p class="eyb">04 · Palavra do dia</p>
+ <div class="tip"><div class="term" id="tipT"></div><div><p id="tipD"></p><div class="acts2"><button class="btn acc" type="button" id="tipN">Próxima palavra</button><a class="more" href="#aprender">Aprender mais <span>→</span></a></div></div></div>
+ <p class="disc">Simulação educativa e simplificada, não é recomendação de investimento. Taxas do Banco Central (Selic, CDI e IPCA 12 meses). Seus dados ficam só neste aparelho.</p>
+</div></div>
+</section>
 
 <!-- ===================== SIMULADOR ===================== -->
 <style>
@@ -97,7 +274,7 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:32px}
 .meta b{color:var(--ink);font-weight:500}
 .top{color:var(--acc)}
 </style>
-<section id="v-simulador" class="view" aria-label="Simulador">
+<section id="v-simulador" class="view" aria-label="Simulador" hidden>
 <div class="wrap intro">
 <h1>Quanto o seu dinheiro viraria em cada investimento?</h1>
 <p>Escolha o valor, o prazo e o que quer comparar. O resultado já desconta o imposto de renda.</p>
@@ -145,7 +322,9 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:32px}
 .kpi span{font-size:13px;color:var(--mute);display:block}
 .kpi b{font-size:clamp(22px,3vw,30px);font-weight:500;display:block;line-height:1.2}
 .kpi small{font-size:13px;color:var(--mute)}
-.kpi.hi b{color:var(--acc)}
+.kpi{border-radius:20px}
+.kpi.hi{background:var(--acc);border-color:var(--acc);color:#0b0b0c}
+.kpi.hi span,.kpi.hi small{color:rgba(0,0,0,.7)}.kpi.hi b{color:#0b0b0c}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:20px;padding-block:20px}
 @media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}}
 .alloc .r{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px;padding:5px 0}
@@ -215,7 +394,7 @@ details.bk textarea{width:100%;min-height:90px;font:13px ui-monospace,monospace;
 <!-- ===================== METAS ===================== -->
 <style>
 .mlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
-.mcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:8px}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:8px}
 .mcard h3{font-size:18px}
 .mcard .pm{font-size:clamp(24px,3vw,30px);font-weight:500;color:var(--acc);line-height:1.1}
 .mcard .pm small{display:block;font-size:13px;color:var(--mute);font-weight:400}
@@ -253,13 +432,13 @@ details.bk textarea{width:100%;min-height:90px;font:13px ui-monospace,monospace;
 <!-- ===================== APRENDER ===================== -->
 <style>
 .lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;padding-block:20px}
-.lcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.lcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
 .lcard h3{font-size:18px;display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .lcard h3 i{width:12px;height:12px;border-radius:50%;flex:none}
 .lcard p{margin:0 0 10px;font-size:15px}
 .lcard dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0;font-size:14px}
 .lcard dt{color:var(--mute)}.lcard dd{margin:0}
-.glos{background:#0b0b0c;color:#eceef0;padding:26px 0 34px}
+.glos{background:#0b0b0c;color:#eceef0;padding:32px 0 40px;border-top:3px solid var(--acc)}
 .glos h2{font-size:clamp(24px,3.5vw,32px);margin-bottom:14px}
 .glos dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin:0}
 .glos dt{color:var(--acc);font-weight:500}.glos dd{margin:2px 0 0;color:#c4c8ce;font-size:15px}
@@ -338,13 +517,13 @@ const A=[
  {id:'sp',n:'Bolsa americana (S&P 500, em reais)',c:'#7c3aed',r:(T,s)=>[0,10,18][s],ir:()=>.15,liq:'D+2',risco:'Alto (e câmbio)'}
 ];
 const FIIVAL=[-6,0,4],FIIDY=[10,11,12];
-const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
-const col=a=>isDark()&&a.dark?a.dark:a.c;
+// cor da série; em fundo preto (dk) usa a variante clara
+const col=(a,dk)=>dk&&a.dark?a.dark:a.c;
 const on=a=>!S.sim.off.includes(a.id);
 $('chips').innerHTML=A.map(a=>`<button type="button" class="chip" data-id="${a.id}" style="--c:${a.c}"><i></i>${a.n}</button>`).join('');
 
-function sim(a,ini,mes,meses){
- const cen=S.sim.cen,ra=a.r(S.taxas,cen)/100,rm=(1+ra)**(1/12)-1;
+function sim(a,ini,mes,meses,cen=S.sim.cen){
+ const ra=a.r(S.taxas,cen)/100,rm=(1+ra)**(1/12)-1;
  let bal=ini,inv=ini;const pts=[ini];
  for(let m=1;m<=meses;m++){bal=bal*(1+rm)+mes;inv+=mes;
   const g=Math.max(0,bal-inv);let t;
@@ -399,13 +578,16 @@ const TIPOS=[
  {k:'ext',n:'Exterior / BDR / ETF',ir:'r15',modo:'manual'},
  {k:'outro',n:'Outro',ir:'reg',modo:'manual'}
 ];
+const TC={poup:'#8a8f98',cdb:'#ff4f00',lci:'#2563eb',tsel:'#0d9488',tipca:'#65a30d',tpre:'#ca8a04',acoes:'#0b0b0c',fii:'#db2777',ext:'#7c3aed',outro:'#a3a3a3'};
+const AB={poup:'POU',cdb:'CDB',lci:'LCI',tsel:'SEL',tipca:'IPCA',tpre:'PRE',acoes:'AÇÕ',fii:'FII',ext:'EXT',outro:'+'};
+const hv=v=>S.hide?'R$ ••••':brl2(v);
 const tipo=k=>TIPOS.find(t=>t.k===k)||TIPOS[TIPOS.length-1];
 $('cTipo').innerHTML=TIPOS.map(t=>`<option value="${t.k}">${t.n}</option>`).join('');
 function taxaAno(it){const T=S.taxas;
  switch(it.modo){case'cdi':return T.cdi*(+it.taxa||0)/100;case'pre':return +it.taxa||0;
   case'ipca':return((1+T.ipca/100)*(1+(+it.taxa||0)/100)-1)*100;case'poup':return((1.005**12)-1)*100;default:return null}}
-function calc(it){
- const d=Math.max(0,dias(pd(it.data),hoje())),v=+it.valor||0,r=taxaAno(it);
+function calc(it,ex=0){
+ const d=Math.max(0,dias(pd(it.data),hoje()))+ex,v=+it.valor||0,r=taxaAno(it);
  const bruto=it.modo==='manual'?(+it.atual||v):v*(1+r/100)**(d/365);
  const g=Math.max(0,bruto-v),t=tipo(it.tipo).ir;
  const al=t==='isento'?0:t==='reg'?reg(d):t==='fii'?.2:.15;
@@ -415,16 +597,16 @@ function totais(){return S.cart.reduce((a,it)=>{const c=calc(it);a.v+=c.v;a.b+=c
 function renderCart(){
  const T=totais(),g=T.l-T.v;
  $('kpis').innerHTML=[
-  ['Total aplicado',brl2(T.v),`${S.cart.length} ${S.cart.length===1?'aplicação':'aplicações'}`],
-  ['Valor estimado hoje',brl2(T.b),'antes do IR'],
-  ['Se resgatar hoje',brl2(T.l),'depois do IR estimado','hi'],
-  ['Ganho líquido',brl2(g),T.v?`${g>=0?'+':''}${pct(g/T.v*100)} sobre o aplicado`:'—']
+  ['Total aplicado',hv(T.v),`${S.cart.length} ${S.cart.length===1?'aplicação':'aplicações'}`],
+  ['Valor estimado hoje',hv(T.b),'antes do IR'],
+  ['Se resgatar hoje',hv(T.l),'depois do IR estimado','hi'],
+  ['Ganho líquido',hv(g),T.v?`${g>=0?'+':''}${pct(g/T.v*100)} sobre o aplicado`:'—']
  ].map(([a,b,c,h])=>`<div class="kpi ${h||''}"><span>${a}</span><b>${b}</b><small>${c}</small></div>`).join('');
  if(!S.cart.length){$('lista').innerHTML='<p class="empty">Nenhuma aplicação ainda. Use o formulário “Adicionar aplicação” para registrar a primeira.</p>';$('alloc').innerHTML='<p class="note">Aparece quando houver aplicações.</p>';return}
  const rows=S.cart.map(it=>({it,c:calc(it)})).sort((a,b)=>b.c.liq-a.c.liq);
  $('lista').innerHTML=`<table class="stack"><thead><tr><th>Aplicação</th><th>Aplicado</th><th>Hoje (líquido)</th><th>Ganho</th><th></th></tr></thead><tbody>${rows.map(({it,c})=>{const g=c.liq-c.v;
   const rend=it.modo==='manual'?'valor informado':it.modo==='cdi'?`${pct(+it.taxa,0)} do CDI`:it.modo==='pre'?`${pct(+it.taxa)} a.a.`:it.modo==='ipca'?`IPCA + ${pct(+it.taxa)}`:'regra da poupança';
-  return`<tr><td class="pos">${esc(it.nome)}<small>${tipo(it.tipo).n} · ${rend} · ${c.d} dias</small></td><td class="n">${brl2(c.v)}</td><td class="n">${brl2(c.liq)}</td><td class="n ${g>=0?'up':'down'}">${g>=0?'+':''}${brl2(g)}</td><td><div class="acts"><button type="button" data-ed="${esc(it.id)}">Editar</button><button type="button" data-del="${esc(it.id)}">Excluir</button></div></td></tr>`}).join('')}</tbody></table>`;
+  return`<tr><td class="pos">${esc(it.nome)}<small>${tipo(it.tipo).n} · ${rend} · ${c.d} dias</small></td><td class="n" data-l="Aplicado">${hv(c.v)}</td><td class="n" data-l="Hoje">${hv(c.liq)}</td><td class="n ${g>=0?'up':'down'}" data-l="Ganho">${S.hide?hv(0):(g>=0?'+':'')+brl2(g)}</td><td><div class="acts"><button type="button" data-ed="${esc(it.id)}">Editar</button><button type="button" data-del="${esc(it.id)}">Excluir</button></div></td></tr>`}).join('')}</tbody></table>`;
  const by={};rows.forEach(({it,c})=>{const n=tipo(it.tipo).n;by[n]=(by[n]||0)+c.liq});
  const tot=Object.values(by).reduce((a,b)=>a+b,0)||1;
  $('alloc').innerHTML=Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([n,v])=>`<div class="r"><span>${n}</span><div class="t"><div style="width:${v/tot*100}%"></div></div><b>${pct(v/tot*100,0)}</b></div>`).join('');
@@ -499,7 +681,7 @@ const LEARN=[
  ['#7c3aed','Bolsa americana','Ações ou fundos dos EUA, comprados por corretora no exterior ou por BDRs e ETFs na B3.',[['Rende','Variação das ações e do dólar'],['Imposto','Depende do produto e de onde você investe; mudou em 2024 para quem investe direto no exterior'],['Saque','D+2 na bolsa; mais lento se for remessa do exterior'],['Risco','Alto, somado ao risco do câmbio']]]
 ];
 $('learn').innerHTML=LEARN.map(([c,t,p,l])=>`<article class="lcard"><h3><i style="background:${c}"></i>${t}</h3><p>${p}</p><dl>${l.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></article>`).join('');
-$('glos').innerHTML=[
+const GLOS=[
  ['Selic','A taxa básica de juros do Brasil, definida pelo Copom a cada 45 dias. Puxa para cima ou para baixo quase todos os outros juros.'],
  ['CDI','A taxa que os bancos cobram entre si por um dia. Fica sempre colada na Selic e é a régua da renda fixa: “100% do CDI”.'],
  ['IPCA','O índice oficial de inflação. Se seu investimento rende menos que o IPCA, você perde poder de compra.'],
@@ -508,19 +690,90 @@ $('glos').innerHTML=[
  ['IR regressivo','Na renda fixa tributada, quanto mais tempo o dinheiro fica, menor o imposto: de 22,5% até 15%.'],
  ['IOF','Imposto cobrado só se você resgatar renda fixa nos primeiros 30 dias. Depois disso, é zero.'],
  ['Reserva de emergência','Dinheiro para imprevistos, em geral de 3 a 12 meses de gastos, guardado em algo seguro e de saque rápido.']
-].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+];
+$('glos').innerHTML=GLOS.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+
+// ---------- INÍCIO ----------
+const ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const EYE=ic('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>');
+const EYE_OFF=ic('<path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/>');
+const SUN=ic('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>');
+const MOON=ic('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>');
+let cmpAnos=1,tipI=Math.floor((hoje()-new Date(hoje().getFullYear(),0,1))/864e5);
+function spark(P){
+ const W=400,H=130,mn=Math.min(...P),mx=Math.max(...P),r=mx-mn||1;
+ const pt=P.map((v,i)=>[(W*i/(P.length-1)).toFixed(1),(8+(H-16)*(1-(v-mn)/r)).toFixed(1)]);
+ const l='M'+pt.map(p=>p.join(',')).join('L');
+ return`<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4f00" stop-opacity=".45"/><stop offset="1" stop-color="#ff4f00" stop-opacity="0"/></linearGradient></defs><path d="${l}L${W},${H}L0,${H}Z" fill="url(#sg)"/><path d="${l}" fill="none" stroke="#ff4f00" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`;
+}
+function balHTML(v){if(S.hide)return'R$ ••••••';const t=brl2(v),i=t.lastIndexOf(',');return esc(t.slice(0,i))+'<small>'+esc(t.slice(i))+'</small>'}
+function renderHome(){
+ const h=new Date().getHours();
+ $('hGreet').textContent=h<5?'Boa noite':h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
+ const dt=hoje().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});$('hDate').textContent=dt[0].toUpperCase()+dt.slice(1);
+ const T=totais(),g=T.l-T.v,n=S.cart.length;
+ $('hBal').innerHTML=balHTML(T.l);
+ $('eye').innerHTML=S.hide?EYE_OFF:EYE;$('eye').setAttribute('aria-label',S.hide?'Mostrar valores':'Esconder valores');$('eye').setAttribute('aria-pressed',!!S.hide);
+ $('hChg').innerHTML=n?`<span class="${g>=0?'gu':'gd'}">${g>=0?'▲':'▼'}</span><b>${hv(Math.abs(g))}</b><span>${T.v&&!S.hide?(g>=0?'+':'−')+pct(Math.abs(g/T.v*100))+' · ':''}ganho líquido desde que você aplicou</span>`:'<span>Registre sua primeira aplicação e acompanhe tudo por aqui.</span>';
+ // projeção
+ if(n){
+  const P=[];for(let m=0;m<=12;m++)P.push(S.cart.reduce((a,it)=>a+calc(it,Math.round(m*30.44)).liq,0));
+  const up=P[0]?(P[12]/P[0]-1)*100:0;
+  $('hCard').innerHTML=`<div class="t"><span>Projeção para daqui a 12 meses</span><span class="pill">+${pct(up,1)}</span></div><div class="v">${hv(P[12])}</div><p class="s">Se as taxas de hoje se mantiverem, já descontado o IR. Ações, FIIs e exterior ficam com o valor informado.</p>${spark(P)}`;
+ }else{
+  const cdb=A.find(a=>a.id==='cdb'),r=sim(cdb,0,500,60,1);
+  $('hCard').innerHTML=`<div class="t"><span>Exemplo: R$ 500 por mês no CDB 100% do CDI</span><span class="pill">5 anos</span></div><div class="v">${brl(r.fim)}</div><p class="s">Você colocaria ${brl(r.inv)}. O resto é rendimento, já sem IR.</p>${spark(r.pts)}`;
+ }
+ // faixa de taxas
+ const tx=S.taxas,real=((1+tx.cdi/100)/(1+tx.ipca/100)-1)*100,poup=((1.005**12)-1)*100;
+ $('hTick').innerHTML=`<div class="wrap">${[['Selic',pct(tx.selic),'meta do Copom'],['CDI',pct(tx.cdi),'ao ano'],['IPCA 12m',pct(tx.ipca),'inflação oficial'],['Juro real',pct(real),'CDI acima da inflação'],['Poupança',pct(poup),'ao ano, isenta']].map(([a,b,c])=>`<div class="m"><span>${a}</span><b>${b}</b><small>${c}</small></div>`).join('')}</div>`;
+ // carteira
+ if(!n){$('hCart').innerHTML=`<div class="cta"><h3>Sua carteira está vazia</h3><p>Cadastre um CDB, um Tesouro ou suas ações. O app estima quanto cada aplicação vale hoje e quanto sobraria depois do IR.</p><a class="btn acc" href="#carteira" data-focus="cNome">Adicionar aplicação</a></div>`}
+ else{
+  const rows=S.cart.map(it=>({it,c:calc(it)})).sort((a,b)=>b.c.liq-a.c.liq);
+  const by={};rows.forEach(({it,c})=>{const k=tipo(it.tipo).k;by[k]=(by[k]||0)+c.liq});
+  const tot=Object.values(by).reduce((a,b)=>a+b,0)||1,E=Object.entries(by).sort((a,b)=>b[1]-a[1]);
+  const R=70,C=2*Math.PI*R;let off=0;
+  const segs=E.map(([k,v])=>{const L=v/tot*C,gap=E.length>1?2:0,s=`<circle cx="90" cy="90" r="${R}" fill="none" stroke="${TC[k]}" stroke-width="20" stroke-dasharray="${Math.max(0,L-gap).toFixed(2)} ${(C-L+gap).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}"/>`;off+=L;return s}).join('');
+  const nt=E.length;
+  $('hCart').innerHTML=`<div class="cw"><div class="box"><h3>Por tipo</h3><div class="dn"><svg viewBox="0 0 180 180" role="img" aria-label="Divisão da carteira por tipo"><circle cx="90" cy="90" r="${R}" fill="none" stroke="var(--bg)" stroke-width="20"/><g transform="rotate(-90 90 90)">${segs}</g><text x="90" y="92" text-anchor="middle" class="d1">${n}</text><text x="90" y="113" text-anchor="middle" class="d2">${n>1?'aplicações':'aplicação'}</text></svg>
+   <div class="lg">${E.map(([k,v])=>`<div><i style="background:${TC[k]}"></i><span>${tipo(k).n}</span><b>${pct(v/tot*100,0)}</b></div>`).join('')}</div></div></div>
+   <div class="box"><h3>Maiores posições</h3><div class="apl">${rows.slice(0,4).map(({it,c})=>{const g=c.liq-c.v,t=tipo(it.tipo);return`<div class="ap"><div class="av" style="background:${TC[t.k]}">${AB[t.k]||"•"}</div><div><div class="nm2">${esc(it.nome)}</div><small>${t.n}</small></div><div class="r">${hv(c.liq)}<small class="${g>=0?'gu':''}">${S.hide?'':(g>=0?'+':'')+brl2(g)}</small></div></div>`}).join('')}</div></div></div>`;
+ }
+ // comparador
+ document.querySelectorAll('#hAnos button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.a===cmpAnos));
+ const L=A.map(a=>({a,...sim(a,10000,0,cmpAnos*12,1)})).sort((x,y)=>y.fim-x.fim);
+ $('hCmp').innerHTML=L.map((o,i)=>`<article class="cc ${i===0?'best':''}" style="--c:${col(o.a,true)}"><div class="n"><span>${o.a.n}</span>${i===0?'<span class="badge">Maior retorno</span>':''}</div><div class="v">${brl(o.fim)}</div><div class="g"><b>+${brl(o.fim-1e4)}</b> · ${pct((o.fim/1e4-1)*100,1)} no período</div><div class="x"><span>Liquidez ${o.a.liq}</span><span>Risco ${o.a.risco}</span></div></article>`).join('');
+ // metas
+ $('hMetas').innerHTML=S.metas.length?`<div class="mg">${S.metas.slice(0,3).map(m=>{const c=calcMeta(m),R2=40,C2=2*Math.PI*R2;
+  return`<article class="mc"><div class="ring"><svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="${R2}" fill="none" stroke="var(--bg)" stroke-width="8"/><circle cx="46" cy="46" r="${R2}" fill="none" stroke="var(--acc)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(C2*c.prog).toFixed(2)} ${C2.toFixed(2)}"/></svg><b>${pct(c.prog*100,0)}</b></div>
+  <div><h3>${esc(m.nome)}</h3><div class="pmt">${c.pmt>0?hv(c.pmt)+'<small style="font-size:13px;color:var(--mute);font-weight:400"> /mês</small>':'Já garantida'}</div><p>${S.hide?'':`<b>${brl(c.PV)}</b> de <b>${brl(c.FV)}</b> · `}até ${pd(m.data).toLocaleDateString('pt-BR',{month:'short',year:'numeric'})}</p></div></article>`}).join('')}</div>`
+  :`<div class="cta"><h3>Que tal começar uma meta?</h3><p>Reserva de emergência, viagem, entrada de um imóvel. Diga quanto e até quando: o app calcula quanto guardar por mês.</p><a class="btn acc" href="#metas" data-focus="mNome">Criar meta</a></div>`;
+ // palavra do dia
+ const [t,d]=GLOS[((tipI%GLOS.length)+GLOS.length)%GLOS.length];$('tipT').textContent=t;$('tipD').textContent=d;
+}
+$('hAnos').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cmpAnos=+b.dataset.a;renderHome()});
+$('tipN').addEventListener('click',()=>{tipI++;renderHome()});
+$('eye').addEventListener('click',()=>{S.hide=!S.hide;save();renderAll()});
+let focusNext=null;
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-focus]');if(a)focusNext=a.dataset.focus});
+// tema claro/escuro
+function paintTheme(){const d=document.documentElement.dataset.theme==='dark';$('thBtn').innerHTML=d?SUN:MOON;$('thBtn').setAttribute('aria-label',d?'Usar tema claro':'Usar tema escuro')}
+$('thBtn').addEventListener('click',()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('appinv.theme',t)}catch(e){}paintTheme();renderAll()});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{let s=null;try{s=localStorage.getItem('appinv.theme')}catch(x){}if(!s){document.documentElement.dataset.theme=e.matches?'dark':'light';paintTheme();renderAll()}});
+paintTheme();
 
 // ---------- geral ----------
 let undoFn=null;
 function toast(t,fn){$('toastTxt').textContent=t;undoFn=fn;$('toast').hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').hidden=true,7000)}
 $('toastBtn').addEventListener('click',()=>{undoFn&&undoFn();undoFn=null;$('toast').hidden=true});
-function renderAll(){drawSim();renderCart();renderMetas()}
-const VIEWS=['simulador','carteira','metas','aprender'];
-function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'simulador';
+function renderAll(){drawSim();renderCart();renderMetas();renderHome()}
+const VIEWS=['inicio','simulador','carteira','metas','aprender'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'inicio';
  VIEWS.forEach(n=>$('v-'+n).hidden=n!==v);
  document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- if(v==='simulador')drawSim();if(v==='carteira')renderCart();if(v==='metas')renderMetas()}
-addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+ if(v==='inicio')renderHome();if(v==='simulador')drawSim();if(v==='carteira')renderCart();if(v==='metas')renderMetas()}
+addEventListener('hashchange',()=>{route();scrollTo(0,0);if(focusNext){const f=$(focusNext);focusNext=null;if(f)f.focus()}});
 showTaxas();resetForm();resetMeta();route();renderAll();
 if(Date.now()-(S.taxas.ts||0)>12*36e5)atualizar(false);
 if('serviceWorker'in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
