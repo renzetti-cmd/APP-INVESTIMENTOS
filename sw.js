@@ -1,5 +1,5 @@
 // Guarda o app para abrir mesmo sem internet. Mude a versão a cada atualização do app.
-const CACHE = 'appinv-v1';
+const CACHE = 'appinv-v2';
 const FILES = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', e => {
