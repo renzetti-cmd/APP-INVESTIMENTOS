@@ -24,6 +24,6 @@ Os dados da carteira e das metas ficam salvos só no aparelho (localStorage). Us
 ## Arquivos
 
 - `index.html`: o app inteiro (HTML, CSS e JavaScript).
-- `manifest.json`, `icon.svg`, `sw.js`: deixam o app instalável e abrindo sem internet.
+- `manifest.json`, `icon.svg`, `icons/`, `sw.js`: deixam o app instalável, com ícone próprio na tela de início, e abrindo sem internet.
 
 Simulação educativa e simplificada, não é recomendação de investimento.
