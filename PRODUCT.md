@@ -41,7 +41,7 @@ O dono não marcou como regra fixa: dados só no aparelho, publicação gratuita
 ## Brand Commitments
 
 - Cores preto, branco e laranja: identidade do app, devem ser mantidas (confirmado pelo dono).
-- Nome em uso: "App de investimentos" ("Investimentos" na tela de início).
+- Nome: "Rendivo" (escolhido pelo dono em 23/12/2026). O repositório e o endereço continuam como APP-INVESTIMENTOS.
 - Ícone próprio em `icon.svg` e `icons/`.
 
 ## Evidence on Hand
