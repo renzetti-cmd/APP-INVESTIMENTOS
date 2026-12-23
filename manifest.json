@@ -1,6 +1,6 @@
 {
-  "name": "App de investimentos",
-  "short_name": "Investimentos",
+  "name": "Rendivo: app de investimentos",
+  "short_name": "Rendivo",
   "description": "Simulador, carteira, metas e taxas do Banco Central.",
   "lang": "pt-BR",
   "start_url": "./index.html",

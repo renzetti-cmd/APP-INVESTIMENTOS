@@ -1,4 +1,4 @@
-# APP-investimentos
+# Rendivo
 
 App web de investimentos pessoais, em português, que funciona no celular e no computador.
 
