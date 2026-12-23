@@ -1,0 +1,57 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Users
+
+Público principal (confirmado pelo dono): brasileiros iniciantes em investimentos, que precisam de explicações simples.
+
+O app funciona no celular e no computador e pode ser instalado na tela de início.
+
+## Product Purpose
+
+App de investimentos pessoais em português. A tarefa mais importante (confirmada pelo dono) é **acompanhar a carteira**: abrir e ver logo quanto se tem hoje e quanto sobraria depois do imposto.
+
+Simulador, metas, taxas do dia e a seção Aprender existem hoje como apoio a essa tarefa.
+
+## Operating Context
+
+- A pessoa registra à mão o que já aplicou. O app não se conecta a bancos nem corretoras.
+- Renda fixa: o valor de hoje é estimado com as taxas atuais.
+- Ações, fundos imobiliários e exterior: a pessoa informa o valor atual que aparece na corretora.
+- Selic, CDI e IPCA 12 meses vêm da API do Banco Central (séries SGS 432, 4389 e 13522).
+
+## Capabilities and Constraints
+
+Como o app é hoje (observado no código):
+
+- Cinco seções: Início, Simulador, Carteira, Metas e Aprender.
+- Arquivo único `index.html` com HTML, CSS e JavaScript, sem etapa de build. O README orienta a publicação no GitHub Pages.
+- Dados da carteira e das metas salvos só no aparelho (localStorage), com backup manual por copiar e colar.
+- Abre sem internet (`sw.js`). A versão do cache deve mudar a cada atualização do app.
+- Temas claro e escuro, e botão para esconder os valores.
+- As estimativas de renda fixa usam dias corridos e não consideram IOF nem taxas.
+
+O dono não marcou como regra fixa: dados só no aparelho, publicação gratuita e simples, e funcionamento sem internet. São características atuais; confirme antes de mudar qualquer uma delas.
+
+## Brand Commitments
+
+- Cores preto, branco e laranja: identidade do app, devem ser mantidas (confirmado pelo dono).
+- Nome em uso: "App de investimentos" ("Investimentos" na tela de início).
+- Ícone próprio em `icon.svg` e `icons/`.
+
+## Evidence on Hand
+
+- Taxas reais do Banco Central.
+- Não há no projeto depoimentos, número de usuários, prêmios nem parcerias. Não inventar.
+- Aviso existente no README: "Simulação educativa e simplificada, não é recomendação de investimento."
+
+## Product Principles
+
+1. A carteira vem primeiro: quanto tenho hoje e quanto sobra depois do imposto.
+2. Escrever para quem está começando: explicar os termos em linguagem simples.
+3. Deixar claro o que é estimativa e o que é valor informado pela pessoa.
