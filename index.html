@@ -69,53 +69,79 @@ main:focus{outline:0}
 <style>
 @property --furo{syntax:'<percentage>';inherits:false;initial-value:0%}
 #capa{display:none}
-.capa #capa{display:block;position:fixed;inset:0;z-index:100;overflow:hidden auto;background:#0b0b0c;color:#0b0b0c;--focus:#0b0b0c;--ink:#0b0b0c;color-scheme:light;outline:0}
+.capa #capa{display:block;position:fixed;inset:0;z-index:100;overflow:hidden auto;background:#0b0b0c;color:#0b0b0c;outline:0}
 .capa,.capa body{overflow:hidden}
 .capa .deg i{animation-play-state:paused}
-.cp-f{position:fixed;inset:0;background:radial-gradient(circle at 50% 46%,#ffae6b 0%,#ff7a30 26%,#ff4f00 58%,#d23c00 100%);animation:cpF .75s .42s cubic-bezier(.16,.8,.24,1) backwards}
-@keyframes cpF{from{clip-path:circle(0 at 50% 46%)}to{clip-path:circle(150% at 50% 46%)}}
-.cp-e{position:fixed;inset:0;overflow:hidden;pointer-events:none}
-.cp-e i{position:absolute;left:50%;top:50%;width:46px;height:28px;margin:-14px 0 0 -23px;background:var(--c);clip-path:polygon(0 0,58% 0,100% 100%,42% 100%);transform:translate(calc(var(--x)*1vw),calc(var(--y)*1vh)) rotate(var(--g)) scale(var(--s));animation:cpE .95s calc(.44s + var(--d)) cubic-bezier(.12,.82,.2,1) backwards}
-@keyframes cpE{from{transform:translate(0,0) rotate(0) scale(0)}}
-.cp-c{position:relative;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px;text-align:center}
-.cp-m{width:clamp(76px,11vw,116px);animation:cpM .85s cubic-bezier(.3,.7,.2,1) backwards}
-.cp-m svg{display:block;width:100%;height:auto}
-.cp-m path:first-child{animation:cpT .01s .46s linear backwards}
+#capa:not(.vai)>*{visibility:hidden}
+/* palco laranja */
+.cp-f{position:fixed;inset:0;background:linear-gradient(150deg,#ff9a56 0%,#ff6a1c 34%,#ff4f00 62%,#cf3a00 100%);animation:cpF .7s .42s cubic-bezier(.16,.8,.24,1) backwards}
+@keyframes cpF{from{clip-path:circle(0 at 50% 50%)}to{clip-path:circle(150% at 50% 50%)}}
+.cp-e{position:fixed;inset:0;overflow:hidden;pointer-events:none;--u:clamp(26px,3.6vw,54px);--ky:1}
+.cp-e i{position:absolute;left:0;top:0;width:calc(var(--u)*var(--s)*1.64);height:calc(var(--u)*var(--s));background:var(--c);clip-path:polygon(0 0,58.5% 0,100% 100%,41.5% 100%);transform:translate(calc(var(--x)*1vw),calc(var(--y)*var(--ky)*1vh));animation:cpE 1s calc(.44s + var(--d)) cubic-bezier(.12,.82,.2,1) backwards}
+@keyframes cpE{from{transform:translate(50vw,50vh) scale(0)}}
+/* estrutura: nome no palco, login na área preta cortada em diagonal */
+.cp-g{position:relative;min-height:100dvh;display:grid;grid-template-columns:minmax(0,62fr) minmax(0,38fr)}
+.cp-t{align-self:end;padding:0 0 clamp(36px,7vh,72px) clamp(24px,5vw,80px)}
+.cp-n{margin:0;font-size:min(13.2vw,208px);font-weight:700;letter-spacing:-.04em;line-height:.9;display:flex;align-items:baseline;gap:.012em}
+.cp-n svg{display:block;flex:none;height:.71em;width:auto;overflow:visible;animation:cpM 1.15s cubic-bezier(.3,.7,.2,1) backwards}
+.cp-n path:first-child{animation:cpT .01s .44s linear backwards}
 @keyframes cpT{from{fill:#f3f3f1}}
-.cp-m path:last-child{animation:cpL .01s .46s linear backwards}
+.cp-n path:last-child{animation:cpL .01s .44s linear backwards}
 @keyframes cpL{from{fill:#ff4f00}}
-@keyframes cpM{0%{transform:scale(.7);opacity:0}28%{transform:scale(1);opacity:1}48%{transform:scale(.8)}66%{transform:scale(1.16)}100%{transform:scale(1)}}
-.cp-n{font-size:clamp(60px,12vw,136px);font-weight:700;letter-spacing:-.04em;line-height:1;margin:18px 0 0;animation:cpS .6s .72s cubic-bezier(.16,.8,.24,1) backwards}
-.cp-p{font-size:clamp(17px,1.9vw,22px);line-height:1.35;margin:10px 0 0;animation:cpS .6s .84s cubic-bezier(.16,.8,.24,1) backwards}
-.cp-a{width:min(340px,100%);margin-top:34px;display:grid;gap:10px;animation:cpS .6s .98s cubic-bezier(.16,.8,.24,1) backwards}
-@keyframes cpS{from{transform:translateY(26px);opacity:0}}
-.cp-a button{min-height:52px;border-radius:12px;font-weight:500;cursor:pointer;padding:8px 18px;border:2px solid #0b0b0c;background:#0b0b0c;color:#fff}
-.cp-a button:hover{background:#26262a}
-.cp-a .sec{background:transparent;color:#0b0b0c}.cp-a .sec:hover{background:rgba(11,11,12,.1)}
-.cp-a .lk{border-color:transparent;background:none;color:#0b0b0c;min-height:44px;text-decoration:underline;text-underline-offset:4px}
-.cp-a form{display:grid;gap:10px;text-align:start}
-.cp-a label{color:#0b0b0c;margin:0 0 -4px;font-weight:500}
-.cp-a input{width:100%;min-height:52px;border:2px solid #0b0b0c;border-radius:12px;background:#fff;color:#0b0b0c;padding:8px 14px}
-.cp-a .sn{position:relative}.cp-a .sn input{padding-right:96px}
-.cp-a .sn button{position:absolute;right:4px;top:4px;min-height:44px;padding:4px 12px;border:0;background:none;color:#0b0b0c;font-size:14px;text-decoration:underline;text-underline-offset:3px}
-.cp-a p{margin:0;font-size:14px;line-height:1.45}
-.cp-a .er{background:#0b0b0c;color:#fff;border-radius:10px;padding:10px 14px}
-/* telas estreitas: estilhaços menores e mais na borda, longe do texto; com o formulário aberto, recuam mais */
-.cp-e{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
-@media(max-width:699px){.cp-e i{width:28px;height:17px;margin:-8px 0 0 -14px}.cp-e{transform:scale(1.08,1)}#capa:has(form,.er) .cp-e{transform:scale(1.2,1.1)}}
-@media(max-height:660px){#capa:has(form,.er) :is(.cp-m,.cp-p){display:none}#capa:has(form,.er) .cp-a{margin-top:18px}}
+@keyframes cpM{0%{transform:translate(var(--dx,0),var(--dy,0)) scale(.8);opacity:0}14%{opacity:1}22%{transform:translate(var(--dx,0),var(--dy,0)) scale(1)}35%{transform:translate(var(--dx,0),var(--dy,0)) scale(.78)}48%{transform:translate(var(--dx,0),var(--dy,0)) scale(1.35)}62%{transform:translate(var(--dx,0),var(--dy,0)) scale(1.28)}100%{transform:none}}
+.cp-n span{animation:cpW .55s .98s cubic-bezier(.16,.8,.24,1) backwards}
+@keyframes cpW{from{clip-path:inset(-10% 100% -20% 0);transform:translateX(-.35em)}to{clip-path:inset(-10% -5% -20% 0);transform:none}}
+.cp-p{font-size:clamp(17px,1.9vw,27px);line-height:1.3;margin:.5em 0 0;font-weight:500;animation:cpS .5s 1.16s cubic-bezier(.16,.8,.24,1) backwards}
+@keyframes cpS{from{transform:translateY(20px);opacity:0}}
+.cp-l{position:relative;display:flex;flex-direction:column;justify-content:center;padding:40px clamp(28px,4.4vw,72px) 40px 0;color:#f3f3f1;--ink:#f3f3f1;--focus:#fff;color-scheme:dark}
+.cp-l::before{content:"";position:fixed;inset:0;background:#0b0b0c;clip-path:polygon(55% 0,100% 0,100% 100%,68% 100%);animation:cpD .6s .86s cubic-bezier(.16,.8,.24,1) backwards}
+@keyframes cpD{from{transform:translateX(46%)}}
+.cp-a{position:relative;width:100%;max-width:372px;margin-left:auto;display:grid;gap:12px;animation:cpS .5s 1.2s cubic-bezier(.16,.8,.24,1) backwards}
+.cp-a h2{font-size:clamp(28px,2.7vw,38px);letter-spacing:-.03em;text-wrap:balance}
+.cp-a p{margin:0;text-wrap:balance;font-size:16px;line-height:1.5;color:#c3c5ca}
+.cp-a h2+p{margin-bottom:14px}.cp-a h2+form{margin-top:10px}
+.cp-a button{min-height:54px;border-radius:12px;font-weight:500;cursor:pointer;padding:8px 18px;border:1px solid #ff4f00;background:#ff4f00;color:#0b0b0c}
+.cp-a button:hover{background:#ff6a26}
+.cp-a button:disabled{opacity:.65;cursor:progress}
+.cp-a .sec{background:none;border-color:#6b6e75;color:#f3f3f1}.cp-a .sec:hover{background:#1b1c1f;border-color:#f3f3f1}
+.cp-a .lk{border:0;background:none;color:#f3f3f1;min-height:44px;justify-self:start;padding:8px 0;text-decoration:underline;text-underline-offset:4px}.cp-a .lk:hover{color:#ff8a4d}
+.cp-a form{display:grid;gap:8px}
+.cp-a label{color:#f3f3f1;margin:8px 0 0;font-weight:500}
+.cp-a input{width:100%;min-height:54px;border:1px solid #6b6e75;border-radius:12px;background:#161719;color:#f3f3f1;padding:8px 16px;caret-color:#ff4f00}
+.cp-a input:hover{border-color:#9b9fa7}
+.cp-a input:focus-visible{outline:2px solid #ff4f00;outline-offset:0;border-color:#ff4f00}
+.cp-a form>button{margin-top:12px}
+.cp-a form p{font-size:14px}
+.cp-a .sn{position:relative}.cp-a .sn input{padding-right:100px}
+.cp-a .sn button{position:absolute;right:5px;top:5px;min-height:44px;padding:4px 12px;border:0;background:none;color:#f3f3f1;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.cp-a p.er{color:#ff9a66;font-weight:500}
+@media(min-width:861px) and (max-width:1279px){.cp-l::before{clip-path:polygon(52% 0,100% 0,100% 100%,60% 100%)}}
+/* celular: o corte fica na horizontal e a área preta cresce conforme o conteúdo */
+@media(max-width:860px){
+.cp-g{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(150px,1fr) auto}
+.cp-t{padding:20px 24px 16px}
+.cp-n{font-size:min(22.8vw,150px,30vh)}
+.cp-p{margin-top:.6em}
+.cp-l{padding:92px 24px max(28px,env(safe-area-inset-bottom))}
+.cp-l::before{position:absolute;clip-path:polygon(0 0,100% 64px,100% 100%,0 100%)}
+@keyframes cpD{from{transform:translateY(100%)}}
+.cp-a{max-width:440px;margin:0 auto}
+.cp-e{--ky:.56;--u:21px;transition:opacity .2s}
+}
+@media(max-width:860px){#capa:has(form,[data-c=apagar]) .cp-e{opacity:0}}
+@media(max-width:860px) and (max-height:760px){#capa:has(form,[data-c=apagar]) .cp-p{display:none}#capa:has(form,[data-c=apagar]) .cp-g{grid-template-rows:minmax(96px,1fr) auto}#capa:has(form,[data-c=apagar]) .cp-l{padding-top:78px}}
 /* saída: abre um buraco no centro e joga os estilhaços para fora */
-.sai#capa{background:none;pointer-events:none;animation:cpX .62s cubic-bezier(.5,0,.75,.4) forwards;-webkit-mask-image:radial-gradient(circle at 50% 46%,transparent var(--furo),#000 calc(var(--furo) + .5%));mask-image:radial-gradient(circle at 50% 46%,transparent var(--furo),#000 calc(var(--furo) + .5%))}
+.sai#capa{background:none;pointer-events:none;animation:cpX .62s cubic-bezier(.5,0,.75,.4) forwards;-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent var(--furo),#000 calc(var(--furo) + .5%));mask-image:radial-gradient(circle at 50% 50%,transparent var(--furo),#000 calc(var(--furo) + .5%))}
 @keyframes cpX{to{--furo:110%}}
-.sai .cp-c{transition:transform .28s ease-in,opacity .24s;transform:scale(1.25);opacity:0}
-.sai .cp-e i{transition:transform .6s cubic-bezier(.5,0,.8,.5);transform:translate(calc(var(--x)*2vw),calc(var(--y)*2vh)) rotate(calc(var(--g)*2)) scale(calc(var(--s)*2))}
+.sai .cp-e i{transition:transform .6s cubic-bezier(.5,0,.8,.5);transform:translate(calc((var(--x) - 50)*2.4vw + 50vw),calc((var(--y) - 50)*2.4vh + 50vh)) scale(1.8)}
 </style>
-<div id="capa" role="dialog" aria-modal="true" aria-labelledby="cpNome" tabindex="-1">
-<div class="cp-f"></div><div class="cp-e" aria-hidden="true"><i style="--x:52.2;--y:-0.3;--g:88deg;--s:1.04;--c:#0b0b0c;--d:75ms"></i><i style="--x:47.2;--y:7.2;--g:-55deg;--s:0.57;--c:#fff;--d:38ms"></i><i style="--x:51.8;--y:17.7;--g:-129deg;--s:1.22;--c:#ffbd80;--d:50ms"></i><i style="--x:48.8;--y:33.8;--g:-70deg;--s:1.26;--c:#0b0b0c;--d:67ms"></i><i style="--x:51.7;--y:42.7;--g:-135deg;--s:1.46;--c:#ffd9b3;--d:41ms"></i><i style="--x:36.5;--y:47.7;--g:0deg;--s:1.10;--c:#a82a00;--d:84ms"></i><i style="--x:25.9;--y:46.5;--g:132deg;--s:1.74;--c:#0b0b0c;--d:10ms"></i><i style="--x:11.6;--y:44.5;--g:-3deg;--s:0.49;--c:#fff;--d:72ms"></i><i style="--x:3.2;--y:51.3;--g:47deg;--s:0.54;--c:#ffbd80;--d:2ms"></i><i style="--x:-5.8;--y:44.3;--g:-124deg;--s:1.06;--c:#0b0b0c;--d:90ms"></i><i style="--x:-13.3;--y:48.9;--g:-12deg;--s:0.89;--c:#ffd9b3;--d:39ms"></i><i style="--x:-23.9;--y:50.3;--g:-90deg;--s:0.62;--c:#a82a00;--d:90ms"></i><i style="--x:-34.9;--y:50.8;--g:-60deg;--s:1.34;--c:#0b0b0c;--d:24ms"></i><i style="--x:-50.1;--y:46.2;--g:-83deg;--s:0.99;--c:#fff;--d:49ms"></i><i style="--x:-44.3;--y:30.1;--g:-12deg;--s:1.57;--c:#ffbd80;--d:75ms"></i><i style="--x:-44.3;--y:18.3;--g:51deg;--s:1.74;--c:#0b0b0c;--d:77ms"></i><i style="--x:-52.9;--y:9.0;--g:-41deg;--s:1.02;--c:#ffd9b3;--d:1ms"></i><i style="--x:-45.3;--y:-1.4;--g:-113deg;--s:0.55;--c:#a82a00;--d:26ms"></i><i style="--x:-48.6;--y:-9.5;--g:40deg;--s:1.26;--c:#0b0b0c;--d:16ms"></i><i style="--x:-48.3;--y:-21.6;--g:47deg;--s:0.69;--c:#fff;--d:19ms"></i><i style="--x:-48.7;--y:-28.8;--g:-53deg;--s:0.66;--c:#ffbd80;--d:80ms"></i><i style="--x:-52.2;--y:-52.5;--g:97deg;--s:1.23;--c:#0b0b0c;--d:53ms"></i><i style="--x:-39.9;--y:-47.6;--g:-20deg;--s:0.76;--c:#ffd9b3;--d:90ms"></i><i style="--x:-26.7;--y:-52.0;--g:101deg;--s:0.83;--c:#a82a00;--d:22ms"></i><i style="--x:-10.1;--y:-43.4;--g:95deg;--s:1.18;--c:#0b0b0c;--d:78ms"></i><i style="--x:-4.2;--y:-52.1;--g:-46deg;--s:1.42;--c:#fff;--d:8ms"></i><i style="--x:2.9;--y:-42.7;--g:-60deg;--s:0.82;--c:#ffbd80;--d:67ms"></i><i style="--x:13.5;--y:-46.0;--g:80deg;--s:1.72;--c:#0b0b0c;--d:84ms"></i><i style="--x:27.8;--y:-52.4;--g:-133deg;--s:1.65;--c:#ffd9b3;--d:60ms"></i><i style="--x:43.6;--y:-52.6;--g:-140deg;--s:1.23;--c:#a82a00;--d:9ms"></i><i style="--x:45.5;--y:-41.7;--g:-113deg;--s:0.55;--c:#0b0b0c;--d:69ms"></i><i style="--x:52.3;--y:-33.5;--g:-84deg;--s:1.48;--c:#fff;--d:43ms"></i><i style="--x:51.9;--y:-21.1;--g:63deg;--s:1.68;--c:#ffbd80;--d:3ms"></i><i style="--x:48.9;--y:-7.1;--g:45deg;--s:0.94;--c:#0b0b0c;--d:1ms"></i></div>
-<div class="cp-c"><div class="cp-m"><svg viewBox="122 104 268 304" aria-hidden="true"><path fill="#0b0b0c" fill-rule="evenodd" d="M122 104H278a90 90 0 0 1 0 180H202V408H122ZM202 172V216H270a22 22 0 0 0 0-44Z"/><path fill="#fff" d="M226 308H322L390 408H294Z"/></svg></div>
-<p class="cp-n" id="cpNome">Rendivo</p>
-<p class="cp-p">Quanto seu dinheiro vale de verdade.</p>
-<div class="cp-a" id="cpA"></div></div>
+<div id="capa" role="dialog" aria-modal="true" aria-label="Entrada do Rendivo" tabindex="-1">
+<div class="cp-f"></div><div class="cp-e" aria-hidden="true"><i style="--x:16;--y:60;--s:0.35;--c:#0b0b0c;--d:0ms"></i><i style="--x:21;--y:49;--s:0.5;--c:#ffc08a;--d:13ms"></i><i style="--x:29;--y:56;--s:0.45;--c:#fff;--d:26ms"></i><i style="--x:12;--y:41;--s:0.5;--c:#0b0b0c;--d:39ms"></i><i style="--x:27;--y:37;--s:0.8;--c:#b83200;--d:52ms"></i><i style="--x:38;--y:45;--s:0.7;--c:#0b0b0c;--d:65ms"></i><i style="--x:9;--y:22;--s:0.75;--c:#fff;--d:78ms"></i><i style="--x:20;--y:20;--s:1.15;--c:#0b0b0c;--d:1ms"></i><i style="--x:35;--y:22;--s:1.5;--c:#ffc08a;--d:14ms"></i><i style="--x:47;--y:32;--s:1.1;--c:#0b0b0c;--d:27ms"></i><i style="--x:52;--y:50;--s:0.75;--c:#0b0b0c;--d:40ms"></i><i style="--x:29;--y:4;--s:1.7;--c:#b83200;--d:53ms"></i><i style="--x:46;--y:9;--s:1.9;--c:#fff;--d:66ms"></i><i style="--x:63;--y:20;--s:2;--c:#fff;--d:79ms"></i><i style="--x:61;--y:42;--s:1.4;--c:#ffc08a;--d:2ms"></i><i style="--x:8;--y:3;--s:1.1;--c:#ffc08a;--d:15ms"></i></div>
+<div class="cp-g">
+<div class="cp-t"><p class="cp-n" role="img" aria-label="Rendivo"><svg id="cpR" viewBox="122 104 268 304" aria-hidden="true"><path fill="#0b0b0c" fill-rule="evenodd" d="M122 104H278a90 90 0 0 1 0 180H202V408H122ZM202 172V216H270a22 22 0 0 0 0-44Z"/><path fill="#fff" d="M226 308H322L390 408H294Z"/></svg><span aria-hidden="true">endivo</span></p>
+<p class="cp-p">Quanto seu dinheiro vale de verdade.</p></div>
+<div class="cp-l"><div class="cp-a" id="cpA"></div></div>
+</div>
 </div>
 
 <a class="skip" href="#main">Pular para o conteúdo</a>
@@ -966,13 +992,16 @@ function entrar(){try{sessionStorage.setItem('appinv.aberto','1')}catch(e){}
  trava(false);pinta();capa.classList.add('sai');
  const fim=()=>{H.classList.remove('capa');capa.classList.remove('sai');A.innerHTML='';$('main').focus({preventScroll:true})};
  matchMedia('(prefers-reduced-motion:reduce)').matches?fim():setTimeout(fim,620)}
-function abrir(){H.classList.add('capa');trava(true);inicio();capa.focus({preventScroll:true})}
+function abrir(){H.classList.add('capa');trava(true);inicio();capa.classList.remove('vai');
+ // o R nasce no centro da tela e depois ocupa seu lugar no nome
+ const b=$('cpR').getBoundingClientRect();capa.style.setProperty('--dx',innerWidth/2-b.left-b.width/2+'px');capa.style.setProperty('--dy',innerHeight/2-b.top-b.height/2+'px');
+ capa.classList.add('vai');capa.focus({preventScroll:true})}
 function inicio(foco){const a=ler();
- A.innerHTML=a?'<button type="button" data-c="login">Entrar com login e senha</button>'
-  :(cripto?'<button type="button" data-c="criar">Criar login e senha</button>':'')+'<button type="button" class="sec" data-c="livre">Entrar sem senha</button>';
+ A.innerHTML=a?'<h2>Bom te ver de novo</h2><p>Sua carteira está protegida.</p><button type="button" data-c="login">Entrar com login e senha</button>'
+  :'<h2>Vamos começar</h2>'+(cripto?'<p>Proteja sua carteira com login e senha ou entre direto.</p>':'')+(cripto?'<button type="button" data-c="criar">Criar login e senha</button>':'')+'<button type="button" class="sec" data-c="livre">Entrar sem senha</button>';
  if(foco)A.querySelector('button').focus()}
 function form(novo){
- A.innerHTML=`<form><label for="cpL">Login</label><input id="cpL" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="60" required>
+ A.innerHTML=`<h2>${novo?'Crie seu login':'Entre com seu login'}</h2><form><label for="cpL">Login</label><input id="cpL" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="60" required>
  <label for="cpS">Senha</label><div class="sn"><input id="cpS" name="password" type="password" autocomplete="${novo?'new-password':'current-password'}" ${novo?'minlength="6" ':''}maxlength="200" required><button type="button" data-c="ver" aria-pressed="false">Mostrar</button></div>
  ${novo?'<p>Use pelo menos 6 caracteres. O login vale só neste aparelho e a senha não pode ser recuperada, então guarde bem.</p>':''}
  <p class="er" role="alert" hidden></p><button type="submit">${novo?'Criar e entrar':'Entrar'}</button></form>
@@ -988,7 +1017,7 @@ function form(novo){
    else if(await confere(ler(),l,s))entrar();
    else{falha('Login ou senha não conferem. Tente de novo.');$('cpS').select()}
   }catch(x){falha('Não deu para concluir neste navegador. Tente de novo.')}})}
-function esqueci(){A.innerHTML='<p class="er" role="alert">A senha não pode ser recuperada. Para voltar a usar o app, é preciso apagar a carteira, as metas e o login deste aparelho. Se você guardou um backup, pode importar depois.</p><button type="button" data-c="login">Tentar a senha de novo</button><button type="button" class="sec" data-c="apagar">Apagar tudo e recomeçar</button>';A.querySelector('button').focus()}
+function esqueci(){A.innerHTML='<h2>Esqueceu a senha?</h2><p role="alert">A senha não pode ser recuperada. Para voltar a usar o app, é preciso apagar a carteira, as metas e o login deste aparelho. Se você guardou um backup, pode importar depois.</p><button type="button" data-c="login">Tentar a senha de novo</button><button type="button" class="sec" data-c="apagar">Apagar tudo e recomeçar</button>';A.querySelector('button').focus()}
 A.addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;const c=b.dataset.c;
  if(c==='livre'&&!ler())entrar();
  if(c==='login')form(false);if(c==='criar')form(true);if(c==='volta')inicio(true);if(c==='esqueci')esqueci();
