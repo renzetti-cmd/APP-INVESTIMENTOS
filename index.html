@@ -55,8 +55,7 @@ header{--focus:#ff4f00;background:#0b0b0c;color:#eceef0;padding-top:18px}
 @media(min-width:700px){header{position:sticky;top:0;z-index:5}}
 .hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
 .logo{font-size:20px;font-weight:700;display:flex;align-items:center;gap:10px}
-.logo i{width:28px;height:28px;border-radius:8px;background:var(--acc);display:grid;place-items:center;color:#0b0b0c}
-.logo i svg{width:18px;height:18px}
+.logo svg{height:26px;width:auto;flex:none}
 .hr{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .icb{background:none;border:1px solid #3a3d42;color:#eceef0;border-radius:99px;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;flex:none}
 .icb:hover{border-color:#eceef0}
@@ -83,7 +82,7 @@ nav svg{width:18px;height:18px;flex:none}
 </style>
 <header><div class="wrap">
 <div class="hd">
-<div class="logo"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16l5-5 4 3 7-7"/></svg></i>Rendivo</div>
+<div class="logo"><svg viewBox="122 104 268 304" aria-hidden="true"><path fill="#f3f3f1" fill-rule="evenodd" d="M122 104H278a90 90 0 0 1 0 180H202V408H122ZM202 172V216H270a22 22 0 0 0 0-44Z"/><path fill="#ff4f00" d="M226 308H322L390 408H294Z"/></svg>Rendivo</div>
 <div class="taxas"><span class="t1">Selic <b id="tSelic">–</b></span><span class="t1">CDI <b id="tCdi">–</b></span><span class="t1">IPCA 12m <b id="tIpca">–</b></span><span class="t1" id="tFonte"></span><button class="t1 atz" type="button">Atualizar</button><button class="icb" id="thBtn" type="button"></button></div>
 </div>
 <nav aria-label="Seções">
