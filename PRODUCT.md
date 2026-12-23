@@ -29,6 +29,7 @@ Simulador, metas, taxas do dia e a seção Aprender existem hoje como apoio a es
 
 Como o app é hoje (observado no código):
 
+- Slogan, usado nas boas-vindas da Início: “Quanto seu dinheiro vale de verdade.”
 - Cinco seções: Início, Simulador, Carteira, Metas e Aprender.
 - Arquivo único `index.html` com HTML, CSS e JavaScript, sem etapa de build. O README orienta a publicação no GitHub Pages.
 - Dados da carteira e das metas salvos só no aparelho (localStorage), com backup manual por copiar e colar.
