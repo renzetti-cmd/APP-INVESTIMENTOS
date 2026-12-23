@@ -405,9 +405,9 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:44px;margin:0}
 <div>
 <h1>Quanto o seu dinheiro viraria?</h1>
 <label for="ini">Começo com</label>
-<div class="money"><span>R$</span><input id="ini" type="number" inputmode="decimal" min="0" step="any" value="10000"></div>
+<div class="money"><span>R$</span><input id="ini" type="text" inputmode="decimal" autocomplete="off" data-n="brl" value="10.000,00"></div>
 <label for="mes">E guardo todo mês</label>
-<div class="money"><span>R$</span><input id="mes" type="number" inputmode="decimal" min="0" step="any" value="500"></div>
+<div class="money"><span>R$</span><input id="mes" type="text" inputmode="decimal" autocomplete="off" data-n="brl" value="500,00"></div>
 <label for="anos" class="pz"><span>Durante</span><b id="anosTxt"></b></label>
 <input id="anos" type="range" min="1" max="30" value="5">
 </div>
@@ -431,8 +431,8 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:44px;margin:0}
 <div class="seg" id="cen" role="group" aria-labelledby="cenL"><button type="button" data-c="0">Pessimista</button><button type="button" data-c="1">Moderado</button><button type="button" data-c="2">Otimista</button></div>
 <p class="note">Renda variável não tem rendimento garantido. Os cenários são hipóteses para estudo, não previsões.</p>
 <div class="pair" style="margin-top:12px">
-<div><label for="cdi">CDI ao ano (%)</label><input id="cdi" type="number" inputmode="decimal" step="0.05"></div>
-<div><label for="ipca">IPCA 12 meses (%)</label><input id="ipca" type="number" inputmode="decimal" step="0.05"></div>
+<div><label for="cdi">CDI ao ano (%)</label><input id="cdi" type="text" inputmode="decimal" autocomplete="off" data-n="pct"></div>
+<div><label for="ipca">IPCA 12 meses (%)</label><input id="ipca" type="text" inputmode="decimal" autocomplete="off" data-n="pct"></div>
 </div>
 <p class="note">Digite outros números para testar. O teste vale só aqui no simulador: sua carteira não muda.</p>
 <button class="btn ghost" type="button" id="txVolta" style="margin-top:10px" hidden>Voltar às taxas do dia</button>
@@ -457,11 +457,35 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:44px;margin:0}
 .ac .v{text-align:end;font-size:20px;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ac .v small{display:block;font-size:14px;letter-spacing:0}
 .ac .acts{grid-column:2/-1;margin-top:6px}
+.ac .hs{grid-column:2/-1}.ac .acts .pri{background:none;color:var(--ink)}
 .ac .rc b{font-size:15px}
+@media(max-width:760px){.tb .vz1{display:none!important}}
 @media(max-width:480px){.ac .v{grid-column:2;text-align:start}}
 .up{color:var(--up)}.down{color:var(--down)}
+.pilha{display:grid;gap:20px}
+.acts .pri{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:500}
+.acts a{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;min-height:44px;padding:4px 14px;font-size:14px;color:var(--ink);text-decoration:none}.acts a:hover{border-color:var(--ink)}
+/* conta de quantidade × preço */
+.demo{margin-top:16px;padding-top:4px;border-top:2px solid var(--ink);font-variant-numeric:tabular-nums}
+.demo div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.demo div:first-child{border-top:0}.demo span{color:var(--mute)}.demo b{font-weight:500}
+.demo .tt1 b{font-size:22px;letter-spacing:-.02em;line-height:1.2}
+.demo small{font-size:14px}
+.demo p{margin:4px 0 0;font-size:14px}
+/* lançamento dentro do cartão */
+.lf{grid-column:1/-1;border-top:1px solid var(--line);padding-top:4px;margin-top:8px}
+.lf .seg{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px;border:0;padding:0}
+.lf .seg label{position:relative;margin:0;min-height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer}
+.lf .seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.lf .seg label:has(:checked){background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:500}
+.lf .seg label:has(:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
+.hs{grid-column:1/-1;font-size:14px}.hs summary{cursor:pointer;color:var(--mute);min-height:44px;display:list-item;padding:11px 0}
+.hs ul{list-style:none;margin:0;padding:0;font-variant-numeric:tabular-nums}
+.hs li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;border-top:1px solid var(--line);padding:8px 0;min-height:44px}
+.hs li span{color:var(--mute)}.hs li b{font-weight:500;margin-left:auto}
+.hs li button{border:0;background:none;text-decoration:underline;text-underline-offset:3px;min-height:44px;font-size:14px;cursor:pointer;padding:4px 0 4px 8px}
 .empty{text-align:center;padding:30px 10px;color:var(--mute)}
-.formrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+.formrow{display:grid;align-items:end;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
 .formrow>div{grid-column:span 1}.formrow>.full{grid-column:1/-1}
 .fbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 details.bk{margin-top:16px;font-size:14px}
@@ -481,9 +505,16 @@ details.bk textarea{width:100%;min-height:90px;font:13px ui-monospace,monospace;
 <div class="panel"><h2>Por tipo</h2><div id="alloc"></div></div>
 </div>
 <div class="wrap cgrid">
+<div class="pilha">
 <div class="panel">
 <h2>Aplicações</h2>
 <div id="lista"></div>
+</div>
+<div class="panel" id="pPap" hidden>
+<h2>Suas ações e cotas</h2>
+<table class="tb num" id="papeis"></table>
+<p class="note" id="papN"></p>
+</div>
 </div>
 <div class="panel">
 <h2 id="fTit">Adicionar aplicação</h2>
@@ -491,16 +522,21 @@ details.bk textarea{width:100%;min-height:90px;font:13px ui-monospace,monospace;
 <div class="formrow">
 <div class="full"><label for="cNome">Nome</label><input class="fld" id="cNome" required placeholder="Ex.: CDB Banco X 2028"></div>
 <div><label for="cTipo">Tipo</label><select class="fld" id="cTipo"></select></div>
-<div><label for="cModo">Rendimento</label><select class="fld" id="cModo">
+<div id="wPor"><label for="cPor">Como lançar</label><select class="fld" id="cPor"><option value="qtd">Por quantidade</option><option value="valor">Pelo valor total</option></select></div>
+<div id="wModo"><label for="cModo">Rendimento</label><select class="fld" id="cModo">
 <option value="cdi">% do CDI</option><option value="pre">Prefixado (% a.a.)</option><option value="ipca">IPCA + %</option><option value="poup">Regra da poupança</option><option value="manual">Informo o valor atual</option></select></div>
-<div><label for="cValor">Valor aplicado (R$)</label><input class="fld" id="cValor" type="number" inputmode="decimal" min="0" step="any" required></div>
+<div id="wQtd"><label for="cQtd" id="lQtd">Quantas ações</label><input class="fld" id="cQtd" type="text" inputmode="decimal" autocomplete="off" data-n="qtd" data-d="0" data-pos placeholder="0"></div>
+<div id="wPreco"><label for="cPreco" id="lPreco">Preço por ação (R$)</label><input class="fld" id="cPreco" type="text" inputmode="decimal" autocomplete="off" data-n="brl" data-d="4" data-pos placeholder="0,00"></div>
+<div id="wHoje"><label for="cHoje">Preço de hoje (R$)</label><input class="fld" id="cHoje" type="text" inputmode="decimal" autocomplete="off" data-n="brl" data-d="4" data-pos placeholder="Opcional"></div>
+<div id="wValor"><label for="cValor">Valor aplicado (R$)</label><input class="fld" id="cValor" type="text" inputmode="decimal" autocomplete="off" data-n="brl" placeholder="0,00" required></div>
 <div><label for="cData">Data da aplicação</label><input class="fld" id="cData" type="date" required></div>
-<div id="wTaxa"><label for="cTaxa" id="lTaxa">Taxa</label><input class="fld" id="cTaxa" type="number" inputmode="decimal" step="0.01"></div>
-<div id="wAtual"><label for="cAtual">Valor atual (R$)</label><input class="fld" id="cAtual" type="number" inputmode="decimal" min="0" step="any"></div>
+<div id="wTaxa"><label for="cTaxa" id="lTaxa">Taxa</label><input class="fld" id="cTaxa" type="text" inputmode="decimal" autocomplete="off" data-n="pct"></div>
+<div id="wAtual"><label for="cAtual">Valor atual (R$)</label><input class="fld" id="cAtual" type="text" inputmode="decimal" autocomplete="off" data-n="brl" placeholder="0,00"></div>
 </div>
+<div class="demo" id="cDemo" role="status" hidden></div>
 <div class="fbtns"><button class="btn" type="submit" id="fOk">Adicionar</button><button class="btn ghost" type="button" id="fCancel" hidden>Cancelar edição</button></div>
 </form>
-<p class="note">Renda fixa: o valor de hoje é estimado com as taxas atuais e dias corridos, sem IOF (cobrado só nos primeiros 30 dias) nem taxas. Ações, fundos imobiliários e exterior: você informa o valor atual que aparece na corretora.</p>
+<p class="note">Renda fixa: o valor de hoje é estimado com as taxas atuais e dias corridos, sem IOF (cobrado só nos primeiros 30 dias) nem taxas. Ações, fundos imobiliários e exterior: você informa o preço de hoje que aparece na corretora.</p>
 <details class="bk" id="acD"><summary>Login e senha</summary>
 <div id="acBox"></div>
 <p class="note" id="acMsg" role="status"></p>
@@ -547,10 +583,10 @@ details.bk textarea{width:100%;min-height:90px;font:13px ui-monospace,monospace;
 <form id="fMeta" autocomplete="off">
 <div class="formrow">
 <div class="full"><label for="mNome">Nome da meta</label><input class="fld" id="mNome" required placeholder="Ex.: Reserva de emergência"></div>
-<div><label for="mAlvo">Quero juntar (R$)</label><input class="fld" id="mAlvo" type="number" inputmode="decimal" min="0.01" step="any" required></div>
+<div><label for="mAlvo">Quero juntar (R$)</label><input class="fld" id="mAlvo" type="text" inputmode="decimal" autocomplete="off" data-n="brl" data-pos placeholder="0,00" required></div>
 <div><label for="mData">Até</label><input class="fld" id="mData" type="date" required></div>
-<div><label for="mIni">Já tenho (R$)</label><input class="fld" id="mIni" type="number" inputmode="decimal" min="0" step="any" value="0"></div>
-<div><label for="mTaxa">Rendimento líquido (% a.a.)</label><input class="fld" id="mTaxa" type="number" inputmode="decimal" step="0.1"></div>
+<div><label for="mIni">Já tenho (R$)</label><input class="fld" id="mIni" type="text" inputmode="decimal" autocomplete="off" data-n="brl" placeholder="0,00" value="0,00"></div>
+<div><label for="mTaxa">Rendimento líquido (% a.a.)</label><input class="fld" id="mTaxa" type="text" inputmode="decimal" autocomplete="off" data-n="pct"></div>
 <div class="full"><label class="chk"><input type="checkbox" id="mCart"> Usar o total líquido da minha carteira como o que já tenho</label></div>
 </div>
 <div class="fbtns"><button class="btn" type="submit" id="mOk">Criar meta</button><button class="btn ghost" type="button" id="mCancel" hidden>Cancelar edição</button></div>
@@ -562,30 +598,105 @@ details.bk textarea{width:100%;min-height:90px;font:13px ui-monospace,monospace;
 
 <!-- ===================== APRENDER ===================== -->
 <style>
-.lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;padding-block:20px}
-.lcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
-.lcard h3{font-size:18px;display:flex;align-items:center;gap:8px;margin-bottom:6px}
-.lcard h3 i{width:12px;height:12px;border-radius:50%;flex:none}
-.lcard p{margin:0 0 10px;font-size:15px}
-.lcard dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0;font-size:14px}
-.lcard dt{color:var(--mute)}.lcard dd{margin:0}
-.glos{background:#0b0b0c;color:#eceef0;padding:32px 0 40px;border-top:3px solid var(--acc)}
+.so{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.apt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:center;margin-top:20px}
+.apt h2{font-size:clamp(22px,2.6vw,30px);letter-spacing:-.02em;text-wrap:balance}
+.apt p{margin:8px 0 0;color:var(--mute);max-width:56ch}
+.apt .btn{text-align:center;justify-content:center}
+.pb{grid-column:1/-1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.pb i{display:block;height:100%;background:var(--acc)}
+@media(max-width:700px){.apt{grid-template-columns:minmax(0,1fr)}}
+.trl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px;padding-block:20px;align-items:start}
+@media(max-width:860px){.trl{grid-template-columns:minmax(0,1fr)}}
+.apl{list-style:none;margin:0;padding:0}
+#apMod{columns:2;column-gap:32px}#apMod li{break-inside:avoid}
+@media(max-width:1000px){#apMod{columns:1}}
+.apl a{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;min-height:44px}
+.apl i{width:12px;height:12px;border-radius:4px;flex:none;margin-top:6px}
+.apl a>span{flex:1}.apl b{font-weight:500;font-size:17px;text-underline-offset:4px}
+.apl a:hover b{text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px}
+.apl small{display:block;font-size:14px;line-height:1.45;color:var(--mute);margin-top:2px}
+.apl em{color:var(--up);flex:none;position:relative}.apl svg{width:20px;height:20px;display:block;margin-top:2px}
+.cmp summary{cursor:pointer;min-height:44px;padding:8px 0}.cmp h2{display:inline;font-size:20px}.cmp table{margin-top:12px}
+/* tabela que vira lista no celular */
+.tb{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.tb th,.tb td{text-align:start;padding:12px 12px 12px 0;border-top:1px solid var(--line);vertical-align:top;font-weight:400}
+.tb thead th{border-top:0;color:var(--mute);font-size:13px;padding-top:0}
+.tb tbody th,.tb tfoot th{font-weight:500;font-size:15px;overflow-wrap:anywhere}
+.tb tfoot :is(th,td){border-top:2px solid var(--ink);font-weight:500}
+.tb a{color:var(--ink);text-underline-offset:4px;text-decoration-color:var(--acc)}
+.tb.num :is(td,thead th:not(:first-child)){text-align:end;padding:12px 0 12px 12px}
+.tb.num :is(tbody td,th){white-space:nowrap}.tb.num tbody th{white-space:normal;min-width:84px;overflow-wrap:break-word}.tb.num thead th{vertical-align:bottom}
+.tb.num small{display:block;font-size:13px;font-weight:400}.tb.num b{font-weight:500}
+@media(max-width:760px){.tb,.tb tbody,.tb tfoot,.tb tr,.tb th,.tb td{display:block}.tb thead{display:none}
+.tb tr{padding:12px 0;border-top:1px solid var(--line)}.tb tbody tr:first-child{border-top:0}.tb tfoot tr{border-top:2px solid var(--ink)}
+.tb :is(tbody,tfoot) :is(th,td){border:0;padding:3px 0}.tb a{display:inline-block;padding:10px 0}
+.tb td,.tb.num td{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;text-align:end;padding:3px 0;white-space:normal}
+.tb td::before{content:attr(data-l);color:var(--mute);text-align:start;font-weight:400}}
+/* aula */
+.aul{display:grid;grid-template-columns:minmax(0,256px) minmax(0,1fr);gap:20px 48px;padding-block:24px 48px;align-items:start}
+.apm{position:sticky;top:142px;max-height:calc(100vh - 158px);overflow:auto}
+.apm h2{font-size:15px;margin:20px 0 4px}.apm h2:first-child{margin-top:0}
+.apm .apl a,.apm a{padding:5px 0;border:0}
+.apm ul{list-style:none;margin:0;padding:0}
+.apm a{display:flex;gap:10px;color:var(--mute);text-decoration:none;min-height:36px;align-items:center}
+.apm a>span{flex:1}.apm b{font-weight:400;font-size:15px}.apm i{width:10px;height:10px;border-radius:3px;flex:none}
+.apm a:hover,.apm a[aria-current]{color:var(--ink)}.apm a[aria-current] b{font-weight:700}
+.apm em{color:var(--up);position:relative}.apm svg{width:18px;height:18px;display:block}
+.vlt{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-underline-offset:4px;text-decoration-color:var(--acc)}
+.vm{display:none}@media(max-width:860px){.vm{display:inline-flex}}
+.apx{max-width:760px}
+.apx h1{font-size:clamp(32px,5vw,52px);letter-spacing:-.035em;text-wrap:balance}.apx h1:focus{outline:0}
+.apx .ahd p{font-size:clamp(18px,2vw,21px);line-height:1.45;color:var(--mute);margin:12px 0 0;text-wrap:pretty}
+.apx section{margin-top:40px}
+.apx section h2{font-size:24px;letter-spacing:-.02em;line-height:1.2;text-wrap:balance}
+.apx section p,.apx section li{font-size:17px;line-height:1.65;max-width:68ch}
+.apx section p{margin:12px 0 0}.apx ul,.apx ol{margin:12px 0 0;padding-left:22px}.apx li{margin-top:8px}.apx li::marker{color:var(--down);font-weight:500}
+.fts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,136px),1fr));gap:16px 20px;margin:28px 0 0;padding:16px 0;border-block:1px solid var(--line)}
+.fts dt{font-size:13px;color:var(--mute)}.fts dd{margin:2px 0 0;font-weight:500;font-size:16px;line-height:1.35}
+@media(max-width:480px){.fts{grid-template-columns:minmax(0,1fr);gap:0}.fts div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:6px 0;align-items:baseline}.fts dd{margin:0}}
+.apx .exm{--ink:#f3f3f1;--mute:#c3c5ca;--line:#2a2c31;background:#0b0b0c;color:var(--ink);border:1px solid #2a2c31;border-radius:20px;padding:24px}
+.exm h2{font-size:20px!important}.exm dl{margin:14px 0 0;font-variant-numeric:tabular-nums}
+.exm dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
+.exm dt{color:var(--mute);flex:1 1 180px}.exm dd{margin:0;font-weight:500;font-size:18px}
+.exm .fim dt{color:var(--ink)}.exm .fim dd{color:#ff7a3d;font-size:26px;letter-spacing:-.02em}
+.apx .exm p{font-size:14px;color:var(--mute)}
+.sn2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px 32px}
+.qz>div{display:grid;gap:8px;margin-top:16px}
+.qz button{text-align:start;min-height:48px;padding:10px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer}
+.qz button:hover{border-color:var(--ink)}
+.qz button.ok{border:2px solid var(--up)}.qz button.no{border:2px solid var(--down)}
+.pn{display:flex;flex-wrap:wrap;gap:10px;margin:36px 0 16px;padding-top:20px;border-top:1px solid var(--line)}
+.pn .btn{text-decoration:none;display:inline-flex;align-items:center}.pn .btn:last-child{margin-left:auto}
+@media(max-width:860px){.aul{grid-template-columns:minmax(0,1fr);padding-top:12px}.apm{display:none}}
+@media(max-width:560px){.pn .btn{width:100%;margin:0}}
+.glos{background:#0b0b0c;color:#eceef0;padding:32px 0 40px;margin-top:20px}
 .glos h2{font-size:clamp(24px,3.5vw,32px);margin-bottom:14px}
-.glos dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin:0}
+.glos dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px 28px;margin:0}
 .glos dt{color:var(--acc);font-weight:500}.glos dd{margin:2px 0 0;color:#c4c8ce;font-size:15px}
 .small{font-size:13px;color:#9aa0a8;margin-top:22px;max-width:90ch}
 </style>
 <section id="v-aprender" class="view" aria-label="Aprender" hidden>
+<div id="apIdx">
 <div class="wrap intro">
-<h1>O que é cada investimento, em poucas linhas</h1>
-<p>Como rende, quanto paga de imposto, quando dá para sacar e qual o risco.</p>
+<h1>Aprenda a investir, um passo de cada vez</h1>
+<p>Comece pela base e depois abra cada investimento para ver como rende, quanto paga de imposto e os erros mais comuns.</p>
+<div class="bloco org apt" id="apTopo"></div>
 </div>
-<div class="wrap lgrid" id="learn"></div>
+<div class="wrap trl">
+<div class="panel"><h2>A base</h2><ul class="apl" id="apBase"></ul></div>
+<div class="panel"><h2>Investimentos, um por um</h2><ul class="apl" id="apMod"></ul></div>
+</div>
+<div class="wrap"><details class="panel cmp" id="apCmpD"><summary><h2>Compare todos lado a lado</h2></summary><table class="tb" id="apCmp"></table></details></div>
 <div class="glos"><div class="wrap">
 <h2>Palavras que aparecem o tempo todo</h2>
 <dl id="glos"></dl>
-<p class="small">Conteúdo educativo e simplificado, não é recomendação de investimento. Regras de imposto mudam: confira sempre a regra vigente antes de investir. A cobrança de IR sobre LCI e LCA emitidas a partir de 2027 ainda aguardava sanção em dezembro de 2026 e não está incluída nas contas.</p>
+<p class="small">Conteúdo educativo e simplificado, não é recomendação de investimento. Regras de imposto conferidas em dezembro de 2026. Elas mudam: confira sempre a regra vigente antes de investir.</p>
 </div></div>
+</div>
+<div class="wrap aul" id="apAula" hidden>
+<div class="apm"><a class="vlt" href="#aprender">Todas as aulas</a><div id="apMenu" role="navigation" aria-label="Lista de aulas"></div></div>
+<div><a class="vlt vm" href="#aprender">Todas as aulas</a><article class="apx" id="apTxt"></article></div>
+</div>
 </section>
 
 </main>
@@ -603,7 +714,31 @@ const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${Str
 const pd=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
 const dias=(a,b)=>Math.round((b-a)/864e5);
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const LEI5='2027-01-01'; // LCI e LCA emitidas a partir desta data pagam 5% (Lei 15.588/2026)
 const reg=d=>d<=180?.225:d<=360?.2:d<=720?.175:.15; // IR regressivo por dias
+
+// ---------- campos de número: 1.234,56 enquanto a pessoa digita ----------
+// data-n: brl (completa os centavos ao sair), pct ou qtd; data-d: casas decimais; data-pos: precisa ser maior que zero
+const el=x=>typeof x==='string'?$(x):x;
+const num=x=>parseFloat(el(x).value.replace(/\./g,'').replace(',','.'));
+const casas=e=>+(e.dataset.d??2);
+const cent=v=>Math.round(v*100)/100;
+const nf=(v,min,max)=>v.toLocaleString('pt-BR',{minimumFractionDigits:min,maximumFractionDigits:Math.max(min,max)});
+const put=(x,v)=>{const e=el(x);v=v===''||v==null?NaN:+v;e.value=isFinite(v)?nf(v,e.dataset.n==='brl'?2:0,casas(e)):'';e._v=e.value;e.setCustomValidity('')};
+function mascara(t,d,neg){const m=neg&&/^\s*[-−]/.test(t)?'-':'',s=t.replace(/[^\d,]/g,''),i=s.indexOf(','),dec=i<0||!d?null:s.slice(i+1).replace(/,/g,'').slice(0,d);
+ let a=(i<0?s:s.slice(0,i)).replace(/^0+(?=\d)/,'').slice(0,12).replace(/\B(?=(\d{3})+$)/g,'.');if(dec!=null&&!a)a='0';return m+a+(dec!=null?','+dec:'')}
+const valida=e=>{if('pos'in e.dataset)e.setCustomValidity(e.value&&!(num(e)>0)?'Digite um número maior que zero.':'')};
+document.addEventListener('input',ev=>{const e=ev.target;if(!e.dataset||!e.dataset.n)return;
+ let t=e.value,c=e.selectionEnd??t.length;const tipo=ev.inputType||'',dg=x=>x.replace(/[^\d,]/g,'');
+ if(ev.data==='.'&&t[c-1]==='.')t=t.slice(0,c-1)+(t.includes(',')?'':',')+t.slice(c); // teclado que só tem ponto
+ else if(/Paste|Drop|Replacement/.test(tipo)){const p=t.lastIndexOf('.'),v=t.lastIndexOf(',');
+  if(p>v&&v>=0)t=t.replace(/,/g,'').replace('.',',');else if(v<0&&/^\D*\d+\.\d{1,2}\s*$/.test(t))t=t.replace('.',',');c=t.length}
+ else if(tipo.startsWith('deleteContent')&&e._v&&dg(e._v)===dg(t)){ // apagou só o ponto: apaga o número vizinho
+  if(tipo.endsWith('Forward'))t=t.slice(0,c)+t.slice(c+1);else if(c){t=t.slice(0,c-1)+t.slice(c);c--}}
+ const dir=dg(t.slice(c)).length;t=mascara(t,casas(e),e.dataset.n==='pct');
+ let p=t.length;for(let k=0;p>0&&k<dir;p--)if(/[\d,]/.test(t[p-1]))k++;
+ e.value=e._v=t;if(document.activeElement===e)e.setSelectionRange(p,p);valida(e)},true);
+document.addEventListener('focusout',ev=>{const e=ev.target;if(e.dataset&&e.dataset.n==='brl'&&e.value){const v=num(e);e.value=e._v=isFinite(v)?nf(v,2,casas(e)):''}});
 
 // ---------- estado (salvo no aparelho) ----------
 const KEY='appinv.v1';
@@ -621,8 +756,8 @@ function showTaxas(){
  $('tSelic').textContent=pct(S.taxas.selic);$('tCdi').textContent=pct(S.taxas.cdi);$('tIpca').textContent=pct(S.taxas.ipca);
  $('tFonte').textContent=S.taxas.fonte==='bcb'?`Banco Central, ${S.taxas.data}`:`valores de ${S.taxas.data}`;
  const T=taxasSim();
- if(document.activeElement!==$('cdi'))$('cdi').value=T.cdi;
- if(document.activeElement!==$('ipca'))$('ipca').value=T.ipca;
+ if(document.activeElement!==$('cdi'))put('cdi',T.cdi);
+ if(document.activeElement!==$('ipca'))put('ipca',T.ipca);
  $('txVolta').hidden=!Object.keys(teste).length;
 }
 async function atualizar(manual){
@@ -641,7 +776,7 @@ async function atualizar(manual){
 }
 document.querySelectorAll('.atz').forEach(b=>b.addEventListener('click',()=>atualizar(true)));
 ['cdi','ipca'].forEach(k=>{
- $(k).addEventListener('input',()=>{const v=parseFloat($(k).value);if(isFinite(v)&&v>-100)teste[k]=v;else delete teste[k];showTaxas();drawSim()});
+ $(k).addEventListener('input',()=>{const v=num(k);if(isFinite(v)&&v>-100)teste[k]=v;else delete teste[k];showTaxas();drawSim()});
  $(k).addEventListener('blur',()=>setTimeout(showTaxas))});
 $('txVolta').addEventListener('click',()=>{teste={};showTaxas();drawSim();$('cdi').focus()});
 
@@ -649,7 +784,7 @@ $('txVolta').addEventListener('click',()=>{teste={};showTaxas();drawSim();$('cdi
 const A=[
  {id:'poup',n:'Poupança',c:'#257de0',dark:'#338ced',r:T=>poupAno(T),ir:()=>0,liq:'Imediata',risco:'Muito baixo'},
  {id:'cdb',n:'CDB 100% do CDI',c:'#ff4f00',dark:'#ff4f00',r:T=>T.cdi,ir:reg,liq:'Depende do título',risco:'Baixo (FGC)'},
- {id:'lci',n:'LCI/LCA 90% do CDI',c:'#00b894',dark:'#00a888',r:T=>T.cdi*.9,ir:()=>0,liq:'Após carência',risco:'Baixo (FGC)'},
+ {id:'lci',n:'LCI/LCA 90% do CDI',c:'#00b894',dark:'#00a888',r:T=>T.cdi*.9,ir:()=>ymd(hoje())>=LEI5?.05:0,liq:'Após carência',risco:'Baixo (FGC)'},
  {id:'tsel',n:'Tesouro Selic',c:'#f2a600',dark:'#d28e05',r:T=>T.cdi,ir:reg,liq:'1 dia útil',risco:'Muito baixo'},
  {id:'tipca',n:'Tesouro IPCA+ (IPCA + 7%)',c:'#ee7fac',dark:'#e24d8b',r:T=>((1+T.ipca/100)*1.07-1)*100,ir:reg,liq:'1 dia útil, com oscilação',risco:'Baixo'},
  {id:'acoes',n:'Ações Brasil (Ibovespa)',c:'#008a17',dark:'#0aac23',r:(T,s)=>[0,12,20][s],ir:()=>.15,liq:'2 dias úteis',risco:'Alto'},
@@ -682,7 +817,7 @@ $('box').addEventListener('pointermove',e=>{if(!graf||!graf.L.length)return;cons
  t.hidden=false;t.style.left=Math.max(0,x+12+236>W?x-248:x+12)+'px'});
 ['pointerleave','pointercancel'].forEach(k=>$('box').addEventListener(k,()=>{$('tt').hidden=true;$('cx')?.setAttribute('visibility','hidden')}));
 function drawSim0(){
- const ini=+$('ini').value||0,mes=+$('mes').value||0,anos=+$('anos').value,meses=anos*12;
+ const ini=num('ini')||0,mes=num('mes')||0,anos=+$('anos').value,meses=anos*12;
  $('anosTxt').textContent=anos+(anos>1?' anos':' ano');
  document.querySelectorAll('#cen button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===S.sim.cen));
  document.querySelectorAll('#chips .chip').forEach(b=>b.setAttribute('aria-pressed',on(A.find(a=>a.id===b.dataset.id))));
@@ -742,7 +877,7 @@ function calc(it,ex=0){
  const d=Math.max(0,dias(pd(it.data),hoje()))+ex,v=+it.valor||0,r=taxaAno(it);
  const bruto=it.modo==='manual'?(it.atual==null||it.atual===''?v:+it.atual||0):v*(1+r/100)**(d/365);
  const g=Math.max(0,bruto-v),t=tipo(it.tipo).ir;
- const al=t==='isento'?0:t==='reg'?reg(d):t==='fii'?.2:.15;
+ const al=t==='isento'?(it.tipo==='lci'&&it.data>=LEI5?.05:0):t==='reg'?reg(d):t==='fii'?.2:.15;
  return{d,v,bruto,ir:g*al,liq:bruto-g*al,al,r};
 }
 function totais(){return S.cart.reduce((a,it)=>{const c=calc(it);a.v+=c.v;a.b+=c.bruto;a.l+=c.liq;return a},{v:0,b:0,l:0})}
@@ -754,7 +889,9 @@ function porTipo(rows){const by={};rows.forEach(({it,c})=>{const k=tipo(it.tipo)
 function tipoRosca(E,tam){if(E.length>6){const o=E.slice(5);E=[...E.slice(0,5),{n:`Outros ${o.length} tipos`,v:o.reduce((a,x)=>a+x.v,0),c:'#8a8f98'}]}
  const tot=E.reduce((a,x)=>a+x.v,0)||1,n=S.cart.length;
  return`<div class="dn">${rosca(E,tam,`<b style="font-size:28px">${n}</b><span>${n===1?'aplicação':'aplicações'}</span>`)}${legenda(E,p=>S.hide?'••':pct(p.v/tot*100,0))}</div>`}
-function renderCart(){
+function renderCart(f){
+ if(!f&&compraId&&$('lista').contains(document.activeElement)&&document.activeElement.closest('.lf'))return; // não apaga o que está sendo digitado
+ papeis();
  const T=totais(),g=T.l-T.v,n=S.cart.length,imp=T.b-T.l;
  // com ganho: aplicado + rendimento + imposto; com perda: o que sobrou + imposto + perda
  const P=g>=0?[{n:'Você aplicou',v:T.v,c:'#f3f3f1'},{n:'Rendeu, já sem o imposto',v:g,c:'#ff4f00'},{n:'Imposto estimado',v:imp,c:'#7d8189'}]
@@ -765,31 +902,70 @@ function renderCart(){
  const rows=S.cart.map(it=>({it,c:calc(it)})).sort((a,b)=>b.c.liq-a.c.liq);
  $('lista').innerHTML=rows.map(({it,c})=>{const g=c.liq-c.v,k=tipo(it.tipo).k,f=T.l>0?c.liq/T.l:0;
   const rend=it.modo==='manual'?idade(it).t:it.modo==='cdi'?`${pct(+it.taxa,0)} do CDI`:it.modo==='pre'?`${pct(+it.taxa)} a.a.`:it.modo==='ipca'?`IPCA + ${pct(+it.taxa)}`:'regra da poupança';
-  return`<article class="ac" id="ap-${esc(it.id)}" tabindex="-1">${rosca([{n:'Parte da carteira',v:f,c:TC[k]},{n:'Restante',v:1-f,c:'var(--line)'}],68,`<b>${S.hide?'••':pct(f*100,0)}</b>`,13)}<div><h3>${esc(it.nome)}</h3><div class="i">${tipo(it.tipo).n}, ${rend}. Aplicou ${hv(c.v)} há ${c.d} ${c.d===1?'dia':'dias'}.</div></div><div class="v">${hv(c.liq)}${S.hide?'':`<small class="${g>=0?'up':'down'}">${g>=0?'+':''}${brl2(g)}</small>`}</div><div class="acts"><button type="button" data-ed="${esc(it.id)}" aria-label="Editar ${esc(it.nome)}">Editar</button><button type="button" data-del="${esc(it.id)}" aria-label="Excluir ${esc(it.nome)}">Excluir</button></div></article>`}).join('')+'<p class="note">O círculo mostra quanto cada aplicação pesa na sua carteira.</p>';
+  return`<article class="ac" id="ap-${esc(it.id)}" tabindex="-1">${rosca([{n:'Parte da carteira',v:f,c:TC[k]},{n:'Restante',v:1-f,c:'var(--line)'}],68,`<b>${S.hide?'••':pct(f*100,0)}</b>`,13)}<div><h3>${esc(it.nome)}</h3><div class="i">${tipo(it.tipo).n}, ${rend}.${it.qtd&&!S.hide&&COT[it.tipo]?` ${un(it.tipo,+it.qtd)} × ${preco(cent(it.valor/it.qtd))}.`:''} Aplicou ${hv(c.v)} ${c.d===0?'hoje':`há ${c.d} ${c.d===1?'dia':'dias'}`}.</div></div><div class="v">${hv(c.liq)}${S.hide?'':`<small class="${g>=0?'up':'down'}">${g>=0?'+':''}${brl2(g)}</small>`}</div><div class="acts">${it.qtd&&COT[it.tipo]?`<button type="button" class="pri" data-cp="${esc(it.id)}" aria-expanded="${compraId===it.id}" aria-label="Comprar mais ${esc(it.nome)}">Comprar mais</button>`:''}<button type="button" data-ed="${esc(it.id)}" aria-label="Editar ${esc(it.nome)}">Editar</button><button type="button" data-del="${esc(it.id)}" aria-label="Excluir ${esc(it.nome)}">Excluir</button></div>${compraId===it.id&&COT[it.tipo]?formCompra(it):''}${it.compras?.length>1&&COT[it.tipo]?`<details class="hs"><summary>${it.compras.length} compras</summary><ul>${it.compras.map(x=>`<li><span>${pd(x.d).toLocaleDateString('pt-BR')}</span>${S.hide?'':`${un(it.tipo,+x.q)} × ${preco(+x.p)}`}<b>${hv(x.q*x.p)}</b></li>`).join('')}</ul></details>`:''}</article>`}).join('')+'<p class="note">O círculo mostra quanto cada aplicação pesa na sua carteira.</p>';
  $('alloc').innerHTML=tipoRosca(porTipo(rows),170);
 }
 $('cNova').addEventListener('click',()=>{resetForm();$('cNome').focus()});
 let editId=null;
+// papéis comprados por quantidade: ações, fundos imobiliários e exterior
+const COT={acoes:{u:'ação',p:'ações',lq:'Quantas ações',lp:'Preço por ação (R$)',d:0,ex:'Ex.: PETR4'},fii:{u:'cota',p:'cotas',lq:'Quantas cotas',lp:'Preço por cota (R$)',d:0,ex:'Ex.: HGLG11'},ext:{u:'unidade',p:'unidades',lq:'Quantidade',lp:'Preço unitário (R$)',d:6,ex:'Ex.: IVVB11'}};
+const un=(k,q)=>`${nf(q,0,6)} ${q===1?COT[k].u:COT[k].p}`;
+const preco=v=>'R$ '+nf(v,2,4);
+const mesmo=(a,b)=>String(a).trim().toUpperCase()===String(b).trim().toUpperCase();
+const porQtd=()=>!!COT[$('cTipo').value]&&$('cPor').value==='qtd';
+const res=(v,b)=>`<b class="${v<0?'down':'up'}">${v<0?'−':'+'}${brl2(Math.abs(v))}${b?` <small>(${v<0?'−':'+'}${pct(Math.abs(v/b*100))})</small>`:''}</b>`;
+function demo(){const k=$('cTipo').value,q=num('cQtd'),p=num('cPreco'),h=num('cHoje'),D=$('cDemo');D.hidden=!porQtd();if(D.hidden)return;
+ if(!(q>0&&p>0)){D.innerHTML=`<p class="note">Preencha a quantidade e o preço: o app multiplica e mostra o total investido.</p>`;return}
+ const v=cent(q*p),nome=$('cNome').value,J=nome.trim()?S.cart.filter(x=>x.id!==editId&&x.tipo===k&&x.qtd&&mesmo(x.nome,nome)):[];
+ D.innerHTML=`<div class="tt1"><span>${un(k,q)} × ${preco(p)}</span><b>${brl2(v)}</b></div>`+(h>0?`<div><span>Hoje: ${un(k,q)} × ${preco(h)}</span><b>${brl2(cent(q*h))}</b></div><div><span>Rendimento, antes do imposto</span>${res(cent(q*h)-v,v)}</div>`:'')
+  +(J.length&&!S.hide?`<div><span>Somando com ${esc(nome.trim())} que você já tem: ${un(k,J.reduce((a,x)=>a+x.qtd,q))}</span><b>${brl2(J.reduce((a,x)=>a+x.valor,v))}</b></div>`:'')}
+['cNome','cQtd','cPreco','cHoje'].forEach(i=>$(i).addEventListener('input',demo));
+// tabela papel por papel; o mesmo papel lançado mais de uma vez aparece somado
+function papeis(){
+ const G=[],semQ=S.cart.filter(x=>COT[x.tipo]&&!x.qtd);
+ S.cart.filter(x=>COT[x.tipo]&&x.qtd>0).forEach(x=>{let g=G.find(y=>y.k===x.tipo&&mesmo(y.n,x.nome));if(!g)G.push(g={k:x.tipo,n:x.nome,q:0,v:0,b:0,semP:false});g.q+=+x.qtd;g.v+=+x.valor||0;g.b+=calc(x).bruto;if(!x.hoje)g.semP=true});
+ $('pPap').hidden=!G.length;if(!G.length)return;G.sort((a,b)=>b.v-a.v);
+ const T=G.reduce((a,g)=>({v:a.v+g.v,b:a.b+g.b}),{v:0,b:0}),oc=S.hide,td=(l,h)=>`<td data-l="${l}">${h}</td>`,Ql=Object.keys(COT).map(k=>{const q=G.filter(g=>g.k===k).reduce((a,g)=>a+g.q,0);return q?un(k,q):''}).filter(Boolean);
+ $('papeis').innerHTML=`<thead><tr><th>Papel</th><th>Quantidade</th><th>Preço médio</th><th>Investido</th><th>Vale hoje</th><th>Rendimento</th></tr></thead><tbody>${G.map(g=>`<tr><th scope="row">${esc(g.n)}</th>${td('Quantidade',oc?'••':un(g.k,g.q))}${td('Preço médio',oc?'R$ ••':preco(cent(g.v/g.q)))}${td('Investido',hv(g.v))}${td('Vale hoje',g.semP?'sem preço de hoje':hv(g.b))}${td('Rendimento',oc?'••':g.semP?'–':res(g.b-g.v,g.v))}</tr>`).join('')}</tbody><tfoot><tr><th scope="row">Total</th>${td('Quantidade',oc?'••':new Intl.ListFormat('pt-BR').format(Ql))}<td class="vz1"></td>${td('Investido',hv(T.v))}${td('Vale hoje',hv(T.b))}${td('Rendimento',oc?'••':res(T.b-T.v,T.v))}</tr></tfoot>`;
+ $('papN').textContent='Rendimento antes do imposto e sem contar dividendos.'+(G.some(g=>g.semP)?' Papel sem preço de hoje entra no total pelo valor investido: toque em Editar para informar.':'')+(semQ.length?` ${semQ.length===1?`“${semQ[0].nome}” foi lançada`:`${semQ.length} aplicações foram lançadas`} só pelo valor e não aparece${semQ.length===1?'':'m'} aqui.`:'')}
+let compraId=null;
+const formCompra=it=>`<form class="lf" data-cf="${esc(it.id)}" autocomplete="off"><div class="formrow"><div><label for="xQ">${COT[it.tipo].lq}</label><input class="fld" id="xQ" type="text" inputmode="decimal" data-n="qtd" data-d="${COT[it.tipo].d}" data-pos placeholder="0" required></div><div><label for="xP">${COT[it.tipo].lp}</label><input class="fld" id="xP" type="text" inputmode="decimal" data-n="brl" data-d="4" data-pos placeholder="0,00" required></div><div><label for="xD">Data da compra</label><input class="fld" id="xD" type="date" value="${ymd(hoje())}" max="${ymd(hoje())}" required></div></div><div class="demo" id="xR" role="status"></div><div class="fbtns"><button class="btn" type="submit">Somar compra</button><button class="btn ghost" type="button" data-cx="1">Cancelar</button></div></form>`;
 function editarAp(id,foco='cNome'){const it=S.cart.find(x=>x.id===id);if(!it)return;editId=it.id;
-  $('cNome').value=it.nome;$('cTipo').value=it.tipo;$('cModo').value=it.modo;$('cValor').value=it.valor;$('cData').value=it.data;$('cTaxa').value=it.taxa||'';$('cAtual').value=it.modo==='manual'?it.atual??'':'';modoUI();
+  $('cNome').value=it.nome;$('cTipo').value=it.tipo;$('cModo').value=it.modo;$('cPor').value=it.qtd?'qtd':'valor';$('cQtd').dataset.d=COT[it.tipo]?.d??0;put('cQtd',it.qtd);put('cPreco',it.qtd?it.valor/it.qtd:'');put('cHoje',it.hoje);put('cValor',it.valor);$('cData').value=it.data;put('cTaxa',it.taxa||'');put('cAtual',it.modo==='manual'?it.atual:'');if(it.qtd&&foco==='cAtual')foco='cHoje';modoUI();
   $('fTit').textContent='Editar aplicação';$('fOk').textContent='Salvar';$('fCancel').hidden=false;$(foco).focus()}
-function modoUI(){const m=$('cModo').value;
- $('wTaxa').hidden=m==='manual'||m==='poup';$('wAtual').hidden=m!=='manual';
+function modoUI(){const m=$('cModo').value,k=$('cTipo').value,co=COT[k],q=porQtd();
+ $('wPor').hidden=!co;$('wModo').hidden=!!co&&m==='manual';$('wQtd').hidden=$('wPreco').hidden=$('wHoje').hidden=!q;$('wValor').hidden=q;$('cQtd').required=$('cPreco').required=q;$('cValor').required=!q;
+ $('cNome').placeholder=co?co.ex:'Ex.: CDB Banco X 2028';if(co){$('lQtd').textContent=co.lq;$('lPreco').textContent=co.lp;$('cQtd').dataset.d=co.d}
+ $('wTaxa').hidden=m==='manual'||m==='poup';$('wAtual').hidden=q||m!=='manual';
  $('lTaxa').textContent=m==='cdi'?'Percentual do CDI (%)':m==='pre'?'Taxa ao ano (%)':'Taxa acima do IPCA (% a.a.)';
- $('cAtual').required=m==='manual';$('cTaxa').required=!$('wTaxa').hidden}
+ $('cAtual').required=!q&&m==='manual';$('cTaxa').required=!$('wTaxa').hidden;
+ ['cQtd','cPreco','cHoje'].forEach(i=>q?valida($(i)):$(i).setCustomValidity(''));demo()}
 function resetForm(){editId=null;$('fCart').reset();$('cTipo').value='cdb';$('cData').value=ymd(hoje());tipoDefaults();$('fTit').textContent='Adicionar aplicação';$('fOk').textContent='Adicionar';$('fCancel').hidden=true}
-function tipoDefaults(){const t=tipo($('cTipo').value);$('cModo').value=t.modo;$('cTaxa').value=t.taxa??'';modoUI()}
-$('cTipo').addEventListener('change',tipoDefaults);$('cModo').addEventListener('change',modoUI);
+function tipoDefaults(){const t=tipo($('cTipo').value);$('cModo').value=t.modo;put('cTaxa',t.taxa);modoUI()}
+$('cPor').addEventListener('change',modoUI);$('cTipo').addEventListener('change',tipoDefaults);$('cModo').addEventListener('change',modoUI);
 $('fCart').addEventListener('submit',e=>{e.preventDefault();
- const it={id:editId||uid(),nome:$('cNome').value.trim(),tipo:$('cTipo').value,modo:$('cModo').value,valor:+$('cValor').value,data:$('cData').value,taxa:+$('cTaxa').value||0,...($('cModo').value==='manual'?{atual:+$('cAtual').value||0,atualEm:ymd(hoje())}:{atual:null})};
+ const it={id:editId||uid(),nome:$('cNome').value.trim(),tipo:$('cTipo').value,modo:$('cModo').value,valor:num('cValor')||0,data:$('cData').value,taxa:num('cTaxa')||0,...($('cModo').value==='manual'?{atual:num('cAtual')||0,atualEm:ymd(hoje())}:{atual:null})};
+ if(porQtd()){const q=num('cQtd'),p=num('cPreco'),irm=S.cart.filter(x=>x.id!==editId&&x.qtd&&x.tipo===it.tipo&&mesmo(x.nome,it.nome)),h=num('cHoje')||irm.find(x=>x.hoje)?.hoje,old=S.cart.find(x=>x.id===editId),igual=old&&old.qtd===q&&old.tipo===it.tipo&&Math.abs(p-old.valor/old.qtd)<6e-5;
+  // sem mudar quantidade e preço, as compras registradas ficam como estão
+  Object.assign(it,{modo:'manual',taxa:0,qtd:q,valor:igual?old.valor:cent(q*p),compras:igual&&old.compras?.length>1?old.compras:[{d:it.data,q,p}],hoje:h>0?h:null,atual:h>0?cent(q*h):null,atualEm:h>0?num('cHoje')>0?ymd(hoje()):irm.find(x=>x.hoje).atualEm:null});
+  // o preço de hoje vale para todas as compras do mesmo papel
+  if(num('cHoje')>0)irm.forEach(x=>Object.assign(x,{hoje:h,atual:cent(x.qtd*h),atualEm:ymd(hoje())}))}
  if(editId)S.cart=S.cart.map(x=>x.id===editId?it:x);else S.cart.push(it);
  save();resetForm();renderAll()});
 $('fCancel').addEventListener('click',resetForm);
 $('lista').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.ed)editarAp(b.dataset.ed);
+ if(b.dataset.cp){compraId=compraId===b.dataset.cp?null:b.dataset.cp;renderCart(1);if(compraId)$('xQ').focus()}
+ if(b.dataset.cx){const i=compraId;compraId=null;renderCart(1);$('lista').querySelector(`[data-cp="${CSS.escape(i)}"]`)?.focus()}
  if(b.dataset.del){const i=S.cart.findIndex(x=>x.id===b.dataset.del);if(i<0)return;const[it]=S.cart.splice(i,1);save();renderAll();
   toast(`“${it.nome}” excluída.`,()=>{S.cart.splice(i,0,it);save();renderAll()})}
 });
+$('lista').addEventListener('input',()=>{const it=S.cart.find(x=>x.id===compraId);if(!it||!$('xR'))return;const q=num('xQ'),p=num('xP');
+ $('xR').innerHTML=q>0&&p>0?`<div class="tt1"><span>${un(it.tipo,q)} × ${preco(p)}</span><b>${brl2(cent(q*p))}</b></div>${S.hide?'':`<div><span>Total depois da compra: ${un(it.tipo,it.qtd+q)}</span><b>${brl2(cent(it.valor+q*p))}</b></div><div><span>Novo preço médio</span><b>${preco(cent((it.valor+q*p)/(it.qtd+q)))}</b></div>`}`:''});
+$('lista').addEventListener('submit',e=>{e.preventDefault();const i=S.cart.findIndex(x=>x.id===compraId);if(i<0)return;const it=S.cart[i],q=num('xQ'),p=num('xP'),d=$('xD').value;if(!(q>0&&p>0&&d))return;
+ const Q=+(it.qtd+q).toFixed(6);
+ S.cart[i]={...it,qtd:Q,valor:cent(it.valor+q*p),data:d<it.data?d:it.data,compras:[...(it.compras||[{d:it.data,q:it.qtd,p:it.valor/it.qtd}]),{d,q,p}],atual:it.hoje?cent(Q*it.hoje):null};
+ compraId=null;if(editId===it.id)resetForm();save();renderAll();$('ap-'+it.id)?.focus();toast(`Compra de ${un(it.tipo,q)} somada em “${it.nome}”.`,()=>{S.cart=S.cart.map(x=>x.id===it.id?it:x);save();renderAll()})});
 // backup
 $('bkCopy').addEventListener('click',async()=>{const t=JSON.stringify({cart:S.cart,metas:S.metas});$('bkTxt').value=t;
  try{await navigator.clipboard.writeText(t);$('bkMsg').textContent='Backup copiado. Cole num lugar seguro (e-mail para você mesmo, notas).'}catch(e){$('bkMsg').textContent='Não deu para copiar sozinho: o backup está na caixa abaixo, selecione e copie.'}});
@@ -804,14 +980,18 @@ function calcMeta(m){
  const cresce=PV*(1+i)**n;const pmt=cresce>=FV?0:i?(FV-cresce)*i/((1+i)**n-1):(FV-PV)/n;
  return{n,PV,FV,pmt,prog:FV?Math.min(1,PV/FV):0,juros:FV-PV-pmt*n}
 }
-function renderMetas(){
- const sug=+(S.taxas.cdi*.85).toFixed(1);if(!editMeta&&document.activeElement!==$('mTaxa')&&!$('mTaxa').dataset.mexeu)$('mTaxa').value=sug;
+let lancId=null;
+const formLanc=m=>`<form class="lf" autocomplete="off"><div class="seg" role="radiogroup" aria-label="O que você fez"><label><input type="radio" name="yT" value="1" checked>Guardei</label><label><input type="radio" name="yT" value="-1">Retirei</label></div><div class="formrow"><div><label for="yV">Valor (R$)</label><input class="fld" id="yV" type="text" inputmode="decimal" data-n="brl" data-pos placeholder="0,00" required></div><div><label for="yD">Data</label><input class="fld" id="yD" type="date" value="${ymd(hoje())}" max="${ymd(hoje())}" required></div></div><p class="err" id="yE" role="alert"></p><div class="fbtns"><button class="btn" type="submit">Lançar</button><button class="btn ghost" type="button" data-lx="1">Cancelar</button></div></form>`;
+const histLanc=m=>m.lanc?.length?`<details class="hs"><summary>${m.lanc.length} ${m.lanc.length>1?'lançamentos':'lançamento'}</summary><ul>${[...m.lanc].sort((a,b)=>a.d<b.d?1:-1).map(x=>`<li><span>${pd(x.d).toLocaleDateString('pt-BR')}</span>${x.v<0?'Retirou':'Guardou'}<b>${hv(Math.abs(x.v))}</b><button type="button" data-lr="${esc(x.id)}" data-m="${esc(m.id)}" aria-label="Remover lançamento de ${hv(Math.abs(x.v))}">Remover</button></li>`).join('')}</ul></details>`:'';
+function renderMetas(f){
+ if(!f&&lancId&&$('mlist').contains(document.activeElement)&&document.activeElement.closest('.lf'))return; // não apaga o que está sendo digitado
+ const sug=+(S.taxas.cdi*.85).toFixed(1);if(!editMeta&&document.activeElement!==$('mTaxa')&&!$('mTaxa').dataset.mexeu)put('mTaxa',sug);
  const M=S.metas.map(m=>{const c=calcMeta(m);return{m,c,st:metaSit(m,c)}}),G=M.filter(x=>x.st.k==='guardar');
  $('msum').innerHTML=G.length?`<div class="bloco org msum"><p>Para chegar lá, guarde</p><b>${hv(G.reduce((a,x)=>a+x.c.pmt,0))}</b><p>por mês${G.length>1?`, somando ${G.length} metas em andamento`:` para “${esc(G[0].m.nome)}”`}.</p></div>`:'';
  $('mlist').innerHTML=M.length?M.map(({m,c,st})=>`<article class="mcard">${metaRosca(c,st,112)}
   <div><h3>${esc(m.nome)}</h3><div class="pm ${st.k==='guardar'?'':'t'} ${st.k==='vencida'?'down':st.k==='ok'?'up':''}">${st.k==='guardar'?hv(c.pmt)+'<small>para guardar por mês</small>':st.t}</div></div>
   <div class="meta">${S.hide?'':`<span>Tem <b>${brl(c.PV)}</b> de <b>${brl(c.FV)}</b></span>`}<span>${st.k==='vencida'?'Prazo era':'Até'} <b>${pd(m.data).toLocaleDateString('pt-BR')}</b>${st.k==='vencida'||st.k==='ok'?'':`, faltam <b>${c.n} ${c.n>1?'meses':'mês'}</b>`}</span><span>Rendimento <b>${pct(+m.taxa,1)} a.a.</b></span>${st.k==='guardar'&&!S.hide?`<span>O rendimento cobre <b>${brl(Math.max(0,c.juros))}</b></span>`:''}${m.usarCart?'<span>Usa o total da carteira</span>':''}</div>
-  <div class="acts"><button type="button" data-med="${esc(m.id)}" aria-label="Editar ${esc(m.nome)}">Editar</button><button type="button" data-mdel="${esc(m.id)}" aria-label="Excluir ${esc(m.nome)}">Excluir</button></div></article>`).join('')
+  <div class="acts">${m.usarCart?'<a href="#carteira" data-focus="cNome">Lançar na carteira</a>':`<button type="button" class="pri" data-lan="${esc(m.id)}" aria-expanded="${lancId===m.id}" aria-label="Lançar valor em ${esc(m.nome)}">Lançar valor</button>`}<button type="button" data-med="${esc(m.id)}" aria-label="Editar ${esc(m.nome)}">Editar</button><button type="button" data-mdel="${esc(m.id)}" aria-label="Excluir ${esc(m.nome)}">Excluir</button></div>${lancId===m.id&&!m.usarCart?formLanc(m):''}${histLanc(m)}</article>`).join('')
   :`<div class="bloco org"><h2 class="h2x">O que você quer realizar?</h2><p style="margin:10px 0 0;max-width:46ch">Escolha uma ideia para começar. Você diz quanto e até quando, e o app calcula quanto guardar por mês.</p><div class="sug">${['Reserva de emergência','Viagem','Entrada de um imóvel'].map(n=>`<button class="btn" type="button" data-sug="${n}">${n}</button>`).join('')}</div></div>`;
 }
 let editMeta=null;
@@ -819,33 +999,175 @@ const metaRosca=(c,s,tam)=>rosca([{n:'Já tem',v:c.prog,c:s.k==='ok'?'var(--up)'
 // situação da meta, usada na Início e em Metas
 function metaSit(m,c){return c.prog>=1?{k:'ok',t:'Concluída'}:pd(m.data)<hoje()?{k:'vencida',t:'Prazo vencido'}:c.pmt>0?{k:'guardar'}:{k:'rende',t:'No ritmo atual, chega lá só com o rendimento'}}
 function editarMeta(id,foco='mNome'){const m=S.metas.find(x=>x.id===id);if(!m)return;editMeta=m.id;
-  $('mNome').value=m.nome;$('mAlvo').value=m.alvo;$('mData').value=m.data;$('mIni').value=m.ini;$('mTaxa').value=m.taxa;$('mCart').checked=!!m.usarCart;
+  $('mNome').value=m.nome;put('mAlvo',m.alvo);$('mData').value=m.data;put('mIni',m.ini);put('mTaxa',m.taxa);$('mCart').checked=!!m.usarCart;
   $('mTit').textContent='Editar meta';$('mOk').textContent='Salvar';$('mCancel').hidden=false;$(foco).focus()}
 $('mTaxa').addEventListener('input',()=>$('mTaxa').dataset.mexeu=1);
-function resetMeta(){editMeta=null;$('fMeta').reset();delete $('mTaxa').dataset.mexeu;const d=hoje();d.setFullYear(d.getFullYear()+1);$('mData').value=ymd(d);$('mIni').value=0;$('mTit').textContent='Nova meta';$('mOk').textContent='Criar meta';$('mCancel').hidden=true;renderMetas()}
+function resetMeta(){editMeta=null;$('fMeta').reset();delete $('mTaxa').dataset.mexeu;const d=hoje();d.setFullYear(d.getFullYear()+1);$('mData').value=ymd(d);put('mIni',0);$('mAlvo').setCustomValidity('');$('mTit').textContent='Nova meta';$('mOk').textContent='Criar meta';$('mCancel').hidden=true;renderMetas()}
 $('fMeta').addEventListener('submit',e=>{e.preventDefault();
- const m={id:editMeta||uid(),nome:$('mNome').value.trim(),alvo:+$('mAlvo').value,data:$('mData').value,ini:+$('mIni').value||0,taxa:+$('mTaxa').value||0,usarCart:$('mCart').checked};
+ const m={...S.metas.find(x=>x.id===editMeta),id:editMeta||uid(),nome:$('mNome').value.trim(),alvo:num('mAlvo'),data:$('mData').value,ini:num('mIni')||0,taxa:num('mTaxa')||0,usarCart:$('mCart').checked};
  if(editMeta)S.metas=S.metas.map(x=>x.id===editMeta?m:x);else S.metas.push(m);save();resetMeta()});
 $('mCancel').addEventListener('click',resetMeta);
+function trocaMeta(m){S.metas=S.metas.map(x=>x.id===m.id?m:x);if(editMeta===m.id)put('mIni',m.ini);save();renderMetas(1)}
+$('mlist').addEventListener('submit',e=>{e.preventDefault();const m=S.metas.find(x=>x.id===lancId);if(!m)return;const s=+e.target.elements.yT.value,v=num('yV'),d=$('yD').value,tem=+m.ini||0;if(!(v>0&&d))return;
+ if(s<0&&v>tem){$('yE').textContent=`Você tem ${brl2(tem)} nesta meta. Digite um valor até esse limite.`;$('yV').focus();return}
+ lancId=null;trocaMeta({...m,ini:cent(tem+s*v),lanc:[...(m.lanc||[]),{id:uid(),v:s*v,d}]});$('mlist').querySelector(`[data-lan="${CSS.escape(m.id)}"]`)?.focus();
+ toast(`${brl2(v)} ${s>0?'guardados em':'retirados de'} “${m.nome}”.`,()=>trocaMeta(m))});
 $('mlist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.sug){$('mNome').value=b.dataset.sug;$('mAlvo').focus()}
  if(b.dataset.med)editarMeta(b.dataset.med);
+ if(b.dataset.lan){lancId=lancId===b.dataset.lan?null:b.dataset.lan;renderMetas(1);if(lancId)$('yV').focus()}
+ if(b.dataset.lx){const i=lancId;lancId=null;renderMetas(1);$('mlist').querySelector(`[data-lan="${CSS.escape(i)}"]`)?.focus()}
+ if(b.dataset.lr){const m=S.metas.find(x=>x.id===b.dataset.m),x=m?.lanc.find(y=>y.id===b.dataset.lr);if(x){trocaMeta({...m,ini:Math.max(0,cent(m.ini-x.v)),lanc:m.lanc.filter(y=>y!==x)});toast('Lançamento removido.',()=>trocaMeta(m))}}
  if(b.dataset.mdel){const i=S.metas.findIndex(x=>x.id===b.dataset.mdel);if(i<0)return;const[m]=S.metas.splice(i,1);save();renderMetas();
   toast(`Meta “${m.nome}” excluída.`,()=>{S.metas.splice(i,0,m);save();renderMetas()})}
 });
 
 // ---------- APRENDER ----------
-const LEARN=[
- ['#8a8f98','Poupança','Conta que rende automaticamente todo mês, no “aniversário” do depósito.',[['Rende','0,5% ao mês + TR quando a Selic está acima de 8,5% ao ano; abaixo disso, 70% da Selic + TR'],['Imposto','Isenta de IR para pessoa física'],['Saque','A qualquer hora, mas sacar antes do aniversário perde o rendimento do mês'],['Risco','Muito baixo; garantida pelo FGC']]],
- ['#ff4f00','CDB','Você empresta dinheiro ao banco e ele te paga juros, quase sempre um percentual do CDI.',[['Rende','Ex.: 100% do CDI, ou uma taxa fixa, ou IPCA + taxa'],['Imposto','IR regressivo: 22,5% até 180 dias, 20% até 360, 17,5% até 720 e 15% depois'],['Saque','Depende do título: alguns têm liquidez diária, outros só no vencimento'],['Risco','Baixo; garantido pelo FGC até o limite']]],
- ['#2563eb','LCI e LCA','Parecidas com o CDB, mas o dinheiro financia o setor imobiliário (LCI) ou o agronegócio (LCA).',[['Rende','Normalmente um percentual do CDI menor que o do CDB, como 90%'],['Imposto','Isentas de IR para pessoa física nas regras atuais'],['Saque','Costuma ter carência mínima antes de poder resgatar'],['Risco','Baixo; garantidas pelo FGC']]],
- ['#0d9488','Tesouro Selic','Título do governo federal que acompanha a taxa Selic. É o clássico da reserva de emergência.',[['Rende','A Selic do período, mais um pequeno prêmio'],['Imposto','IR regressivo, como o CDB; há taxa de custódia da B3 em parte do saldo'],['Saque','Em D+1 útil, com pouca oscilação'],['Risco','Muito baixo; o garantidor é o Tesouro Nacional']]],
- ['#65a30d','Tesouro IPCA+','Título do governo que paga a inflação (IPCA) mais uma taxa fixa. Protege o poder de compra no longo prazo.',[['Rende','IPCA + taxa combinada na compra, se levado até o vencimento'],['Imposto','IR regressivo'],['Saque','Em D+1 útil, mas pelo preço do dia: vender antes pode dar prejuízo'],['Risco','Baixo de calote, mas o preço oscila bastante antes do vencimento']]],
- ['#0b0b0c','Ações','Pedaços de empresas negociados na bolsa. Você ganha com a valorização e com dividendos.',[['Rende','Nada garantido: pode subir ou cair muito'],['Imposto','15% sobre o lucro nas vendas comuns; vendas de até R$ 20 mil no mês são isentas (regra atual para ações)'],['Saque','Venda na bolsa, dinheiro em D+2'],['Risco','Alto; não tem FGC']]],
- ['#db2777','Fundos imobiliários (FII)','Fundos que têm imóveis ou títulos do setor imobiliário e repassam aluguéis todo mês.',[['Rende','Rendimentos mensais + variação da cota'],['Imposto','Rendimentos mensais isentos para pessoa física (se o fundo cumprir as regras); 20% sobre o lucro na venda das cotas'],['Saque','Venda na bolsa, dinheiro em D+2'],['Risco','Médio; a cota oscila e não tem FGC']]],
- ['#7c3aed','Bolsa americana','Ações ou fundos dos EUA, comprados por corretora no exterior ou por BDRs e ETFs na B3.',[['Rende','Variação das ações e do dólar'],['Imposto','Depende do produto e de onde você investe; mudou em 2024 para quem investe direto no exterior'],['Saque','D+2 na bolsa; mais lento se for remessa do exterior'],['Risco','Alto, somado ao risco do câmbio']]]
+// Regras conferidas em dezembro de 2026. As contas usam as taxas do app.
+const cor=k=>TC[k],rs=(a,b,c)=>[a,b,c];
+const rf=(aa,ir=.175)=>{const g=1e4*aa/100,i=g*ir;return[rs('Você aplica',brl2(1e4)),rs('Rende em 1 ano',`+${brl2(g)}`),rs(ir?`Imposto (${pct(ir*100,1)} do rendimento)`:'Imposto','−'+brl2(i)),rs('Você recebe',brl2(1e4+g-i),1)]};
+const AULAS=[
+{id:'comecar',n:'Por onde começar',r:'A ordem que protege você: dívidas, reserva e só depois os investimentos de risco.',sec:[
+ ['Primeiro, as dívidas caras','<p>Cartão de crédito e cheque especial cobram juros muito maiores do que qualquer investimento comum paga. Quitar essas dívidas é o melhor “rendimento” que você pode ter, e sem risco nenhum.</p>'],
+ ['Depois, a reserva de emergência','<p>É o dinheiro para imprevistos: perder o emprego, consertar o carro, um problema de saúde. A referência mais usada é guardar de 3 a 6 meses dos seus gastos. Quem tem renda que varia, como autônomos, costuma mirar em até 12 meses.</p><p>A reserva precisa de duas coisas: segurança e saque rápido. Por isso ela costuma ficar em Tesouro Selic ou em CDB com liquidez diária, e não em ações.</p>'],
+ ['Por fim, separe por objetivo','<p>Dê um prazo a cada objetivo, porque o prazo decide onde o dinheiro pode ficar:</p><ul><li><b>Até 1 ano:</b> renda fixa com saque fácil.</li><li><b>De 1 a 5 anos:</b> renda fixa que vence perto da data em que você vai usar.</li><li><b>Mais de 5 anos:</b> dá para incluir uma parte em ações, fundos imobiliários e exterior, se você aceitar as oscilações.</li></ul>']],
+ ex:{t:'Quanto guardar para a reserva',r:()=>[rs('Seus gastos por mês (exemplo)',brl2(3000)),rs('Reserva de 6 meses',brl2(18000)),rs('Guardando R$ 500 por mês','36 meses',1)],o:'Sem contar o rendimento, que encurta esse prazo. Na aba Metas o app faz essa conta com os seus números.'},
+ q:{p:'Você tem uma dívida no cartão e R$ 1.000 sobrando. O que costuma fazer mais sentido?',o:['Comprar ações para tentar pagar a dívida','Pagar a dívida do cartão','Deixar na poupança'],c:1,e:'Os juros do cartão são muito maiores do que o rendimento de qualquer investimento comum.'}},
+{id:'risco',n:'Risco, prazo e liquidez',r:'As três perguntas para fazer antes de colocar dinheiro em qualquer lugar.',sec:[
+ ['Risco: o que pode dar errado?','<p>Existem tipos diferentes de risco, e cada investimento tem os seus:</p><ul><li><b>Risco de crédito:</b> quem pegou seu dinheiro emprestado não pagar.</li><li><b>Risco de mercado:</b> o preço cair justo quando você precisa vender.</li><li><b>Risco de liquidez:</b> não conseguir transformar o investimento em dinheiro na hora.</li><li><b>Risco da inflação:</b> o dinheiro crescer menos do que os preços.</li></ul>'],
+ ['Prazo: quando você vai precisar?','<p>Um investimento bom com o prazo errado vira um investimento ruim. Dinheiro que será usado em seis meses não combina com ações, que podem estar em queda justamente nesse mês.</p>'],
+ ['Liquidez: em quanto tempo vira dinheiro?','<p>“D+0” quer dizer que o dinheiro cai no mesmo dia. “D+1” e “D+2” são um e dois dias úteis depois. “No vencimento” quer dizer que ele fica preso até a data combinada.</p>'],
+ ['Diversificar: não depender de um só','<p>Dividir o dinheiro entre investimentos diferentes reduz o estrago quando um deles vai mal. Vale também entre bancos: a proteção do FGC tem limite por instituição.</p>']],
+ ex:{t:'Quanto precisa subir para recuperar uma queda',r:()=>[rs('Você tinha',brl2(1e4)),rs('Caiu 50%',brl2(5e3)),rs('Para voltar aos R$ 10.000, precisa subir','100%',1)],o:'Quedas grandes exigem altas ainda maiores. É por isso que o tamanho do risco importa.'},
+ q:{p:'“Liquidez D+2” quer dizer que:',o:['O dinheiro rende em dobro','O dinheiro cai na conta dois dias úteis depois','O investimento dura dois anos'],c:1,e:'O “D” é o dia do pedido, e o número são os dias úteis até o dinheiro cair.'}},
+{id:'juros',n:'Juros compostos e inflação',r:'Por que o tempo trabalha a seu favor e por que nem todo rendimento é ganho de verdade.',sec:[
+ ['Juros sobre juros','<p>Nos juros compostos, o rendimento de um mês passa a render também no mês seguinte. No começo a diferença parece pequena, mas ela acelera com o tempo. Por isso começar cedo costuma pesar mais do que começar com muito.</p>'],
+ ['Inflação: o imposto invisível','<p>Se os preços sobem e o seu dinheiro fica parado, você compra menos coisas com a mesma quantia. O índice oficial é o IPCA.</p>'],
+ ['Juro real: o que sobra','<p>É o rendimento depois de descontar a inflação. É ele que diz se você ficou mais rico ou só acompanhou os preços. A conta certa é uma divisão, e não uma subtração simples.</p>']],
+ ex:{t:'R$ 10.000 rendendo o CDI de hoje, sem imposto',r:()=>{const c=S.taxas.cdi/100,i=S.taxas.ipca/100;return[rs('Depois de 1 ano',brl2(1e4*(1+c))),rs('Depois de 5 anos',brl2(1e4*(1+c)**5)),rs('Depois de 10 anos',brl2(1e4*(1+c)**10)),rs('Juro real por ano, acima da inflação',pct(((1+c)/(1+i)-1)*100),1)]},o:'Supõe que as taxas ficariam iguais o tempo todo, o que não acontece na prática.'},
+ q:{p:'Seu investimento rendeu 6% e a inflação foi de 7%. O que aconteceu?',o:['Você ganhou poder de compra','Você perdeu poder de compra','Ficou igual'],c:1,e:'O saldo aumentou, mas os preços subiram mais. Com ele você compra um pouco menos.'}},
+{id:'custos',n:'Impostos e custos',r:'O que é descontado, quando, e quem precisa pagar por conta própria.',sec:[
+ ['Renda fixa: o imposto vem descontado','<p>Em CDB e Tesouro, o imposto incide só sobre o rendimento e é descontado sozinho no resgate. Quanto mais tempo, menor:</p><ul><li>Até 180 dias: <b>22,5%</b></li><li>De 181 a 360 dias: <b>20%</b></li><li>De 361 a 720 dias: <b>17,5%</b></li><li>Mais de 720 dias: <b>15%</b></li></ul><p>Nos primeiros 30 dias há também o IOF, que começa alto e chega a zero no 30º dia.</p>'],
+ ['Bolsa: quem paga é você','<p>No lucro com venda de ações, cotas e outros papéis da bolsa, você mesmo calcula o imposto e paga uma guia chamada DARF até o último dia útil do mês seguinte. Prejuízos podem ser descontados de lucros futuros do mesmo tipo de operação.</p>'],
+ ['LCI e LCA: mudou para 2027','<p>A Lei 15.588, publicada em 16/12/2026, criou um imposto de 5% sobre o rendimento de LCI, LCA, CRI, CRA e LIG emitidas a partir de 1º de janeiro de 2027. As emitidas e pagas até 31/12/2026 continuam isentas.</p>'],
+ ['Outros custos','<p>Olhe também a taxa de corretagem, a taxa de administração dos fundos e a taxa de custódia do Tesouro Direto, de 0,20% ao ano. No Tesouro Selic, ela só vale para o que passar de R$ 10 mil.</p><p>Mesmo o que é isento precisa aparecer na declaração anual, se você for obrigado a declarar.</p>']],
+ ex:{t:'O mesmo CDB, em prazos diferentes',r:()=>[180,360,720,721].map((d,i)=>rs(i===3?'Mais de 720 dias':`Resgatando com ${d} dias`,`${pct(reg(d)*100,1)} do rendimento`,i===3)),o:'Esperar alguns dias para mudar de faixa pode valer a pena.'},
+ q:{p:'Quem paga o imposto sobre o lucro na venda de ações?',o:['A corretora desconta tudo sozinha','O próprio investidor, por DARF','Não existe imposto sobre ações'],c:1,e:'A corretora só retém uma parcela muito pequena. O cálculo e o pagamento são seus.'}},
+
+{id:'poupanca',k:'poup',n:'Poupança',r:'A mais conhecida e simples, mas quase sempre rende menos que outras opções seguras.',f:{Rende:'0,5% ao mês + TR',Imposto:'Isenta',Saque:'Na hora',Risco:'Muito baixo',Proteção:'FGC'},
+ oq:'<p>É uma conta em que o banco paga um rendimento definido em lei, igual em todos os bancos. Você não precisa escolher nada: é só depositar.</p>',
+ ga:'<p>Com a Selic acima de 8,5% ao ano, ela rende 0,5% ao mês mais a TR, uma taxa que costuma ser pequena. Com a Selic em 8,5% ou menos, rende 70% da Selic mais a TR.</p><p>O rendimento só entra no “aniversário”, o dia do mês em que você depositou. Se sacar um dia antes, perde o rendimento daquele mês inteiro.</p>',
+ ex:{t:'R$ 10.000 na poupança por 1 ano',r:()=>rf(poupAno(S.taxas),0),o:'Sem contar a TR.'},
+ si:['Quem quer o máximo de simplicidade','Valores pequenos e de uso muito próximo'],no:['Quem quer que o dinheiro cresça bem acima da inflação','Quem pode usar CDB de liquidez diária ou Tesouro Selic'],
+ cu:['Sacar antes do aniversário e perder o mês.','Achar que ela é mais segura que um CDB: as duas têm a mesma proteção do FGC.'],
+ pa:['Abra uma conta em um banco.','Deposite na poupança e anote o dia.','Se precisar sacar, espere passar o aniversário.'],
+ q:{p:'Você depositou no dia 10 e sacou no dia 9 do mês seguinte. Quanto rendeu?',o:['Quase o mês inteiro','Nada','Metade do mês'],c:1,e:'A poupança só paga no aniversário do depósito, que seria no dia 10.'}},
+{id:'cdb',k:'cdb',n:'CDB e RDB',r:'Você empresta dinheiro ao banco e recebe juros por isso.',f:{Rende:'Em geral, um % do CDI',Imposto:'De 22,5% a 15%',Saque:'Depende do título',Risco:'Baixo',Proteção:'FGC'},
+ oq:'<p>CDB é a sigla de Certificado de Depósito Bancário. O banco usa o seu dinheiro para emprestar a outras pessoas e paga uma parte dos juros a você. O RDB funciona quase igual, mas não pode ser negociado antes do vencimento.</p>',
+ ga:'<p>Existem três tipos:</p><ul><li><b>Pós-fixado:</b> um percentual do CDI, como 100% do CDI. Acompanha os juros do país.</li><li><b>Prefixado:</b> uma taxa fechada, como 13% ao ano. Você já sabe quanto vai receber.</li><li><b>Híbrido:</b> a inflação mais uma taxa, como IPCA + 6%.</li></ul>',
+ ex:{t:'R$ 10.000 em um CDB de 100% do CDI por 1 ano',r:()=>rf(S.taxas.cdi)},
+ si:['Reserva de emergência, se tiver liquidez diária','Objetivos com data marcada, em CDB que vence perto dela'],no:['Dinheiro que você pode precisar antes, se o CDB não tiver liquidez diária','Valores acima do limite do FGC em um só banco'],
+ cu:['Olhar só a taxa. Um CDB de 120% do CDI pode prender o dinheiro por anos.','Bancos menores pagam mais porque o risco é maior. Fique dentro do limite do FGC, que é de R$ 250 mil por CPF em cada grupo financeiro.','Comparar com LCI sem descontar o imposto.'],
+ pa:['Veja se tem liquidez diária ou só no vencimento.','Compare o percentual do CDI com o de outros bancos.','Confira o vencimento e a proteção do FGC.','Aplique e registre na aba Carteira.'],
+ q:{p:'Qual CDB serve melhor para a reserva de emergência?',o:['110% do CDI com vencimento em 3 anos','100% do CDI com liquidez diária','Prefixado de 5 anos'],c:1,e:'Na reserva, poder sacar a qualquer momento vale mais do que uma taxa um pouco maior.'}},
+{id:'lci',k:'lci',n:'LCI e LCA',r:'Parecidas com o CDB, com imposto menor e um prazo mínimo.',f:{Rende:'Em geral, um % do CDI',Imposto:'Isenta até 2026, depois 5%',Saque:'Depois da carência',Risco:'Baixo',Proteção:'FGC'},
+ oq:'<p>São títulos de bancos em que o dinheiro financia o setor imobiliário (LCI) ou o agronegócio (LCA). Para você, funcionam de forma muito parecida com um CDB.</p>',
+ ga:'<p>A maioria paga um percentual do CDI, normalmente menor que o do CDB, porque o imposto também é menor.</p><p><b>O imposto depende da data de emissão.</b> As emitidas e pagas até 31/12/2026 são isentas até o fim. As emitidas a partir de 1º de janeiro de 2027 pagam 5% sobre o rendimento, pela Lei 15.588 de 2026.</p>',
+ ex:{t:'LCI de 90% do CDI ou CDB de 100%? R$ 10.000 por 1 ano',r:()=>{const c=S.taxas.cdi;return[rs('CDB de 100%, já sem o imposto',brl2(1e4+c*100*.825)),rs('LCI de 90% emitida em 2027, com 5%',brl2(1e4+c*90*.95)),rs('LCI de 90% emitida até 2026, isenta',brl2(1e4+c*90),1)]},o:'Mesmo com uma taxa menor, a LCI pode ganhar. Compare sempre o valor depois do imposto.'},
+ si:['Dinheiro que pode ficar parado por pelo menos 6 meses','Quem quer a proteção do FGC com menos imposto'],no:['Reserva de emergência, por causa da carência','Quem não tem certeza do prazo'],
+ cu:['Esquecer a carência. Para as que não seguem a inflação, o prazo mínimo é de 6 meses. As ligadas ao IPCA têm prazos maiores.','Deixar a renovação no automático: um título novo, emitido em 2027, já entra na regra dos 5%.'],
+ pa:['Veja a data de emissão, o vencimento e a carência.','Desconte o imposto do CDB e o da LCI antes de comparar.','Confira se o banco está dentro do seu limite do FGC.'],
+ q:{p:'Uma LCI emitida em março de 2027 paga imposto?',o:['Não, toda LCI é isenta','Sim, 5% sobre o rendimento','Sim, 22,5% sobre o total'],c:1,e:'A isenção continua só para as emitidas e pagas até 31/12/2026.'}},
+{id:'tesouro-selic',k:'tsel',n:'Tesouro Selic',r:'Emprestar ao governo com rendimento diário e pouca oscilação.',f:{Rende:'Selic + pequeno prêmio',Imposto:'De 22,5% a 15%',Saque:'Em geral, 1 dia útil',Risco:'Muito baixo',Proteção:'Tesouro Nacional'},
+ oq:'<p>É um título público: você empresta dinheiro ao governo federal. É considerado o investimento de menor risco de crédito do país, porque quem garante o pagamento é o Tesouro Nacional.</p>',
+ ga:'<p>O valor cresce todo dia útil seguindo a taxa Selic. Quando a Selic sobe, ele rende mais. Quando ela cai, rende menos. Como o preço quase não oscila, vender antes do vencimento não costuma dar prejuízo.</p><p>Em maio de 2026 o governo lançou também o <b>Tesouro Reserva</b>, que aceita aplicações a partir de R$ 1 e permite resgate por Pix a qualquer hora. No lançamento, ele estava disponível só no Banco do Brasil. Veja se o seu banco já oferece.</p>',
+ ex:{t:'R$ 10.000 no Tesouro Selic por 1 ano',r:()=>rf(S.taxas.cdi),o:'Usa o CDI como aproximação da Selic. Até R$ 10 mil não há taxa de custódia.'},
+ si:['Reserva de emergência','Quem está começando e quer segurança'],no:['Quem quer travar uma taxa por muitos anos'],
+ cu:['Resgatar antes de 30 dias e pagar IOF.','Pensar que precisa esperar o vencimento: você pode vender em qualquer dia útil.'],
+ pa:['Abra conta em um banco ou corretora que ofereça o Tesouro Direto.','Escolha “Tesouro Selic” e o valor.','Acompanhe na aba Carteira.'],
+ q:{p:'Quem garante o pagamento do Tesouro Selic?',o:['O FGC','O Tesouro Nacional','A corretora'],c:1,e:'O FGC cobre títulos de bancos. Os títulos públicos são garantidos pelo próprio governo federal.'}},
+{id:'tesouro-prefixado',k:'tpre',n:'Tesouro Prefixado',r:'Você trava a taxa hoje e já sabe quanto vai receber no vencimento.',f:{Rende:'Taxa fixa',Imposto:'De 22,5% a 15%',Saque:'Em geral, 1 dia útil',Risco:'Baixo no vencimento',Proteção:'Tesouro Nacional'},
+ oq:'<p>É um título do governo com a taxa combinada na compra. Não importa o que aconteça com os juros do país: quem leva até o vencimento recebe exatamente o que foi combinado.</p>',
+ ga:'<p>Cada título vale R$ 1.000 no vencimento. Você compra por menos do que isso, e a diferença é o seu rendimento.</p><p>Se você vender antes, recebe o preço do dia. Quando os juros do país <b>sobem</b>, o preço do seu título <b>cai</b>, e o contrário também vale. Isso se chama marcação a mercado.</p>',
+ ex:{t:'Um título de 13% ao ano que vence em 3 anos',r:()=>[rs('Você paga hoje',brl2(1000/1.13**3)),rs('Recebe no vencimento, antes do imposto',brl2(1000)),rs('Se os juros subirem para 15% amanhã, o preço vira',brl2(1000/1.15**3),1)],o:'Conta simplificada para mostrar a oscilação. Quem não vende não realiza essa perda.'},
+ si:['Quem acredita que os juros vão cair','Objetivos com data certa e valor certo'],no:['Reserva de emergência','Quem pode precisar vender antes'],
+ cu:['Vender no susto quando o preço cai.','Esquecer a inflação: se ela disparar, a taxa fixa pode render pouco de verdade.'],
+ pa:['Escolha um vencimento perto da data do seu objetivo.','Compare a taxa com a inflação esperada.','Compre pensando em ficar até o fim.'],
+ q:{p:'Os juros do país subiram depois da sua compra. O preço do seu prefixado hoje:',o:['Sobe','Cai','Não muda'],c:1,e:'Os títulos novos pagam mais, então o seu passa a valer menos se for vendido antes. No vencimento, você recebe o combinado.'}},
+{id:'tesouro-ipca',k:'tipca',n:'Tesouro IPCA+',r:'Paga a inflação mais uma taxa fixa e protege o seu poder de compra.',f:{Rende:'IPCA + taxa fixa',Imposto:'De 22,5% a 15%',Saque:'Em geral, 1 dia útil',Risco:'Baixo no vencimento',Proteção:'Tesouro Nacional'},
+ oq:'<p>É um título do governo pensado para o longo prazo. Ele garante que o seu dinheiro cresça acima da inflação, se você ficar até o vencimento.</p>',
+ ga:'<p>São duas partes somadas: a inflação medida pelo IPCA e uma taxa fixa combinada na compra. Alguns títulos pagam juros a cada seis meses, outros só no final.</p><p>Assim como no prefixado, o preço oscila antes do vencimento, e nos títulos longos essa oscilação pode ser grande.</p>',
+ ex:{t:'R$ 10.000 em IPCA + 7% por 1 ano',r:()=>{const i=S.taxas.ipca,t=((1+i/100)*1.07-1)*100;return[rs('Só a inflação',`+${brl2(100*i)}`),rs('Com a taxa de 7%',`+${brl2(100*t)}`),rs('Você recebe, já sem o imposto',brl2(1e4+100*t*.825),1)]},o:'A taxa de 7% é um exemplo. A do dia aparece no site do Tesouro Direto. Não desconta a custódia de 0,20% ao ano.'},
+ si:['Aposentadoria e objetivos de muitos anos','Quem quer proteção contra a inflação'],no:['Reserva de emergência','Quem fica nervoso ao ver o saldo cair'],
+ cu:['Vender antes da hora: o preço do dia pode estar abaixo do que você pagou.','Esquecer que o imposto incide também sobre a parte da inflação.'],
+ pa:['Escolha um vencimento perto do seu objetivo.','Prefira o que não paga juros semestrais se quiser só acumular.','Guarde até o vencimento.'],
+ q:{p:'O que o Tesouro IPCA+ garante a quem leva até o vencimento?',o:['Ganhar do CDI todos os anos','Render a inflação mais a taxa combinada','Nunca ver o preço cair'],c:1,e:'O preço oscila no caminho, mas no vencimento você recebe IPCA mais a taxa, antes do imposto.'}},
+{id:'acoes',k:'acoes',n:'Ações',r:'Ser sócio de empresas e participar dos resultados, com altas e quedas.',f:{Rende:'Nada garantido',Imposto:'15% do lucro',Saque:'2 dias úteis',Risco:'Alto',Proteção:'Não tem'},
+ oq:'<p>Uma ação é um pedaço de uma empresa. Quem compra vira sócio. O código tem quatro letras e um número, como PETR4. Em geral, final 3 é ação ordinária, com direito a voto, e final 4 é preferencial, com prioridade nos dividendos.</p>',
+ ga:'<p>De duas formas:</p><ul><li><b>Valorização:</b> vender por um preço maior do que o que você pagou.</li><li><b>Dividendos:</b> parte do lucro que a empresa distribui aos sócios.</li></ul><p>Quem compra a mesma ação várias vezes, com preços diferentes, precisa saber o <b>preço médio</b>: o total investido dividido pela quantidade. É ele que define se você está no lucro.</p>',
+ ex:{t:'Duas compras da mesma ação e o preço médio',r:()=>[rs('100 ações × R$ 20,00',brl2(2000)),rs('100 ações × R$ 30,00',brl2(3000)),rs('Total: 200 ações',brl2(5000)),rs('Preço médio (R$ 5.000 ÷ 200)',brl2(25),1)],o:'Na aba Carteira, o botão “Comprar mais” faz essa conta para você.'},
+ im:'<p>O lucro em vendas comuns paga 15%. Se o <b>total vendido</b> em ações no mês for de até R$ 20 mil, o lucro é isento. No day trade, que é comprar e vender no mesmo dia, a alíquota é de 20% e não há isenção.</p><p>Desde 2026, dividendos acima de R$ 50 mil por mês pagos pela mesma empresa têm 10% retidos na fonte. Abaixo disso, continuam isentos.</p>',
+ si:['Dinheiro que pode ficar investido por mais de 5 anos','Quem aceita ver o valor cair sem vender no susto'],no:['Reserva de emergência','Dinheiro com data para ser usado'],
+ cu:['Comprar por dica, sem entender o que a empresa faz.','Colocar tudo em uma empresa só.','Esquecer o DARF quando vender com lucro.'],
+ pa:['Monte antes a sua reserva de emergência.','Abra conta em uma corretora.','Comece pequeno. No mercado fracionário dá para comprar 1 ação, com a letra F no fim do código.','Registre a quantidade e o preço na aba Carteira.'],
+ q:{p:'Você vendeu R$ 15.000 em ações no mês, com R$ 2.000 de lucro, sem day trade. Paga imposto?',o:['Sim, R$ 300','Não, porque vendeu menos de R$ 20 mil no mês','Sim, 15% sobre os R$ 15.000'],c:1,e:'O limite olha o total vendido em ações no mês. Até R$ 20 mil, o lucro é isento, mas entra na declaração anual.'}},
+{id:'fii',k:'fii',n:'Fundos imobiliários',r:'Investir em imóveis com pouco dinheiro e receber uma parte dos aluguéis.',f:{Rende:'Rendimentos + cota',Imposto:'20% do lucro na venda',Saque:'2 dias úteis',Risco:'Médio',Proteção:'Não tem'},
+ oq:'<p>Muitas pessoas juntam dinheiro em um fundo que compra imóveis ou títulos do setor. Cada parte é uma cota, negociada na bolsa como uma ação. O código costuma terminar em 11.</p>',
+ ga:'<p>Os fundos distribuem a maior parte do resultado, em geral todo mês, e a cota pode subir ou cair. Os principais tipos são:</p><ul><li><b>Tijolo:</b> são donos de shoppings, galpões e escritórios.</li><li><b>Papel:</b> compram títulos de dívida do setor imobiliário.</li><li><b>Fundos de fundos:</b> compram cotas de outros fundos.</li></ul>',
+ ex:{t:'100 cotas de R$ 100,00 que pagam R$ 0,80 por mês',r:()=>[rs('Você investe',brl2(1e4)),rs('Recebe por mês',brl2(80)),rs('Recebe em 1 ano',brl2(960)),rs('Rendimento no ano','9,60%',1)],o:'Números inventados para o exemplo. O valor mensal muda e pode deixar de ser pago.'},
+ im:'<p>Os rendimentos mensais são isentos para a pessoa física quando o fundo cumpre as regras da lei. Já o lucro na venda das cotas paga <b>20%</b>, por DARF, e não existe a isenção dos R$ 20 mil.</p><p>A Lei 15.588 também alcança fundos que comprarem CRI e LCI emitidos a partir de 2027, o que pode reduzir um pouco o que alguns deles distribuem.</p>',
+ si:['Quem quer receber uma renda mensal','Prazo longo e tolerância a oscilações'],no:['Reserva de emergência','Quem precisa de renda garantida'],
+ cu:['Escolher só pelo maior rendimento: ele pode estar alto porque a cota caiu muito.','Ignorar imóveis vazios e inquilinos que não pagam.'],
+ pa:['Leia o relatório mensal do fundo.','Veja quantos imóveis e inquilinos ele tem.','Divida entre fundos de tipos diferentes.','Registre as cotas na aba Carteira.'],
+ q:{p:'Você vendeu R$ 5.000 em cotas de FII com R$ 500 de lucro. Quanto paga de imposto?',o:['Nada, porque vendeu menos de R$ 20 mil','R$ 100','R$ 75'],c:1,e:'O imposto é de 20% sobre o lucro, e a isenção dos R$ 20 mil vale só para ações.'}},
+{id:'etf',k:'ext',n:'ETFs',r:'Uma cesta com dezenas de empresas em uma única compra.',f:{Rende:'Segue um índice',Imposto:'15% do lucro, nos de ações',Saque:'2 dias úteis',Risco:'Alto, nos de ações',Proteção:'Não tem'},
+ oq:'<p>ETF é um fundo negociado na bolsa que copia um índice. Um ETF do Ibovespa, por exemplo, compra as ações que fazem parte do Ibovespa. Com uma cota você já fica dividido entre muitas empresas.</p>',
+ ga:'<p>Se o índice sobe, a cota sobe junto, e o mesmo acontece na queda. A maioria dos ETFs brasileiros não distribui dividendos: eles são reinvestidos dentro do fundo.</p>',
+ ex:{t:'Taxa de administração: R$ 10.000 por 20 anos, rendendo 10% ao ano',r:()=>[rs('Com taxa de 0,2% ao ano',brl2(1e4*(1.1*.998)**20)),rs('Com taxa de 2% ao ano',brl2(1e4*(1.1*.98)**20)),rs('Diferença',brl2(1e4*((1.1*.998)**20-(1.1*.98)**20)),1)],o:'Uma taxa pequena faz muita diferença em prazos longos.'},
+ im:'<p>Nos ETFs de ações, o lucro na venda paga 15%, por DARF, e <b>não há isenção</b> para vendas pequenas. ETFs de renda fixa seguem regras próprias, com imposto descontado na fonte.</p>',
+ si:['Quem quer diversificar sem escolher empresas','Prazo longo'],no:['Reserva de emergência, no caso dos ETFs de ações','Quem quer receber dividendos todo mês'],
+ cu:['Comprar vários ETFs que têm as mesmas empresas dentro.','Não olhar a taxa de administração.'],
+ pa:['Descubra qual índice o ETF segue.','Compare as taxas entre ETFs do mesmo índice.','Compre pela corretora, como uma ação.'],
+ q:{p:'Qual é a principal vantagem de um ETF de ações?',o:['Ter rendimento garantido','Dividir o dinheiro entre muitas empresas com uma compra','Ser isento de imposto'],c:1,e:'Ele não garante rendimento nem é isento, mas diversifica de forma simples.'}},
+{id:'exterior',k:'ext',n:'Exterior e BDRs',r:'Investir em empresas de outros países e ter uma parte ligada ao dólar.',f:{Rende:'Ações + dólar',Imposto:'15% do lucro',Saque:'2 dias úteis ou mais',Risco:'Alto, com câmbio',Proteção:'Não tem'},
+ oq:'<p>Há dois caminhos:</p><ul><li><b>Pela bolsa brasileira:</b> BDRs, que são recibos de ações estrangeiras, e ETFs que seguem índices de fora, como o S&amp;P 500. Você compra em reais.</li><li><b>Direto lá fora:</b> abrir conta em uma corretora internacional e enviar dinheiro.</li></ul>',
+ ga:'<p>O resultado tem duas partes: o preço da ação e a variação do dólar. As duas podem ajudar ou atrapalhar ao mesmo tempo.</p>',
+ ex:{t:'A ação subiu 10%, mas o dólar caiu 5%',r:()=>[rs('Você investe',brl2(1e4)),rs('Efeito da ação (+10%)',brl2(11000)),rs('Depois do dólar (−5%)',brl2(10450)),rs('Resultado em reais','+4,50%',1)]},
+ im:'<p>BDRs e ETFs comprados aqui pagam 15% sobre o lucro, sem a isenção dos R$ 20 mil. Quem investe direto no exterior paga 15% sobre os ganhos, apurados na declaração anual, pela Lei 14.754 de 2023. Enviar dinheiro para fora também tem IOF e custo de câmbio.</p>',
+ si:['Quem já tem reserva e investimentos no Brasil','Prazo longo, para não depender só da economia brasileira'],no:['Dinheiro que será gasto em reais em pouco tempo','Quem se incomoda com as oscilações do dólar'],
+ cu:['Tentar adivinhar o melhor momento do dólar.','Esquecer de declarar a conta no exterior.'],
+ pa:['Decida se prefere a bolsa brasileira ou uma conta fora.','Comece por um ETF amplo, se quiser simplicidade.','Compre aos poucos, para pegar cotações diferentes do dólar.'],
+ q:{p:'Uma ação americana ficou parada e o dólar subiu 8%. Em reais, o seu BDR tende a:',o:['Ficar igual','Subir perto de 8%','Cair 8%'],c:1,e:'O BDR acompanha a ação e também o dólar.'}}
 ];
-$('learn').innerHTML=LEARN.map(([,t,p,l],i)=>`<article class="lcard"><h3><i style="background:${A[i].c}"></i>${t}</h3><p>${p}</p><dl>${l.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></article>`).join('');
+const CHK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+$('apCmpD').open=innerWidth>760;
+const feita=a=>!!(S.aulas&&S.aulas[a.id]);
+function renderAprender(id){
+ const a=AULAS.find(x=>x.id===id),B=AULAS.filter(x=>!x.k),M=AULAS.filter(x=>x.k),nf=AULAS.filter(feita).length;
+ $('apIdx').hidden=!!a;$('apAula').hidden=!a;
+ const li=(x,on)=>`<li><a href="#aprender/${x.id}"${on?' aria-current="page"':''}>${x.k?`<i style="background:${cor(x.k)}"></i>`:''}<span><b>${x.n}</b>${a?'':`<small>${x.r}</small>`}</span>${feita(x)?`<em>${CHK}<span class="so">Concluída</span></em>`:''}</a></li>`;
+ if(!a){
+  const px=AULAS.find(x=>!feita(x));
+  $('apTopo').innerHTML=`<div><h2>${nf?px?`Você concluiu ${nf} de ${AULAS.length} aulas`:'Você concluiu todas as aulas':`${AULAS.length} aulas curtas, com exemplos em reais`}</h2><p>${px?'Cada aula termina com uma pergunta. Acertou, ela fica marcada como concluída.':'Volte a qualquer aula quando quiser revisar.'}</p></div>${px?`<a class="btn acc" href="#aprender/${px.id}">${nf?`Continuar: ${px.n}`:'Começar pela primeira aula'}</a>`:''}<div class="pb" role="img" aria-label="${nf} de ${AULAS.length} aulas concluídas"><i style="width:${nf/AULAS.length*100}%"></i></div>`;
+  $('apBase').innerHTML=B.map(x=>li(x)).join('');$('apMod').innerHTML=M.map(x=>li(x)).join('');
+  $('apCmp').innerHTML=`<thead><tr><th>Investimento</th><th>Como rende</th><th>Imposto</th><th>Saque</th><th>Risco</th><th>Proteção</th></tr></thead><tbody>${M.map(x=>`<tr><th scope="row"><a href="#aprender/${x.id}">${x.n}</a></th>${Object.entries(x.f).map(([k,v])=>`<td data-l="${k}">${v}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  return}
+ const i=AULAS.indexOf(a),nx=AULAS[i+1],ul=L=>`<ul>${L.map(t=>`<li>${t}</li>`).join('')}</ul>`,s=(t,h)=>`<section><h2>${t}</h2>${h}</section>`;
+ const ex=`<section class="exm"><h2>${a.ex.t}</h2><dl>${a.ex.r().map(([k,v,f])=>`<div${f?' class="fim"':''}><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>${a.ex.o?`<p>${a.ex.o}</p>`:''}</section>`;
+ $('apMenu').innerHTML=`<h2>A base</h2><ul>${B.map(x=>li(x,x===a)).join('')}</ul><h2>Investimentos</h2><ul>${M.map(x=>li(x,x===a)).join('')}</ul>`;
+ $('apTxt').innerHTML=`<div class="ahd"><h1 id="apH" tabindex="-1">${a.n}</h1><p>${a.r}</p></div>`
+  +(a.f?`<dl class="fts">${Object.entries(a.f).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`:'')
+  +(a.k?s('O que é',a.oq)+s('Como você ganha dinheiro',a.ga)+ex+(a.im?s('Imposto',a.im):'')
+   +`<section class="sn2"><div><h2>Combina com</h2>${ul(a.si)}</div><div><h2>Não combina com</h2>${ul(a.no)}</div></section>`
+   +s('Erros comuns',ul(a.cu))+s('Passo a passo para começar',`<ol>${a.pa.map(t=>`<li>${t}</li>`).join('')}</ol>`)
+   :a.sec.map(([t,h])=>s(t,h)).join('')+ex)
+  +`<section class="qz"><h2>Confira se entendeu</h2><p>${a.q.p}</p><div>${a.q.o.map((o,n)=>`<button type="button" data-q="${n}">${o}</button>`).join('')}</div><p id="qzR" role="status">${feita(a)?'Você já concluiu esta aula. Pode responder de novo para revisar.':''}</p></section>`
+  +`<div class="pn" role="navigation" aria-label="Aula anterior e próxima">${i?`<a class="btn ghost" href="#aprender/${AULAS[i-1].id}">Anterior: ${AULAS[i-1].n}</a>`:''}${nx?`<a class="btn" href="#aprender/${nx.id}">Próxima: ${nx.n}</a>`:'<a class="btn" href="#aprender">Ver todas as aulas</a>'}</div><p class="note">Conteúdo educativo, com regras conferidas em dezembro de 2026. Não é recomendação de investimento.</p>`;
+}
+$('apTxt').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const a=AULAS.find(x=>x.id===location.hash.split('/')[1]);if(!a)return;
+ const ok=+b.dataset.q===a.q.c;b.parentNode.querySelectorAll('button').forEach(x=>x.className='');b.className=ok?'ok':'no';
+ $('qzR').textContent=(ok?'Certo! ':'Ainda não. ')+(ok?a.q.e+' Aula concluída.':'Releia as opções e tente outra.');
+ if(ok&&!feita(a)){(S.aulas||={})[a.id]=1;save();$('apMenu').querySelector('[aria-current]').insertAdjacentHTML('beforeend',`<em>${CHK}<span class="so">Concluída</span></em>`)}});
 const GLOS=[
  ['Selic','A taxa básica de juros do Brasil, definida pelo Copom a cada 45 dias. Puxa para cima ou para baixo quase todos os outros juros.'],
  ['CDI','A taxa que os bancos cobram entre si por um dia. Fica sempre colada na Selic e é a régua da renda fixa: “100% do CDI”.'],
@@ -857,6 +1179,10 @@ const GLOS=[
  ['Juro real','Quanto o dinheiro cresce de verdade, depois de descontar a inflação. Se rende 13% e a inflação é 4,5%, o ganho real fica perto de 8%.'],
  ['Poupança','Com a Selic acima de 8,5% ao ano, rende 0,5% ao mês mais a TR, uma taxa que costuma ser pequena. Com a Selic menor, rende 70% da Selic mais a TR.'],
  ['Carência','Tempo mínimo em que o dinheiro fica preso antes de você poder resgatar.'],
+ ['Preço médio','O total que você investiu em um papel dividido pela quantidade que tem. Mostra a partir de que preço você está no lucro.'],
+ ['Dividendos','Parte do lucro que uma empresa distribui a quem tem ações dela.'],
+ ['Marcação a mercado','O preço que um título teria se fosse vendido hoje. Muda todo dia, mesmo na renda fixa.'],
+ ['DARF','A guia usada para pagar imposto por conta própria, como no lucro com ações.'],
  ['Reserva de emergência','Dinheiro para imprevistos, em geral de 3 a 12 meses de gastos, guardado em algo seguro e de saque rápido.']
 ];
 $('glos').innerHTML=GLOS.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
@@ -877,7 +1203,7 @@ function spark(P){
 const mesAno=d=>d.toLocaleDateString('pt-BR',{month:'short',year:'numeric'});
 const gb=(k,t)=>`<button type="button" class="gb" data-g="${k}">${t||k}</button>`;
 // quando o valor manual foi digitado
-function idade(it){if(!it.atualEm)return{t:'informado por você',velho:true};const n=Math.max(0,dias(pd(it.atualEm),hoje()));
+function idade(it){if(it.qtd&&!it.hoje)return{t:'sem preço de hoje',velho:true};if(!it.atualEm)return{t:'informado por você',velho:true};const n=Math.max(0,dias(pd(it.atualEm),hoje()));
  return{t:'informado por você '+(n===0?'hoje':n===1?'ontem':`há ${n} dias`),velho:n>30}}
 function homeSaldo(){
  const h=new Date().getHours(),dt=hoje().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
@@ -965,11 +1291,11 @@ $('toastBtn').addEventListener('click',()=>{undoFn&&undoFn();undoFn=null;$('toas
 function renderAll(){drawSim();renderCart();renderMetas();renderHome()}
 const VIEWS=['inicio','simulador','carteira','metas','aprender'];
 document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();$('main').focus()});
-function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'inicio';
+function route(){const[h,sub]=location.hash.slice(1).split('/'),v=VIEWS.includes(h)?h:'inicio';
  VIEWS.forEach(n=>$('v-'+n).hidden=n!==v);document.body.dataset.view=v;
  document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- if(v==='inicio')renderHome();if(v==='simulador')drawSim();if(v==='carteira')renderCart();if(v==='metas')renderMetas()}
-addEventListener('hashchange',()=>{route();scrollTo(0,0);if(depois){const f=depois;depois=null;f()}});
+ if(v==='inicio')renderHome();if(v==='simulador')drawSim();if(v==='carteira')renderCart();if(v==='metas')renderMetas();if(v==='aprender')renderAprender(sub)}
+addEventListener('hashchange',()=>{route();scrollTo(0,0);if(location.hash.startsWith('#aprender/'))$('apH')?.focus({preventScroll:true});if(depois){const f=depois;depois=null;f()}});
 showTaxas();resetForm();resetMeta();route();renderAll();
 if(S.taxas.fonte!=='bcb'||Date.now()-(S.taxas.ts||0)>12*36e5)atualizar(false);
 if('serviceWorker'in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
