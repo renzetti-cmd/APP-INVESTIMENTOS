@@ -4,9 +4,9 @@ App web de investimentos pessoais, em português, que funciona no celular e no c
 
 ## O que tem
 
-- **Início**: patrimônio líquido com projeção de 12 meses, taxas do dia, resumo da carteira, comparador de R$ 10 mil, metas e palavra do dia. Botão de olho esconde os valores.
-- **Tema claro e escuro**: botão no cabeçalho. No escuro, a página alterna faixas pretas, brancas e laranja.
-- **Simulador**: compara poupança, CDB, LCI/LCA, Tesouro Selic, Tesouro IPCA+, ações, fundos imobiliários e bolsa americana, com o IR já descontado.
+- **Início**: quanto você teria se resgatasse hoje, depois do imposto, com o valor antes do imposto, a projeção de 12 meses, suas aplicações e metas, as taxas usadas nas contas, três exemplos para R$ 10 mil e a palavra do dia. O botão de olho esconde os valores e percentuais da sua carteira e metas. Os termos sublinhados abrem uma explicação.
+- **Tema claro e escuro**: botão no cabeçalho. No escuro, a página fica preta, com cartões brancos e detalhes em laranja.
+- **Simulador**: compara poupança, CDB, LCI/LCA, Tesouro Selic, Tesouro IPCA+, ações, fundos imobiliários e bolsa americana, com o IR já descontado. As taxas digitadas ali são só para teste e não mudam a carteira.
 - **Minha carteira**: registre suas aplicações e veja quanto valem hoje e quanto sobraria se resgatasse, depois do IR.
 - **Metas**: diga quanto quer juntar e até quando, e veja o aporte mensal necessário.
 - **Taxas automáticas**: Selic, CDI e IPCA 12 meses da API do Banco Central (séries SGS 432, 4389 e 13522).
