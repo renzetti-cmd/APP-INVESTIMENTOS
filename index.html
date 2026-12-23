@@ -26,8 +26,7 @@
 /* blocos coloridos: preto e laranja, em qualquer tema */
 .bloco{border-radius:20px;padding:24px;border:1px solid var(--line)}
 .bloco h2{font-size:20px}
-.org{--bg:#ff4f00;--card:#ff4f00;--ink:#0b0b0c;--mute:#0b0b0c;--line:rgba(11,11,12,.32);--focus:#0b0b0c;color-scheme:light;background:#ff4f00;color:#0b0b0c;border-color:transparent}
-.org ::selection{background:#0b0b0c;color:#fff}
+.org{--bg:#0b0b0c;--card:#161719;--ink:#f3f3f1;--mute:#e8e1dc;--line:rgba(243,243,241,.28);--focus:#fff;color-scheme:dark;background:#0b0b0c linear-gradient(155deg,#0b0b0c 0%,#1a0e09 38%,#5c2008 74%,#a83a08 100%) border-box;color:var(--ink);border-color:transparent}
 /* rosca */
 .dn{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px}
 .rc{position:relative;flex:none;width:var(--s)}
@@ -124,7 +123,7 @@ nav svg{width:18px;height:18px;flex:none}
 #gl p{margin:0 0 12px;font-size:15px}
 #gl button{min-height:44px;border:1px solid #3a3d42;background:none;color:inherit;border-radius:10px;padding:6px 16px;cursor:pointer}
 /* fachada de boas-vindas */
-.fac{position:relative;overflow:hidden;background:#ff4f00;color:#0b0b0c}
+.fac{position:relative;overflow:hidden;background:#ff4f00 linear-gradient(105deg,#ffbd80 0%,#ff8a45 34%,#ff5a0f 66%,#e04300 100%);color:#0b0b0c}
 .fac .wrap{position:relative;padding-top:36px;padding-bottom:40px;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end}
 .fac p{margin:0}
 .fac .oi{font-size:15px;margin-bottom:auto;padding-bottom:28px}
@@ -198,15 +197,15 @@ nav svg{width:18px;height:18px;flex:none}
 .seg2{display:inline-flex;border:1px solid var(--ink);border-radius:10px;padding:3px}
 .seg2 button{background:none;border:0;color:var(--ink);border-radius:7px;padding:6px 14px;min-height:44px;cursor:pointer;font-size:14px;font-weight:500}
 @media(max-width:420px){.seg2{display:grid;grid-template-columns:repeat(4,1fr);width:100%}.seg2 button{padding:6px 2px}}
-.seg2 button[aria-pressed=true]{background:var(--ink);color:#fff}
+.seg2 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .h2x{font-size:clamp(26px,3.2vw,38px)!important;letter-spacing:-.03em;text-wrap:balance}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(12px,3vw,32px);margin-top:20px}
 .cols article{display:grid;grid-template-rows:auto 190px auto auto;align-content:start}
 .cols b{font-size:clamp(17px,2.4vw,28px);font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cols small{display:block;font-size:14px;letter-spacing:0}
-.cols .pil{display:flex;flex-direction:column;justify-content:flex-end;gap:2px;border-bottom:2px solid #0b0b0c;margin-top:10px}
-.cols .pil i{display:block;background:#0b0b0c;transition:height .45s cubic-bezier(.2,.7,.2,1)}
-.cols .pil i:first-child{background:#fff;border-radius:4px 4px 0 0}
+.cols .pil{display:flex;flex-direction:column;justify-content:flex-end;gap:2px;border-bottom:2px solid var(--ink);margin-top:10px}
+.cols .pil i{display:block;background:#f3f3f1;transition:height .45s cubic-bezier(.2,.7,.2,1)}
+.cols .pil i:first-child{background:#ff4f00;border-radius:4px 4px 0 0}
 .cols h3{font-size:16px;line-height:1.3;margin-top:12px;overflow-wrap:anywhere}
 .cols p{font-size:13px;margin:4px 0 0}
 @media(max-width:360px){.cols b{font-size:15px}.fac svg{height:104px}}
@@ -254,8 +253,8 @@ nav svg{width:18px;height:18px;flex:none}
  <div class="bloco org"><div class="ph"><h2 class="h2x">R$ 10 mil hoje, quanto viram?</h2>
   <div class="seg2" id="hAnos" role="group" aria-label="Prazo"><button type="button" data-a="1">1 ano</button><button type="button" data-a="3">3 anos</button><button type="button" data-a="5">5 anos</button><button type="button" data-a="10">10 anos</button></div></div>
   <div class="cols" id="hCmp"></div>
-  <p class="leg"><span><i style="background:#0b0b0c"></i>Os R$ 10 mil</span><span><i style="background:#fff"></i>O que rendeu</span></p>
-  <p class="note" id="hCmpN" style="margin:8px 0 16px"></p><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center;color:#fff" href="#simulador">Comparar mais investimentos</a></div>
+  <p class="leg"><span><i style="background:#f3f3f1"></i>Os R$ 10 mil</span><span><i style="background:#ff4f00"></i>O que rendeu</span></p>
+  <p class="note" id="hCmpN" style="margin:8px 0 16px"></p><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#simulador">Comparar mais investimentos</a></div>
  <div class="bloco ink"><div class="ph"><h2>Taxas usadas nas contas</h2><button class="btn ghost atz" type="button">Atualizar</button></div><dl class="tx" id="hTx"></dl><p class="note" id="hTxN" style="margin-top:20px"></p></div>
 </div>
 <div class="wrap"><p class="disc">Simulação educativa e simplificada, não é recomendação de investimento. Seus dados ficam só neste aparelho.</p></div>
@@ -725,7 +724,7 @@ function renderMetas(){
   <div><h3>${esc(m.nome)}</h3><div class="pm ${st.k==='guardar'?'':'t'} ${st.k==='vencida'?'down':st.k==='ok'?'up':''}">${st.k==='guardar'?hv(c.pmt)+'<small>para guardar por mês</small>':st.t}</div></div>
   <div class="meta">${S.hide?'':`<span>Tem <b>${brl(c.PV)}</b> de <b>${brl(c.FV)}</b></span>`}<span>${st.k==='vencida'?'Prazo era':'Até'} <b>${pd(m.data).toLocaleDateString('pt-BR')}</b>${st.k==='vencida'||st.k==='ok'?'':`, faltam <b>${c.n} ${c.n>1?'meses':'mês'}</b>`}</span><span>Rendimento <b>${pct(+m.taxa,1)} a.a.</b></span>${st.k==='guardar'&&!S.hide?`<span>O rendimento cobre <b>${brl(Math.max(0,c.juros))}</b></span>`:''}${m.usarCart?'<span>Usa o total da carteira</span>':''}</div>
   <div class="acts"><button type="button" data-med="${esc(m.id)}" aria-label="Editar ${esc(m.nome)}">Editar</button><button type="button" data-mdel="${esc(m.id)}" aria-label="Excluir ${esc(m.nome)}">Excluir</button></div></article>`).join('')
-  :`<div class="bloco org"><h2 class="h2x">O que você quer realizar?</h2><p style="margin:10px 0 0;max-width:46ch">Escolha uma ideia para começar. Você diz quanto e até quando, e o app calcula quanto guardar por mês.</p><div class="sug">${['Reserva de emergência','Viagem','Entrada de um imóvel'].map(n=>`<button class="btn" style="color:#fff" type="button" data-sug="${n}">${n}</button>`).join('')}</div></div>`;
+  :`<div class="bloco org"><h2 class="h2x">O que você quer realizar?</h2><p style="margin:10px 0 0;max-width:46ch">Escolha uma ideia para começar. Você diz quanto e até quando, e o app calcula quanto guardar por mês.</p><div class="sug">${['Reserva de emergência','Viagem','Entrada de um imóvel'].map(n=>`<button class="btn" type="button" data-sug="${n}">${n}</button>`).join('')}</div></div>`;
 }
 let editMeta=null;
 const metaRosca=(c,s,tam)=>rosca([{n:'Já tem',v:c.prog,c:s.k==='ok'?'var(--up)':'#ff4f00'},{n:'Falta',v:1-c.prog,c:'var(--line)'}],tam,`<b>${S.hide?'••':pct(Math.floor(c.prog*100),0)}</b>`,13);
