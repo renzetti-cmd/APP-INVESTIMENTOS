@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Rendivo, app de investimentos pessoal com cinco partes: simulador que compara poupança, CDB, LCI/LCA, Tesouro, ações, fundos imobiliários e bolsa americana; carteira para registrar aplicações e estimar o valor líquido de hoje; metas com o aporte mensal necessário; taxas Selic, CDI e IPCA do Banco Central; e explicações sobre cada investimento. Página inicial com patrimônio, taxas, comparador e metas; visual em preto, branco e laranja, com tema claro e escuro.">
 <meta name="theme-color" content="#0b0b0c">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('appinv.theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<script>try{if(!sessionStorage.getItem('appinv.aberto'))document.documentElement.classList.add('capa')}catch(e){document.documentElement.classList.add('capa')}</script>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/favicon-64.png" type="image/png" sizes="64x64">
@@ -64,6 +65,85 @@ main:focus{outline:0}
 </style>
 </head>
 <body>
+<!-- ===================== CAPA (abertura e login) ===================== -->
+<style>
+@property --furo{syntax:'<percentage>';inherits:false;initial-value:0%}
+#capa{display:none}
+.capa #capa{display:block;position:fixed;inset:0;z-index:100;overflow:hidden auto;background:#0b0b0c;color:#0b0b0c;outline:0}
+.capa,.capa body{overflow:hidden}
+.capa .deg i{animation-play-state:paused}
+#capa:not(.vai)>*{visibility:hidden}
+/* palco laranja */
+.cp-f{position:fixed;inset:0;background:linear-gradient(150deg,#ff9a56 0%,#ff6a1c 34%,#ff4f00 62%,#cf3a00 100%);animation:cpF .7s .42s cubic-bezier(.16,.8,.24,1) backwards}
+@keyframes cpF{from{clip-path:circle(0 at 50% 50%)}to{clip-path:circle(150% at 50% 50%)}}
+.cp-e{position:fixed;inset:0;overflow:hidden;pointer-events:none;--u:clamp(26px,3.6vw,54px);--ky:1}
+.cp-e i{position:absolute;left:0;top:0;width:calc(var(--u)*var(--s)*1.64);height:calc(var(--u)*var(--s));background:var(--c);clip-path:polygon(0 0,58.5% 0,100% 100%,41.5% 100%);transform:translate(calc(var(--x)*1vw),calc(var(--y)*var(--ky)*1vh));animation:cpE 1s calc(.44s + var(--d)) cubic-bezier(.12,.82,.2,1) backwards}
+@keyframes cpE{from{transform:translate(50vw,50vh) scale(0)}}
+/* estrutura: nome no palco, login na área preta cortada em diagonal */
+.cp-g{position:relative;min-height:100dvh;display:grid;grid-template-columns:minmax(0,62fr) minmax(0,38fr)}
+.cp-t{align-self:end;padding:0 0 clamp(36px,7vh,72px) clamp(24px,5vw,80px)}
+.cp-n{margin:0;font-size:min(13.2vw,208px);font-weight:700;letter-spacing:-.04em;line-height:.9;display:flex;align-items:baseline;gap:.012em}
+.cp-n svg{display:block;flex:none;height:.71em;width:auto;overflow:visible;animation:cpM 1.15s cubic-bezier(.3,.7,.2,1) backwards}
+.cp-n path:first-child{animation:cpT .01s .44s linear backwards}
+@keyframes cpT{from{fill:#f3f3f1}}
+.cp-n path:last-child{animation:cpL .01s .44s linear backwards}
+@keyframes cpL{from{fill:#ff4f00}}
+@keyframes cpM{0%{transform:translate(var(--dx,0),var(--dy,0)) scale(.8);opacity:0}14%{opacity:1}22%{transform:translate(var(--dx,0),var(--dy,0)) scale(1)}35%{transform:translate(var(--dx,0),var(--dy,0)) scale(.78)}48%{transform:translate(var(--dx,0),var(--dy,0)) scale(1.35)}62%{transform:translate(var(--dx,0),var(--dy,0)) scale(1.28)}100%{transform:none}}
+.cp-n span{animation:cpW .55s .98s cubic-bezier(.16,.8,.24,1) backwards}
+@keyframes cpW{from{clip-path:inset(-10% 100% -20% 0);transform:translateX(-.35em)}to{clip-path:inset(-10% -5% -20% 0);transform:none}}
+.cp-p{font-size:clamp(17px,1.9vw,27px);line-height:1.3;margin:.5em 0 0;font-weight:500;animation:cpS .5s 1.16s cubic-bezier(.16,.8,.24,1) backwards}
+@keyframes cpS{from{transform:translateY(20px);opacity:0}}
+.cp-l{position:relative;display:flex;flex-direction:column;justify-content:center;padding:40px clamp(28px,4.4vw,72px) 40px 0;color:#f3f3f1;--ink:#f3f3f1;--focus:#fff;color-scheme:dark}
+.cp-l::before{content:"";position:fixed;inset:0;background:#0b0b0c;clip-path:polygon(55% 0,100% 0,100% 100%,68% 100%);animation:cpD .6s .86s cubic-bezier(.16,.8,.24,1) backwards}
+@keyframes cpD{from{transform:translateX(46%)}}
+.cp-a{position:relative;width:100%;max-width:372px;margin-left:auto;display:grid;gap:12px;animation:cpS .5s 1.2s cubic-bezier(.16,.8,.24,1) backwards}
+.cp-a h2{font-size:clamp(28px,2.7vw,38px);letter-spacing:-.03em;text-wrap:balance}
+.cp-a p{margin:0;text-wrap:balance;font-size:16px;line-height:1.5;color:#c3c5ca}
+.cp-a h2+p{margin-bottom:14px}.cp-a h2+form{margin-top:10px}
+.cp-a button{min-height:54px;border-radius:12px;font-weight:500;cursor:pointer;padding:8px 18px;border:1px solid #ff4f00;background:#ff4f00;color:#0b0b0c}
+.cp-a button:hover{background:#ff6a26}
+.cp-a button:disabled{opacity:.65;cursor:progress}
+.cp-a .sec{background:none;border-color:#6b6e75;color:#f3f3f1}.cp-a .sec:hover{background:#1b1c1f;border-color:#f3f3f1}
+.cp-a .lk{border:0;background:none;color:#f3f3f1;min-height:44px;justify-self:start;padding:8px 0;text-decoration:underline;text-underline-offset:4px}.cp-a .lk:hover{color:#ff8a4d}
+.cp-a form{display:grid;gap:8px}
+.cp-a label{color:#f3f3f1;margin:8px 0 0;font-weight:500}
+.cp-a input{width:100%;min-height:54px;border:1px solid #6b6e75;border-radius:12px;background:#161719;color:#f3f3f1;padding:8px 16px;caret-color:#ff4f00}
+.cp-a input:hover{border-color:#9b9fa7}
+.cp-a input:focus-visible{outline:2px solid #ff4f00;outline-offset:0;border-color:#ff4f00}
+.cp-a form>button{margin-top:12px}
+.cp-a form p{font-size:14px}
+.cp-a .sn{position:relative}.cp-a .sn input{padding-right:100px}
+.cp-a .sn button{position:absolute;right:5px;top:5px;min-height:44px;padding:4px 12px;border:0;background:none;color:#f3f3f1;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.cp-a p.er{color:#ff9a66;font-weight:500}
+@media(min-width:861px) and (max-width:1279px){.cp-l::before{clip-path:polygon(52% 0,100% 0,100% 100%,60% 100%)}}
+/* celular: o corte fica na horizontal e a área preta cresce conforme o conteúdo */
+@media(max-width:860px){
+.cp-g{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(150px,1fr) auto}
+.cp-t{padding:20px 24px 16px}
+.cp-n{font-size:min(22.8vw,150px,30vh)}
+.cp-p{margin-top:.6em}
+.cp-l{padding:92px 24px max(28px,env(safe-area-inset-bottom))}
+.cp-l::before{position:absolute;clip-path:polygon(0 0,100% 64px,100% 100%,0 100%)}
+@keyframes cpD{from{transform:translateY(100%)}}
+.cp-a{max-width:440px;margin:0 auto}
+.cp-e{--ky:.56;--u:21px;transition:opacity .2s}
+}
+@media(max-width:860px){#capa:has(form,[data-c=apagar]) .cp-e{opacity:0}}
+@media(max-width:860px) and (max-height:760px){#capa:has(form,[data-c=apagar]) .cp-p{display:none}#capa:has(form,[data-c=apagar]) .cp-g{grid-template-rows:minmax(96px,1fr) auto}#capa:has(form,[data-c=apagar]) .cp-l{padding-top:78px}}
+/* saída: abre um buraco no centro e joga os estilhaços para fora */
+.sai#capa{background:none;pointer-events:none;animation:cpX .62s cubic-bezier(.5,0,.75,.4) forwards;-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent var(--furo),#000 calc(var(--furo) + .5%));mask-image:radial-gradient(circle at 50% 50%,transparent var(--furo),#000 calc(var(--furo) + .5%))}
+@keyframes cpX{to{--furo:110%}}
+.sai .cp-e i{transition:transform .6s cubic-bezier(.5,0,.8,.5);transform:translate(calc((var(--x) - 50)*2.4vw + 50vw),calc((var(--y) - 50)*2.4vh + 50vh)) scale(1.8)}
+</style>
+<div id="capa" role="dialog" aria-modal="true" aria-label="Entrada do Rendivo" tabindex="-1">
+<div class="cp-f"></div><div class="cp-e" aria-hidden="true"><i style="--x:16;--y:60;--s:0.35;--c:#0b0b0c;--d:0ms"></i><i style="--x:21;--y:49;--s:0.5;--c:#ffc08a;--d:13ms"></i><i style="--x:29;--y:56;--s:0.45;--c:#fff;--d:26ms"></i><i style="--x:12;--y:41;--s:0.5;--c:#0b0b0c;--d:39ms"></i><i style="--x:27;--y:37;--s:0.8;--c:#b83200;--d:52ms"></i><i style="--x:38;--y:45;--s:0.7;--c:#0b0b0c;--d:65ms"></i><i style="--x:9;--y:22;--s:0.75;--c:#fff;--d:78ms"></i><i style="--x:20;--y:20;--s:1.15;--c:#0b0b0c;--d:1ms"></i><i style="--x:35;--y:22;--s:1.5;--c:#ffc08a;--d:14ms"></i><i style="--x:47;--y:32;--s:1.1;--c:#0b0b0c;--d:27ms"></i><i style="--x:52;--y:50;--s:0.75;--c:#0b0b0c;--d:40ms"></i><i style="--x:29;--y:4;--s:1.7;--c:#b83200;--d:53ms"></i><i style="--x:46;--y:9;--s:1.9;--c:#fff;--d:66ms"></i><i style="--x:63;--y:20;--s:2;--c:#fff;--d:79ms"></i><i style="--x:61;--y:42;--s:1.4;--c:#ffc08a;--d:2ms"></i><i style="--x:8;--y:3;--s:1.1;--c:#ffc08a;--d:15ms"></i></div>
+<div class="cp-g">
+<div class="cp-t"><p class="cp-n" role="img" aria-label="Rendivo"><svg id="cpR" viewBox="122 104 268 304" aria-hidden="true"><path fill="#0b0b0c" fill-rule="evenodd" d="M122 104H278a90 90 0 0 1 0 180H202V408H122ZM202 172V216H270a22 22 0 0 0 0-44Z"/><path fill="#fff" d="M226 308H322L390 408H294Z"/></svg><span aria-hidden="true">endivo</span></p>
+<p class="cp-p">Quanto seu dinheiro vale de verdade.</p></div>
+<div class="cp-l"><div class="cp-a" id="cpA"></div></div>
+</div>
+</div>
+
 <a class="skip" href="#main">Pular para o conteúdo</a>
 
 <style>
@@ -99,7 +179,7 @@ nav svg{width:18px;height:18px;flex:none}
 <header><div class="wrap">
 <div class="hd">
 <div class="logo"><svg viewBox="122 104 268 304" aria-hidden="true"><path fill="#f3f3f1" fill-rule="evenodd" d="M122 104H278a90 90 0 0 1 0 180H202V408H122ZM202 172V216H270a22 22 0 0 0 0-44Z"/><path fill="#ff4f00" d="M226 308H322L390 408H294Z"/></svg>Rendivo</div>
-<div class="taxas"><span class="t1">Selic <b id="tSelic">–</b></span><span class="t1">CDI <b id="tCdi">–</b></span><span class="t1">IPCA 12m <b id="tIpca">–</b></span><span class="t1" id="tFonte"></span><button class="t1 atz" type="button">Atualizar</button><button class="icb" id="thBtn" type="button"></button></div>
+<div class="taxas"><span class="t1">Selic <b id="tSelic">–</b></span><span class="t1">CDI <b id="tCdi">–</b></span><span class="t1">IPCA 12m <b id="tIpca">–</b></span><span class="t1" id="tFonte"></span><button class="t1 atz" type="button">Atualizar</button><button class="icb" id="sair" type="button" aria-label="Sair e pedir a senha de novo" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button><button class="icb" id="thBtn" type="button"></button></div>
 </div>
 <nav aria-label="Seções">
 <a href="#inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Início</a><a href="#simulador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Simulador</a><a href="#carteira"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/></svg>Carteira</a><a href="#metas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Metas</a><a href="#aprender"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h14"/></svg>Aprender</a>
@@ -421,6 +501,10 @@ details.bk textarea{width:100%;min-height:90px;font:13px ui-monospace,monospace;
 <div class="fbtns"><button class="btn" type="submit" id="fOk">Adicionar</button><button class="btn ghost" type="button" id="fCancel" hidden>Cancelar edição</button></div>
 </form>
 <p class="note">Renda fixa: o valor de hoje é estimado com as taxas atuais e dias corridos, sem IOF (cobrado só nos primeiros 30 dias) nem taxas. Ações, fundos imobiliários e exterior: você informa o valor atual que aparece na corretora.</p>
+<details class="bk" id="acD"><summary>Login e senha</summary>
+<div id="acBox"></div>
+<p class="note" id="acMsg" role="status"></p>
+</details>
 <details class="bk"><summary>Backup da carteira e das metas</summary>
 <p class="note">Os dados ficam só neste aparelho e neste navegador. Copie o backup para guardar ou levar para outro aparelho.</p>
 <div class="fbtns"><button class="btn ghost" type="button" id="bkCopy">Copiar backup</button></div>
@@ -890,6 +974,65 @@ showTaxas();resetForm();resetMeta();route();renderAll();
 if(S.taxas.fonte!=='bcb'||Date.now()-(S.taxas.ts||0)>12*36e5)atualizar(false);
 if('serviceWorker'in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 }
+</script>
+<script>
+// ---------- CAPA: abertura e login ----------
+// O login vale só neste aparelho: não há servidor. Guardamos um resumo da senha (PBKDF2), nunca a senha.
+(()=>{
+const K='appinv.acesso',$=id=>document.getElementById(id),H=document.documentElement,capa=$('capa'),A=$('cpA'),cripto=!!(window.crypto&&crypto.subtle),IT=310000;
+const ler=()=>{try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}};
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function resumo(senha,sal,it){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(senha),'PBKDF2',false,['deriveBits']);
+ return hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(sal),iterations:it},k,256))}
+const nome=s=>s.trim().toLocaleLowerCase('pt-BR');
+const confere=async(a,login,senha)=>{const h=await resumo(senha,a.sal,a.it);return nome(login)===nome(a.login)&&h===a.hash};
+const resto=()=>[...document.body.children].filter(e=>e!==capa&&!/^(SCRIPT|STYLE)$/.test(e.tagName));
+const trava=v=>resto().forEach(e=>e.inert=v);
+function entrar(){try{sessionStorage.setItem('appinv.aberto','1')}catch(e){}
+ trava(false);pinta();capa.classList.add('sai');
+ const fim=()=>{H.classList.remove('capa');capa.classList.remove('sai');A.innerHTML='';$('main').focus({preventScroll:true})};
+ matchMedia('(prefers-reduced-motion:reduce)').matches?fim():setTimeout(fim,620)}
+function abrir(){H.classList.add('capa');trava(true);inicio();capa.classList.remove('vai');
+ // o R nasce no centro da tela e depois ocupa seu lugar no nome
+ const b=$('cpR').getBoundingClientRect();capa.style.setProperty('--dx',innerWidth/2-b.left-b.width/2+'px');capa.style.setProperty('--dy',innerHeight/2-b.top-b.height/2+'px');
+ capa.classList.add('vai');capa.focus({preventScroll:true})}
+function inicio(foco){const a=ler();
+ A.innerHTML=a?'<h2>Bom te ver de novo</h2><p>Sua carteira está protegida.</p><button type="button" data-c="login">Entrar com login e senha</button>'
+  :'<h2>Vamos começar</h2>'+(cripto?'<p>Proteja sua carteira com login e senha ou entre direto.</p>':'')+(cripto?'<button type="button" data-c="criar">Criar login e senha</button>':'')+'<button type="button" class="sec" data-c="livre">Entrar sem senha</button>';
+ if(foco)A.querySelector('button').focus()}
+function form(novo){
+ A.innerHTML=`<h2>${novo?'Crie seu login':'Entre com seu login'}</h2><form><label for="cpL">Login</label><input id="cpL" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="60" required>
+ <label for="cpS">Senha</label><div class="sn"><input id="cpS" name="password" type="password" autocomplete="${novo?'new-password':'current-password'}" ${novo?'minlength="6" ':''}maxlength="200" required><button type="button" data-c="ver" aria-pressed="false">Mostrar</button></div>
+ ${novo?'<p>Use pelo menos 6 caracteres. O login vale só neste aparelho e a senha não pode ser recuperada, então guarde bem.</p>':''}
+ <p class="er" role="alert" hidden></p><button type="submit">${novo?'Criar e entrar':'Entrar'}</button></form>
+ <button type="button" class="lk" data-c="${novo?'volta':'esqueci'}">${novo?'Voltar':'Esqueci a senha'}</button>`;
+ const f=A.querySelector('form'),er=A.querySelector('.er'),ok=f.querySelector('[type=submit]');$('cpL').focus();
+ f.addEventListener('submit',async e=>{e.preventDefault();if(ok.disabled)return;const l=$('cpL').value,s=$('cpS').value;er.hidden=true;
+  const falha=t=>{er.textContent=t;er.hidden=false;ok.disabled=false};
+  if(!l.trim())return falha('Escreva um login.');
+  ok.disabled=true;
+  try{
+   if(novo){const sal=hex(crypto.getRandomValues(new Uint8Array(16)));
+    localStorage.setItem(K,JSON.stringify({login:l.trim(),sal,it:IT,hash:await resumo(s,sal,IT)}));entrar()}
+   else if(await confere(ler(),l,s))entrar();
+   else{falha('Login ou senha não conferem. Tente de novo.');$('cpS').select()}
+  }catch(x){falha('Não deu para concluir neste navegador. Tente de novo.')}})}
+function esqueci(){A.innerHTML='<h2>Esqueceu a senha?</h2><p role="alert">A senha não pode ser recuperada. Para voltar a usar o app, é preciso apagar a carteira, as metas e o login deste aparelho. Se você guardou um backup, pode importar depois.</p><button type="button" data-c="login">Tentar a senha de novo</button><button type="button" class="sec" data-c="apagar">Apagar tudo e recomeçar</button>';A.querySelector('button').focus()}
+A.addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;const c=b.dataset.c;
+ if(c==='livre'&&!ler())entrar();
+ if(c==='login')form(false);if(c==='criar')form(true);if(c==='volta')inicio(true);if(c==='esqueci')esqueci();
+ if(c==='ver'){const i=$('cpS'),v=i.type==='password';i.type=v?'text':'password';b.textContent=v?'Ocultar':'Mostrar';b.setAttribute('aria-pressed',v)}
+ if(c==='apagar'){if(b.dataset.ok){['appinv.v1',K].forEach(k=>localStorage.removeItem(k));location.reload()}else{b.dataset.ok=1;b.textContent='Toque de novo para apagar tudo'}}});
+// cabeçalho e Carteira
+function pinta(){const a=ler();$('sair').hidden=!a;
+ $('acBox').innerHTML=a?'<p class="note">O app pede a senha sempre que é aberto neste aparelho. Para trocar ou tirar, confirme a senha atual.</p><label for="acS">Senha atual</label><input class="fld" id="acS" type="password" autocomplete="current-password"><div class="fbtns" style="margin-top:12px"><button class="btn ghost" type="button" data-ac="tirar">Tirar a senha</button></div>'
+  :cripto?'<p class="note">Peça uma senha ao abrir o app neste aparelho. Serve para afastar curiosos; não substitui o bloqueio do celular.</p><div class="fbtns"><button class="btn ghost" type="button" data-ac="criar">Criar login e senha</button></div>':'<p class="note">Este navegador não permite criar senha.</p>'}
+$('acBox').addEventListener('click',async e=>{const b=e.target.closest('[data-ac]');if(!b)return;
+ if(b.dataset.ac==='criar'){$('acMsg').textContent='';abrir();form(true);return}
+ const a=ler();if(await confere(a,a.login,$('acS').value)){localStorage.removeItem(K);pinta();$('acMsg').textContent='Senha retirada. Para trocar, crie um novo login e senha.'}else $('acMsg').textContent='A senha não confere.'});
+$('sair').addEventListener('click',()=>{try{sessionStorage.removeItem('appinv.aberto')}catch(e){}abrir()});
+pinta();if(H.classList.contains('capa'))abrir();
+})();
 </script>
 </body>
 </html>

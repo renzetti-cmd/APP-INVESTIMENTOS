@@ -4,6 +4,7 @@ App web de investimentos pessoais, em português, que funciona no celular e no c
 
 ## O que tem
 
+- **Abertura**: tela laranja com o nome do app e a entrada, com ou sem login e senha. O login vale só no aparelho: não há servidor, a senha não pode ser recuperada e os dados não são criptografados. Serve para afastar curiosos, não substitui o bloqueio do celular.
 - **Início**: boas-vindas e quanto você teria se resgatasse hoje, depois do imposto, com o valor antes do imposto, a projeção de 12 meses, suas aplicações e metas, as taxas usadas nas contas, três exemplos para R$ 10 mil e a palavra do dia. O botão de olho esconde os valores e percentuais da sua carteira e metas. Os termos sublinhados abrem uma explicação.
 - **Tema claro e escuro**: botão no cabeçalho. No escuro, a página fica preta, com cartões brancos e detalhes em laranja.
 - **Simulador**: compara poupança, CDB, LCI/LCA, Tesouro Selic, Tesouro IPCA+, ações, fundos imobiliários e bolsa americana, com o IR já descontado, e mostra quanto é dinheiro seu e quanto é rendimento. Passe o dedo ou o mouse no gráfico para ver cada mês. As taxas digitadas ali são só para teste e não mudam a carteira.
