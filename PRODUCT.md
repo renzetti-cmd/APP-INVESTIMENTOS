@@ -35,7 +35,7 @@ Como o app é hoje (observado no código):
 - Dados da carteira e das metas salvos só no aparelho (localStorage), com backup manual por copiar e colar.
 - Abre sem internet (`sw.js`). A versão do cache deve mudar a cada atualização do app.
 - Temas claro e escuro, e botão para esconder os valores.
-- As estimativas de renda fixa usam dias corridos e não consideram IOF nem taxas.
+- As estimativas de renda fixa usam dias corridos, já consideram o IOF dos primeiros 30 dias e não consideram taxas do banco.
 
 O dono não marcou como regra fixa: dados só no aparelho, publicação gratuita e simples, e funcionamento sem internet. São características atuais; confirme antes de mudar qualquer uma delas.
 
