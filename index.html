@@ -628,7 +628,7 @@ details.bk textarea{width:100%;min-height:90px;font:13px ui-monospace,monospace;
 .msum{margin-bottom:16px}
 .msum p{margin:0;font-size:16px;overflow-wrap:anywhere}
 .msum b{display:block;font-size:clamp(34px,5vw,60px);font-weight:500;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
-.mcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 20px;align-items:center}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 20px;align-items:center;align-content:start}
 .mcard h3{font-size:18px;line-height:1.3;overflow-wrap:anywhere}
 .mcard .pm{font-size:22px;font-weight:500;letter-spacing:-.02em;line-height:1.25;margin-top:4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .mcard .pm.t{font-size:17px;letter-spacing:0}
@@ -639,16 +639,22 @@ details.bk textarea{width:100%;min-height:90px;font:13px ui-monospace,monospace;
 .sug{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink);margin-top:14px;min-height:44px}
 .chk input{flex:none;width:20px;height:20px;accent-color:var(--acc)}
+/* o que falta guardar neste mês */
+.mcard .mm{grid-column:1/-1;margin:0;font-size:15px;padding-top:14px;border-top:1px solid var(--line)}.mcard .mm b{font-weight:500;font-variant-numeric:tabular-nums}
+.mcard .mm+.meta{border-top:0;padding-top:0;margin-top:-8px}
+#mDemo .fbtns{margin:8px 0 4px;border:0;padding:0}
+/* celular: o formulário só abre quando a pessoa pede, como na Carteira */
+@media(max-width:860px){#pMeta:not(.on){display:none}#pMeta{order:-1}}
 </style>
 <section id="v-metas" class="view" aria-label="Metas" hidden>
-<div class="wrap intro itop" style="flex-wrap:nowrap">
+<div class="wrap intro itop">
 <div><h1>Quanto guardar por mês para chegar lá?</h1>
 <p>Diga quanto quer juntar e até quando. O app calcula o aporte mensal, contando com o rendimento.</p></div>
-<button class="eye" type="button"></button>
+<div class="dsx"><button class="btn acc soCel" type="button" id="mNova">Nova meta</button><button class="eye" type="button"></button></div>
 </div>
 <div class="wrap cgrid">
 <div><h2 class="so-leitor" id="hMt" tabindex="-1">Metas criadas</h2><div id="msum"></div><div class="mlist" id="mlist"></div></div>
-<div class="panel">
+<div class="panel" id="pMeta">
 <h2 id="mTit">Nova meta</h2>
 <form id="fMeta" autocomplete="off">
 <div class="formrow">
@@ -658,8 +664,10 @@ details.bk textarea{width:100%;min-height:90px;font:13px ui-monospace,monospace;
 <div><label for="mIni">Já tenho (R$)</label><input class="fld" id="mIni" type="text" inputmode="decimal" autocomplete="off" data-n="brl" placeholder="0,00" value="0,00"></div>
 <div><label for="mTaxa">Rendimento líquido (% a.a.)</label><input class="fld" id="mTaxa" type="text" inputmode="decimal" autocomplete="off" data-n="pct"></div>
 <div class="full"><label class="chk"><input type="checkbox" id="mCart"> Usar o total da minha carteira, já sem o imposto, como o que já tenho</label><p class="note" id="mCartN" role="status" style="margin:0" hidden></p></div>
+<div class="full"><label for="mPor">Quanto consigo guardar por mês (R$), se quiser testar</label><input class="fld" id="mPor" type="text" inputmode="decimal" autocomplete="off" data-n="brl" data-pos placeholder="Opcional"></div>
 </div>
-<div class="fbtns"><button class="btn" type="submit" id="mOk">Criar meta</button><button class="btn ghost" type="button" id="mCancel" hidden>Cancelar edição</button></div>
+<div class="demo" id="mDemo" role="status" hidden></div>
+<div class="fbtns"><button class="btn" type="submit" id="mOk">Criar meta</button><button class="btn ghost soCel" type="button" id="mCancel">Fechar</button></div>
 </form>
 <p class="note">O rendimento já vem sugerido como 85% do CDI, perto do que um CDB de 100% do CDI entrega depois do imposto no prazo longo. Mude se for investir em outra coisa. O valor que você já tem cresce com esse rendimento, dia após dia; se o banco mostrar outro número, edite a meta e corrija.</p>
 </div>
@@ -986,7 +994,7 @@ put('ini',S.sim.ini??10000);put('mes',S.sim.mes??500);$('anos').value=S.sim.anos
 ['ini','mes','anos'].forEach(i=>{$(i).addEventListener('input',drawSim);$(i).addEventListener('change',()=>{Object.assign(S.sim,{ini:num('ini')||0,mes:num('mes')||0,anos:+$('anos').value});save()})});
 // leva os números do simulador para uma meta nova
 $('simMeta').addEventListener('click',()=>{if(!graf||!graf.L.length)return;const{ini,meses}=graf,v=Math.max(ini+graf.mes*meses,Math.min(...graf.L.map(o=>o.fim))),d=hoje();d.setMonth(d.getMonth()+meses);
- depois=()=>{resetMeta();put('mAlvo',Math.round(v/100)*100);put('mIni',ini);$('mData').value=ymd(d);$('mNome').focus()};location.hash='metas'});
+ depois=()=>{resetMeta();put('mAlvo',Math.round(v/100)*100);put('mIni',ini);$('mData').value=ymd(d);abreMeta('mNome')};location.hash='metas'});
 const roSim=new ResizeObserver(()=>{if(!$('v-simulador').hidden)drawSim()});roSim.observe($('box'));
 
 // ---------- CARTEIRA ----------
@@ -1224,37 +1232,65 @@ $('bkArq').addEventListener('change',async e=>{const a=e.target.files[0];if(!a)r
 function mesesAte(s){const a=hoje(),b=pd(s);return Math.max(1,(b.getFullYear()-a.getFullYear())*12+(b.getMonth()-a.getMonth())+(b.getDate()>=a.getDate()?0:-1))}
 // quanto há guardado hoje: o último valor informado mais o rendimento estimado desde então
 const guardado=m=>cent((+m.ini||0)*(1+(+m.taxa||0)/100)**(Math.max(0,dias(pd(m.iniEm||ymd(hoje())),hoje()))/365));
+const taxaMes=a=>(1+(+a||0)/100)**(1/12)-1;
+// quanto guardar por mês, durante n meses, para PV virar FV
+function porMes(PV,FV,a,n){const i=taxaMes(a),cresce=PV*(1+i)**n;return cresce>=FV?0:i?(FV-cresce)*i/((1+i)**n-1):(FV-PV)/n}
+// o contrário: guardando A por mês, em quantos meses PV chega a FV
+function mesesPara(PV,FV,a,A){const i=taxaMes(a);return PV>=FV?0:Math.ceil((i?Math.log((FV*i+A)/(PV*i+A))/Math.log(1+i):(FV-PV)/A)-1e-9)}
+// rendimento de um valor desde a data d até hoje
+const rendeu=(m,d)=>(1+(+m.taxa||0)/100)**(Math.max(0,dias(pd(d),hoje()))/365);
+// lançado neste mês: guardados menos retirados
+const feitoMes=m=>m.usarCart?0:Math.max(0,cent((m.lanc||[]).filter(x=>x.d.slice(0,7)===ymd(hoje()).slice(0,7)).reduce((a,x)=>a+x.v,0)));
 function calcMeta(m){
- const n=mesesAte(m.data),PV=m.usarCart?totais().l:guardado(m),FV=+m.alvo||0,i=(1+(+m.taxa||0)/100)**(1/12)-1;
- const cresce=PV*(1+i)**n;const pmt=cresce>=FV?0:i?(FV-cresce)*i/((1+i)**n-1):(FV-PV)/n;
- return{n,PV,FV,pmt,prog:FV?Math.min(1,PV/FV):0,juros:FV-PV-pmt*n}
+ const n=mesesAte(m.data),PV=m.usarCart?totais().l:guardado(m),FV=+m.alvo||0,falta=porMes(PV,FV,m.taxa,n),feito=feitoMes(m);
+ // o valor do mês não muda depois de um lançamento: conta a partir do que havia antes dele
+ const pmt=falta&&feito?porMes(Math.max(0,PV-feito),FV,m.taxa,n):falta;
+ return{n,PV,FV,pmt,feito,resta:Math.max(0,cent(pmt)-feito),prog:FV?Math.min(1,PV/FV):0,juros:FV-PV-falta*n}
 }
+// prazo que falta, em dias quando é menos de um mês
+const logo=s=>dias(hoje(),pd(s))<28;
+const prazo=(m,c)=>{const d=dias(hoje(),pd(m.data));return logo(m.data)?`${d===1?'falta':'faltam'} <b>${d} ${d===1?'dia':'dias'}</b>`:`${c.n>1?'faltam':'falta'} <b>${c.n} ${c.n>1?'meses':'mês'}</b>`};
+const mesFeito=c=>c.resta>=.01?`Neste mês, guardou <b>${hv(c.feito)}</b>. Faltam <b>${hv(c.resta)}</b>.`:`<span class="up">Este mês está feito.</span> Guardou <b>${hv(c.feito)}</b>.`;
 let lancId=null;
-const formLanc=m=>`<form class="lf" data-k="m-${esc(m.id)}" autocomplete="off"><div class="seg" role="radiogroup" aria-label="O que você fez"><label><input type="radio" name="yT" value="1" checked>Guardei</label><label><input type="radio" name="yT" value="-1">Retirei</label></div><div class="formrow"><div><label for="yV">Valor (R$)</label><input class="fld" id="yV" type="text" inputmode="decimal" data-n="brl" data-pos placeholder="0,00" required></div><div><label for="yD">Data</label><input class="fld" id="yD" type="date" value="${ymd(hoje())}" max="${ymd(hoje())}" required></div></div><p class="err" id="yE" role="alert"></p><div class="fbtns"><button class="btn" type="submit">Lançar</button><button class="btn ghost" type="button" data-lx="1">Cancelar</button></div></form>`;
+const formLanc=(m,c)=>`<form class="lf" data-k="m-${esc(m.id)}" autocomplete="off"><div class="seg" role="radiogroup" aria-label="O que você fez"><label><input type="radio" name="yT" value="1" checked>Guardei</label><label><input type="radio" name="yT" value="-1">Retirei</label></div><div class="formrow"><div><label for="yV">Valor (R$)</label><input class="fld" id="yV" type="text" inputmode="decimal" data-n="brl" data-pos placeholder="0,00" required></div><div><label for="yD">Data</label><input class="fld" id="yD" type="date" value="${ymd(hoje())}" max="${ymd(hoje())}" required></div></div>${!S.hide&&c.resta>=.01&&metaSit(m,c).k==='guardar'?`<div class="fbtns"><button class="btn ghost" type="button" data-uv="${cent(c.resta)}">Usar ${brl2(c.resta)}, ${c.feito?'o que falta neste mês':'o valor do mês'}</button></div>`:''}<p class="err" id="yE" role="alert"></p><div class="fbtns"><button class="btn" type="submit">Lançar</button><button class="btn ghost" type="button" data-lx="1">Cancelar</button></div></form>`;
 const histLanc=m=>m.lanc?.length?`<details class="hs"><summary>${m.lanc.length} ${m.lanc.length>1?'lançamentos':'lançamento'}</summary><ul>${[...m.lanc].sort((a,b)=>a.d<b.d?1:-1).map(x=>`<li><span>${pd(x.d).toLocaleDateString('pt-BR')}</span>${x.v<0?'Retirou':'Guardou'}<b>${hv(Math.abs(x.v))}</b><button type="button" data-lr="${esc(x.id)}" data-m="${esc(m.id)}" aria-label="Remover lançamento de ${hv(Math.abs(x.v))}">Remover</button></li>`).join('')}</ul></details>`:'';
+// detalhes da conta, fechados até a pessoa pedir
+const contaMeta=(m,c,st)=>`<details class="hs" id="mc-${esc(m.id)}"><summary>Como a conta é feita</summary><ul><li>Rendimento usado<b>${pct(+m.taxa,1)} a.a.</b></li>${S.hide?'':(!m.usarCart&&c.PV-m.ini>=.01?`<li>Já rendeu desde ${pd(m.iniEm).toLocaleDateString('pt-BR')}<b>${brl2(c.PV-m.ini)}</b></li>`:'')+(st.k==='guardar'?`<li>O rendimento ainda deve cobrir<b>${brl(Math.max(0,c.juros))}</b></li>`:'')}</ul></details>`;
 function renderMetas(f){if(f)renderMetas0(f);else comRascunho($('mlist'),()=>renderMetas0())}
 function renderMetas0(f){
  if(!f&&lancId&&$('mlist').contains(document.activeElement)&&document.activeElement.closest('.lf'))return; // não apaga o que está sendo digitado
  const sug=+(S.taxas.cdi*.85).toFixed(1);if(!editMeta&&document.activeElement!==$('mTaxa')&&!$('mTaxa').dataset.mexeu)put('mTaxa',sug);
  const M=S.metas.map(m=>{const c=calcMeta(m);return{m,c,st:metaSit(m,c)}}),G=M.filter(x=>x.st.k==='guardar');
- $('msum').innerHTML=G.length>1?`<div class="bloco org msum"><p>Para chegar lá, guarde</p><b>${hv(G.reduce((a,x)=>a+x.c.pmt,0))}</b><p>por mês, somando ${G.length} metas em andamento.</p></div>`:'';
+ $('msum').innerHTML=G.length>1?`<div class="bloco org msum"><p>Para chegar lá, guarde</p><b>${hv(G.reduce((a,x)=>a+x.c.pmt,0))}</b><p>por mês, somando ${G.length} metas em andamento.${G.some(x=>x.c.feito)?` Neste mês, você já guardou ${hv(G.reduce((a,x)=>a+x.c.feito,0))}.`:''}</p></div>`:'';
  $('mlist').innerHTML=M.length?M.map(({m,c,st})=>`<article class="mcard" id="mt-${esc(m.id)}" tabindex="-1">${metaRosca(c,st,112)}
-  <div><h3>${esc(m.nome)}</h3><div class="pm ${st.k==='guardar'?'':'t'} ${st.k==='vencida'?'down':st.k==='ok'?'up':''}">${st.k==='guardar'?hv(c.pmt)+'<small>para guardar por mês</small>':st.t}</div></div>
-  <div class="meta">${S.hide?'':`<span>Tem <b>${brl(c.PV)}</b> de <b>${brl(c.FV)}</b></span>`}<span>${st.k==='vencida'?'Prazo era':'Até'} <b>${pd(m.data).toLocaleDateString('pt-BR')}</b>${st.k==='vencida'||st.k==='ok'?'':`, ${c.n>1?'faltam':'falta'} <b>${c.n} ${c.n>1?'meses':'mês'}</b>`}</span><span>Rendimento <b>${pct(+m.taxa,1)} a.a.</b></span>${st.k==='guardar'&&!S.hide?`<span>O rendimento cobre <b>${brl(Math.max(0,c.juros))}</b></span>`:''}${m.usarCart?`<span>Usa o total da carteira${S.metas.filter(x=>x.usarCart).length>1?', que também conta em outra meta':''}</span>`:!S.hide&&c.PV-m.ini>=.01?`<span>Inclui <b>${brl2(c.PV-m.ini)}</b> de rendimento estimado desde ${pd(m.iniEm).toLocaleDateString('pt-BR')}</span>`:''}</div>
-  <div class="acts">${m.usarCart?'<a href="#carteira" data-focus="cNome">Lançar na carteira</a>':`<button type="button" class="pri" data-lan="${esc(m.id)}" aria-expanded="${lancId===m.id}" aria-label="Lançar valor em ${esc(m.nome)}">Lançar valor</button>`}<button type="button" data-med="${esc(m.id)}" aria-label="Editar ${esc(m.nome)}">Editar</button><button type="button" data-mdel="${esc(m.id)}" aria-label="Excluir ${esc(m.nome)}">Excluir</button></div>${lancId===m.id&&!m.usarCart?formLanc(m):''}${histLanc(m)}</article>`).join('')
+  <div><h3>${esc(m.nome)}</h3><div class="pm ${st.k==='guardar'?'':'t'} ${st.k==='vencida'?'down':st.k==='ok'?'up':''}">${st.k==='guardar'?hv(c.pmt)+`<small>para guardar ${logo(m.data)?'até lá':'por mês'}</small>`:st.t}</div></div>
+  ${st.k==='guardar'&&c.feito?`<p class="mm">${mesFeito(c)}</p>`:''}<div class="meta">${S.hide?'':`<span>Tem <b>${brl(c.PV)}</b> de <b>${brl(c.FV)}</b></span>`}<span>${st.k==='vencida'?'Prazo era':'Até'} <b>${pd(m.data).toLocaleDateString('pt-BR')}</b>${st.k==='vencida'||st.k==='ok'?'':`, ${prazo(m,c)}`}</span>${m.usarCart?`<span>Usa o total da carteira${S.metas.filter(x=>x.usarCart).length>1?', que também conta em outra meta':''}</span>`:''}</div>
+  <div class="acts">${m.usarCart?'<a href="#carteira" data-focus="cNome">Lançar na carteira</a>':`<button type="button" class="pri" data-lan="${esc(m.id)}" aria-expanded="${lancId===m.id}" aria-label="Lançar valor em ${esc(m.nome)}">Lançar valor</button>`}${st.k==='vencida'?`<button type="button" data-med="${esc(m.id)}" data-foco="mData" aria-label="Ajustar a data de ${esc(m.nome)}">Ajustar data</button>`:''}<button type="button" data-med="${esc(m.id)}" aria-label="Editar ${esc(m.nome)}">Editar</button><button type="button" data-mdel="${esc(m.id)}" aria-label="Excluir ${esc(m.nome)}">Excluir</button></div>${lancId===m.id&&!m.usarCart?formLanc(m,c):''}${contaMeta(m,c,st)}${histLanc(m)}</article>`).join('')
   :`<div class="bloco org"><h2 class="h2x">O que você quer realizar?</h2><p style="margin:10px 0 0;max-width:46ch">Escolha uma ideia para começar. Você diz quanto e até quando, e o app calcula quanto guardar por mês.</p><div class="sug">${['Reserva de emergência','Viagem','Entrada de um imóvel'].map(n=>`<button class="btn" type="button" data-sug="${n}">${n}</button>`).join('')}</div></div>`;
 }
 let editMeta=null;
 const metaRosca=(c,s,tam)=>rosca([{n:'Já tem',v:c.prog,c:s.k==='ok'?'var(--up)':'#ff4f00'},{n:'Falta',v:1-c.prog,c:'var(--line)'}],tam,`<b>${S.hide?'••':pct(Math.floor(c.prog*100),0)}</b>`,13);
 // situação da meta, usada na Início e em Metas
 function metaSit(m,c){return c.prog>=1?{k:'ok',t:'Concluída'}:pd(m.data)<hoje()?{k:'vencida',t:'Prazo vencido'}:c.pmt>0?{k:'guardar'}:{k:'rende',t:'No ritmo atual, chega lá só com o rendimento'}}
+function abreMeta(foco){$('pMeta').classList.add('on');demoMeta();$(foco).focus()}
+// mostra o resultado enquanto a pessoa digita, antes de criar a meta
+function demoMeta(){const D=$('mDemo'),FV=num('mAlvo'),u=$('mCart').checked,s=$('mData').value,A=num('mPor'),a=num('mTaxa')||0;
+ D.hidden=!(FV>0)||(u&&S.hide);if(D.hidden)return;
+ const PV=u?totais().l:num('mIni')||0,L=(k,v)=>`<div><span>${k}</span><b>${v}</b></div>`;let h='';
+ if(PV>=FV)h='<p>Você já tem esse valor.</p>';
+ else{if(s&&pd(s)>hoje()){const n=mesesAte(s),o=S.metas.find(x=>x.id===editMeta),P0=o&&!u&&porMes(PV,FV,a,n)?Math.max(0,PV-feitoMes(o)):PV,p=porMes(P0,FV,a,n);h=p>0?`<div class="tt1"><span>Guarde ${logo(s)?'até lá':'por mês'}</span><b>${brl2(p)}</b></div>`+(n>1?L(`Você coloca, em ${n} meses`,brl2(p*n)):'')+L('O rendimento cobre',brl2(Math.max(0,FV-P0-p*n))):'<p>Você chega lá só com o rendimento, sem guardar mais nada.</p>'}
+  if(A>0){const n=mesesPara(PV,FV,a,A),d=hoje();d.setMonth(d.getMonth()+n);h+=n>600?`<p>Com ${brl2(A)} por mês, levaria mais de 50 anos.</p>`:L(`Com ${brl2(A)} por mês, você chega em`,mesAno(d))+(ymd(d)===s?'':`<div class="fbtns"><button class="btn ghost" type="button" data-usa="${ymd(d)}">Usar esta data</button></div>`)}}
+ D.innerHTML=h;D.hidden=!h}
+['mAlvo','mData','mIni','mTaxa','mPor'].forEach(i=>$(i).addEventListener('input',demoMeta));
+$('mDemo').addEventListener('click',e=>{const b=e.target.closest('[data-usa]');if(b){$('mData').value=b.dataset.usa;demoMeta();$('mData').focus()}});
+$('mNova').addEventListener('click',()=>{if(editMeta)resetMeta();abreMeta('mNome')});
 function editarMeta(id,foco='mNome'){const m=S.metas.find(x=>x.id===id);if(!m)return;editMeta=m.id;
   $('mNome').value=m.nome;put('mAlvo',m.alvo);$('mData').value=m.data;put('mIni',guardado(m));put('mTaxa',m.taxa);$('mCart').checked=!!m.usarCart;limites();cartUI();
-  $('mTit').textContent='Editar meta';$('mOk').textContent='Salvar';$('mCancel').hidden=false;$(foco).focus()}
+  $('mTit').textContent='Editar meta';$('mOk').textContent='Salvar';$('mCancel').textContent='Cancelar edição';$('mCancel').classList.remove('soCel');put('mPor','');abreMeta(foco)}
 $('mTaxa').addEventListener('input',()=>$('mTaxa').dataset.mexeu=1);
 function cartUI(){const u=$('mCart').checked,o=S.metas.find(x=>x.usarCart&&x.id!==editMeta);$('mIni').disabled=u;$('mCartN').hidden=!(u&&o);if(u&&o)$('mCartN').textContent=`A meta “${o.nome}” já usa a carteira. O mesmo dinheiro vai contar nas duas.`}
-$('mCart').addEventListener('change',cartUI);
-function resetMeta(){editMeta=null;$('fMeta').reset();$('mNome').setCustomValidity('');limites();cartUI();delete $('mTaxa').dataset.mexeu;const d=hoje();d.setFullYear(d.getFullYear()+1);$('mData').value=ymd(d);put('mIni',0);$('mAlvo').setCustomValidity('');$('mTit').textContent='Nova meta';$('mOk').textContent='Criar meta';$('mCancel').hidden=true;renderMetas()}
+$('mCart').addEventListener('change',()=>{cartUI();demoMeta()});
+function resetMeta(){editMeta=null;$('fMeta').reset();$('mNome').setCustomValidity('');limites();cartUI();delete $('mTaxa').dataset.mexeu;const d=hoje();d.setFullYear(d.getFullYear()+1);$('mData').value=ymd(d);put('mIni',0);$('mAlvo').setCustomValidity('');$('mTit').textContent='Nova meta';$('mOk').textContent='Criar meta';$('mCancel').textContent='Fechar';$('mCancel').classList.add('soCel');$('pMeta').classList.remove('on');demoMeta();renderMetas()}
 $('fMeta').addEventListener('submit',e=>{e.preventDefault();limites();if(!nomeOk('mNome')||!$('fMeta').reportValidity())return;
  const old=S.metas.find(x=>x.id===editMeta),ini=num('mIni')||0,igual=old&&ini===guardado(old);
  const m={...old,id:old?old.id:uid(),nome:$('mNome').value.trim(),alvo:num('mAlvo'),data:$('mData').value,taxa:num('mTaxa')||0,usarCart:$('mCart').checked};
@@ -1262,18 +1298,19 @@ $('fMeta').addEventListener('submit',e=>{e.preventDefault();limites();if(!nomeOk
  if(!igual||old.taxa!==m.taxa)Object.assign(m,{ini,iniEm:ymd(hoje())});
  S.metas=old?S.metas.map(x=>x===old?m:x):[...S.metas,m];const ok=save();resetMeta();foca('mt-'+m.id);if(!ok)return;
  const c=calcMeta(m);toast(`Meta “${m.nome}” ${old?'salva':'criada'}.${!S.hide&&c.pmt>0&&c.prog<1?` Guarde ${brl2(c.pmt)} por mês.`:''}`)});
-$('mCancel').addEventListener('click',()=>{const i=editMeta;resetMeta();foca('mt-'+i)});
-function trocaMeta(m){S.metas=S.metas.map(x=>x.id===m.id?m:x);if(editMeta===m.id)put('mIni',guardado(m));save();renderMetas(1)}
+$('mCancel').addEventListener('click',()=>{const i=editMeta;resetMeta();i?foca('mt-'+i):$('mNova').focus()});
+function trocaMeta(m){S.metas=S.metas.map(x=>x.id===m.id?m:x);if(editMeta===m.id){put('mIni',guardado(m));demoMeta()}save();renderMetas(1)}
 $('mlist').addEventListener('submit',e=>{e.preventDefault();const m=S.metas.find(x=>x.id===lancId);if(!m)return;const s=+e.target.elements.yT.value,v=num('yV'),d=$('yD').value,tem=guardado(m);if(!(v>0&&d))return;
  if(s<0&&v>tem){$('yE').textContent=S.hide?'O valor passa do que você tem nesta meta.':`Você tem ${brl2(tem)} nesta meta. Digite um valor até esse limite.`;$('yV').focus();return}
- lancId=null;trocaMeta({...m,ini:cent(tem+s*v),iniEm:ymd(hoje()),lanc:[...(m.lanc||[]),{id:uid(),v:s*v,d}]});$('mlist').querySelector(`[data-lan="${CSS.escape(m.id)}"]`)?.focus();
+ lancId=null;trocaMeta({...m,ini:Math.max(0,cent(tem+s*v*rendeu(m,d))),iniEm:ymd(hoje()),lanc:[...(m.lanc||[]),{id:uid(),v:s*v,d}]});$('mlist').querySelector(`[data-lan="${CSS.escape(m.id)}"]`)?.focus();
  toast(S.hide?`Lançamento feito em “${m.nome}”.`:`${brl2(v)} ${s>0?'guardados em':'retirados de'} “${m.nome}”.`,()=>trocaMeta(m))});
 $('mlist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.sug){$('mNome').value=b.dataset.sug;$('mAlvo').focus()}
- if(b.dataset.med)editarMeta(b.dataset.med);
+ if(b.dataset.sug){$('mNome').value=b.dataset.sug;abreMeta('mAlvo')}
+ if(b.dataset.uv){put('yV',b.dataset.uv);$('yV').focus()}
+ if(b.dataset.med)editarMeta(b.dataset.med,b.dataset.foco);
  if(b.dataset.lan){lancId=lancId===b.dataset.lan?null:b.dataset.lan;renderMetas(1);if(lancId)$('yV').focus()}
  if(b.dataset.lx){const i=lancId;lancId=null;renderMetas(1);$('mlist').querySelector(`[data-lan="${CSS.escape(i)}"]`)?.focus()}
- if(b.dataset.lr){const m=S.metas.find(x=>x.id===b.dataset.m),x=m?.lanc.find(y=>y.id===b.dataset.lr);if(x){trocaMeta({...m,ini:Math.max(0,cent(guardado(m)-x.v)),iniEm:ymd(hoje()),lanc:m.lanc.filter(y=>y!==x)});toast('Lançamento removido.',()=>trocaMeta(m))}}
+ if(b.dataset.lr){const m=S.metas.find(x=>x.id===b.dataset.m),x=m?.lanc.find(y=>y.id===b.dataset.lr);if(x){trocaMeta({...m,ini:Math.max(0,cent(guardado(m)-x.v*rendeu(m,x.d))),iniEm:ymd(hoje()),lanc:m.lanc.filter(y=>y!==x)});toast('Lançamento removido.',()=>trocaMeta(m))}}
  if(b.dataset.mdel){const i=S.metas.findIndex(x=>x.id===b.dataset.mdel);if(i<0)return;const m=S.metas[i],viz=S.metas[i+1]||S.metas[i-1];S.metas=S.metas.filter(x=>x!==m);if(lancId===m.id)lancId=null;save();if(editMeta===m.id)resetMeta();renderMetas(1);viz?foca('mt-'+viz.id):$('hMt').focus();
   toast(`Meta “${m.nome}” excluída.`,()=>{S.metas=[...S.metas.slice(0,i),m,...S.metas.slice(i)];save();renderAll();foca('mt-'+m.id)})}
 });
@@ -1520,7 +1557,7 @@ function homeCarteira(){
 function homeMetas(){
  const L=S.metas,n=L.length;$('hGrade').classList.toggle('vz',!S.cart.length);
  $('hMetas').innerHTML=n?'<div class="mts">'+L.slice(0,3).map(m=>{const c=calcMeta(m),s=metaSit(m,c),d=pd(m.data);
-  return`<article class="mt">${metaRosca(c,s,84)}<div><h3>${esc(m.nome)}</h3><p class="do ${s.k==='vencida'?'gd':''}">${s.k==='guardar'?`Guarde ${hv(c.pmt)} por mês`:s.t}</p><p class="s">${S.hide?'':`${brl(c.PV)} de ${brl(c.FV)}, `}${s.k==='vencida'?'prazo era':'até'} ${mesAno(d)}</p>${s.k==='vencida'?`<a href="#metas" data-meta="${esc(m.id)}">Ajustar data</a>`:''}</div></article>`}).join('')+'</div>'
+  return`<article class="mt">${metaRosca(c,s,84)}<div><h3>${esc(m.nome)}</h3><p class="do ${s.k==='vencida'?'gd':''}">${s.k==='guardar'?c.feito?c.resta>=.01?`Faltam ${hv(c.resta)} neste mês`:'Este mês está feito':`Guarde ${hv(c.pmt)} ${logo(m.data)?'até lá':'por mês'}`:s.t}</p><p class="s">${S.hide?'':`${brl(c.PV)} de ${brl(c.FV)}, `}${s.k==='vencida'?'prazo era':'até'} ${mesAno(d)}</p>${s.k==='vencida'?`<a href="#metas" data-meta="${esc(m.id)}">Ajustar data</a>`:''}</div></article>`}).join('')+'</div>'
   +(n>3?`<p class="rest"><a href="#metas">${n-3>1?`Ver as outras ${n-3} metas`:'Ver mais 1 meta'}</a></p>`:'')
   :`<div class="vazio"><p>Reserva de emergência, viagem, entrada de um imóvel. Diga quanto e até quando: o app calcula quanto guardar por mês.</p><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#metas" data-focus="mNome">Criar meta</a></div>`;
 }
@@ -1556,7 +1593,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.gb');if(!b)retu
 // links da Início que já abrem o lugar certo
 let depois=null;
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const d=a.dataset;
- depois=d.focus==='cNome'?novaAp:d.focus==='mNome'?()=>{if(editMeta)resetMeta();$('mNome').focus()}:d.focus?()=>$(d.focus)?.focus():d.ver?()=>document.getElementById('ap-'+d.ver)?.focus():d.atu?()=>abrePrecos(d.atu):d.meta?()=>editarMeta(d.meta,'mData'):null});
+ depois=d.focus==='cNome'?novaAp:d.focus==='mNome'?()=>{if(editMeta)resetMeta();abreMeta('mNome')}:d.focus?()=>$(d.focus)?.focus():d.ver?()=>document.getElementById('ap-'+d.ver)?.focus():d.atu?()=>abrePrecos(d.atu):d.meta?()=>editarMeta(d.meta,'mData'):null});
 // tema claro/escuro
 function paintTheme(){const d=document.documentElement.dataset.theme==='dark';$('thBtn').innerHTML=d?SUN:MOON;$('thBtn').setAttribute('aria-label',d?'Usar tema claro':'Usar tema escuro')}
 $('thBtn').addEventListener('click',()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('appinv.theme',t)}catch(e){}paintTheme();drawSim()});
