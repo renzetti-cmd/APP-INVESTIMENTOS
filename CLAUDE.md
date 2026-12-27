@@ -26,3 +26,19 @@ O dono é o Diego. Ele não é programador: explique em português, em linguagem
 - Trabalhe em etapas pequenas, para o Diego acompanhar pela prévia.
 - Não envie ao GitHub sem o Diego pedir. A branch `main` é a que publica o app.
 - Quando uma decisão mudar o produto, atualize `PRODUCT.md` ou `README.md`.
+
+## Equipe de agentes
+
+O Diego quer ação e rapidez: pouco raciocínio, poucos passos. O coordenador é a sessão principal: planeja em poucas linhas, chama os agentes de `.claude/agents/`, mostra a prévia e publica.
+
+Um passa o serviço para o outro, em sequência, com um `Recado:` curto:
+
+**Executor** (faz, e é o único que edita) → **Revisor** (confere código e contas) → **Testador** (testa na tela)
+
+- **Pequeno** (texto, cor, um botão, correção simples): só o coordenador, sem agentes.
+- **Médio** (uma tela ou função): executor e testador.
+- **Grande, ou que mexe com dinheiro ou dados salvos:** os três, em sequência. O `auditor-final` só entra aqui, antes de publicar.
+- Se houver erro, o executor corrige uma vez e só esse ponto é conferido de novo.
+- O Diego vê na prévia e aprova uma vez. O coordenador sobe a versão do `CACHE`, publica e confere o site no ar.
+
+O painel que mostra os agentes trabalhando ao lado do celular abre com `node .claude/painel.mjs`, em http://localhost:5650 (só no computador do Diego).
