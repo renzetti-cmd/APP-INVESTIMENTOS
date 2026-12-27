@@ -698,11 +698,7 @@ details.bk textarea{width:100%;min-height:90px;font:13px ui-monospace,monospace;
 .apt .btn{text-align:center;justify-content:center}
 .pb{grid-column:1/-1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.pb i{display:block;height:100%;background:var(--acc)}
 @media(max-width:700px){.apt{grid-template-columns:minmax(0,1fr)}}
-.trl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px;padding-block:20px;align-items:start}
-@media(max-width:860px){.trl{grid-template-columns:minmax(0,1fr)}}
 .apl{list-style:none;margin:0;padding:0}
-#apMod{columns:2;column-gap:32px}#apMod li{break-inside:avoid}
-@media(max-width:1000px){#apMod{columns:1}}
 .apl a{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;min-height:44px}
 .apl i{width:12px;height:12px;border-radius:4px;flex:none;margin-top:6px}
 .apl a>span{flex:1}.apl b{font-weight:500;font-size:17px;text-underline-offset:4px}
@@ -764,6 +760,41 @@ details.bk textarea{width:100%;min-height:90px;font:13px ui-monospace,monospace;
 .pn .btn{text-decoration:none;display:inline-flex;align-items:center}.pn .btn:last-child{margin-left:auto}
 @media(max-width:860px){.aul{grid-template-columns:minmax(0,1fr);padding-top:12px}.apm{display:none}}
 @media(max-width:560px){.pn .btn{width:100%;margin:0}}
+/* começo rápido, caminho em etapas e escala de risco */
+.esq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:0 32px;list-style:none;margin:20px 0 0;padding:0}
+.esq a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:10px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:500}
+.esq a:hover span{text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:4px}.esq svg{width:18px;height:18px;color:var(--acc);flex:none}
+.apg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding-block:20px;align-items:start}
+@media(max-width:860px){.apg{grid-template-columns:minmax(0,1fr)}}
+.etp{list-style:none;margin:16px 0 0;padding:0}
+.etp>li{position:relative;padding:0 0 8px 44px}
+.etp>li::before{content:"";position:absolute;left:13px;top:36px;bottom:-6px;width:2px;background:var(--line)}.etp>li:last-child::before{display:none}
+.etp>li.ok::before{background:var(--up)}
+.etp .bo{position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;font-weight:500;color:var(--mute);background:var(--card)}
+.etp .at .bo{border-color:var(--acc);color:var(--ink)}.etp .ok .bo{border-color:var(--up);color:var(--up)}.bo svg{width:16px;height:16px}
+.etp summary{cursor:pointer;min-height:44px;padding:9px 0;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px}.etp summary::-webkit-details-marker{display:none}
+.etp summary b{font-weight:500;font-size:17px}.etp summary span{color:var(--mute);font-size:14px;align-self:center;white-space:nowrap}.etp summary small{grid-column:1/-1;font-size:14px;color:var(--mute);line-height:1.45}
+.etp summary:hover b{text-decoration:underline;text-underline-offset:4px}
+.etp .apl{margin:4px 0 8px}.etp .apl a{padding:11px 0}.etp .apl b{font-size:16px}
+.rkg{margin-top:20px}.rkg h3{font-size:16px;margin:0}.rkg>p{margin:2px 0 6px;font-size:14px;color:var(--mute)}
+.rkl{list-style:none;margin:0;padding:0}.rkl a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;min-height:44px;padding:11px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.rkl b{font-weight:500}.rkl a:hover b{text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:4px}
+.rkl small{font-size:14px;color:var(--mute);grid-column:1/-1;line-height:1.45}
+.nvl{display:inline-flex;gap:3px;align-items:center;height:22px}.nvl i{width:14px;height:8px;border-radius:2px;background:var(--line)}.nvl i.c{background:var(--acc)}
+.apm{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+/* aula em passos */
+.psn{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:22px 0 0;border-bottom:1px solid var(--line)}.psn::-webkit-scrollbar{display:none}
+.psn button{flex:1 0 auto;min-height:46px;padding:8px 10px;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;color:var(--mute);font-size:15px;cursor:pointer;white-space:nowrap}
+.psn button:hover{color:var(--ink)}.psn button[aria-selected=true]{color:var(--ink);font-weight:500;border-color:var(--acc)}
+.psc{min-height:300px}.psc:focus{outline:0}.psc>section:first-child{margin-top:28px}
+.psp{display:flex;gap:10px;margin:32px 0 16px;padding-top:20px;border-top:1px solid var(--line);align-items:center}.psp .btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.psp .btn:last-child{margin-left:auto}
+@media(max-width:560px){.psp .btn{flex:1}}
+.rtp{margin:14px 0 0}.rtp div{padding:14px 0;border-top:1px solid var(--line)}.rtp dt{font-weight:500;font-size:17px}.rtp dd{margin:4px 0 0;color:var(--mute);font-size:16px;line-height:1.55;max-width:58ch}
+.gar{margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.gar b{font-weight:500}.gar p{margin:4px 0 0!important;font-size:16px!important}
+.fon{font-size:14px;color:var(--mute);margin-top:24px}.fon a{color:var(--ink);text-underline-offset:4px;text-decoration-color:var(--acc);display:inline-block;padding:10px 0}
+.liga{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.liga .btn{text-decoration:none;display:inline-flex;align-items:center}
+.sin{display:grid;margin-top:12px}.sin label{display:flex;gap:12px;align-items:flex-start;margin:0;padding:12px 0;min-height:44px;border-top:1px solid var(--line);font-size:17px;line-height:1.45;color:var(--ink);cursor:pointer}.sin input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--acc)}
+.sir{margin-top:12px;padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--card)}.sir.al{border-color:var(--down)}.sir b{font-weight:500}.sir p{margin:4px 0 0!important}
 .glos{background:var(--card);color:var(--ink);padding:32px 0 40px;margin-top:20px}
 .glos h2{font-size:clamp(24px,3.5vw,32px);margin-bottom:14px}
 .glos dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px 28px;margin:0}
@@ -774,17 +805,18 @@ details.bk textarea{width:100%;min-height:90px;font:13px ui-monospace,monospace;
 <div id="apIdx">
 <div class="wrap intro">
 <h1>Aprenda a investir, um passo de cada vez</h1>
-<p>Comece pela base e depois abra cada investimento para ver como rende, quanto paga de imposto e os erros mais comuns.</p>
 <div class="bloco org apt" id="apTopo"></div>
+<ul class="esq" id="apEsq" aria-label="Ir direto ao que você precisa"></ul>
 </div>
-<div class="wrap trl">
-<div class="panel"><h2>A base</h2><ul class="apl" id="apBase"></ul></div>
-<div class="panel"><h2>Investimentos, um por um</h2><ul class="apl" id="apMod"></ul></div>
+<div class="wrap apg">
+<div class="panel"><h2>Seu caminho</h2><ol class="etp" id="apEtp"></ol></div>
+<div class="panel" id="apRisco" tabindex="-1"><h2>Do menor para o maior risco</h2>
+<p class="note">Nada é totalmente sem risco. Até o dinheiro parado perde para a inflação. As barras são uma escala do Rendivo para ajudar a comparar, não uma nota oficial.</p>
+<div id="apEsc"></div></div>
 </div>
 <div class="wrap"><details class="panel cmp" id="apCmpD"><summary><h2>Compare todos lado a lado</h2></summary><table class="tb" id="apCmp"></table></details></div>
 <div class="glos"><div class="wrap">
-<h2>Palavras que aparecem o tempo todo</h2>
-<dl id="glos"></dl>
+<details class="cmp"><summary><h2>Palavras que aparecem o tempo todo</h2></summary><dl id="glos" style="margin-top:14px"></dl></details>
 <p class="small">Conteúdo educativo e simplificado, não é recomendação de investimento. Regras de imposto conferidas em dezembro de 2026. Elas mudam: confira sempre a regra vigente antes de investir.</p>
 </div></div>
 </div>
@@ -1346,12 +1378,13 @@ $('mlist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 
 // ---------- APRENDER ----------
 // Regras conferidas em dezembro de 2026. As contas usam as taxas do app.
-const cor=k=>TC[k],rs=(a,b,c)=>[a,b,c];
+const rs=(a,b,c)=>[a,b,c];
 const rf=(aa,ir=.175)=>{const g=1e4*aa/100,i=g*ir;return[rs('Você aplica',brl2(1e4)),rs('Rende em 1 ano',`+${brl2(g)}`),rs(ir?`Imposto (${pct(ir*100,1)} do rendimento)`:'Imposto','−'+brl2(i)),rs('Você recebe',brl2(1e4+g-i),1)]};
+const CVM='https://www.gov.br/investidor/pt-br';
 const AULAS=[
 {id:'comecar',n:'Por onde começar',r:'A ordem que protege você: dívidas, reserva e só depois os investimentos de risco.',sec:[
- ['Primeiro, as dívidas caras','<p>Cartão de crédito e cheque especial cobram juros muito maiores do que qualquer investimento comum paga. Quitar essas dívidas é o melhor “rendimento” que você pode ter, e sem risco nenhum.</p>'],
- ['Depois, a reserva de emergência','<p>É o dinheiro para imprevistos: perder o emprego, consertar o carro, um problema de saúde. A referência mais usada é guardar de 3 a 6 meses dos seus gastos. Quem tem renda que varia, como autônomos, costuma mirar em até 12 meses.</p><p>A reserva precisa de duas coisas: segurança e saque rápido. Por isso ela costuma ficar em Tesouro Selic ou em CDB com liquidez diária, e não em ações.</p>'],
+ ['Primeiro, as dívidas caras','<p>Cartão de crédito e cheque especial cobram juros muito maiores do que qualquer investimento comum paga. Quitar essas dívidas costuma valer mais do que qualquer aplicação.</p>'],
+ ['Depois, a reserva de emergência','<p>É o dinheiro para imprevistos: perder o emprego, consertar o carro, um problema de saúde. A CVM sugere guardar de 6 a 12 meses dos seus gastos. Quem tem renda que varia, como autônomos, deve mirar no maior. Se parecer muito, comece pelo primeiro mês.</p><p>A reserva precisa de duas coisas: segurança e saque rápido. Por isso ela costuma ficar em Tesouro Selic ou em CDB com liquidez diária, e não em ações.</p>'],
  ['Por fim, separe por objetivo','<p>Dê um prazo a cada objetivo, porque o prazo decide onde o dinheiro pode ficar:</p><ul><li><b>Até 1 ano:</b> renda fixa com saque fácil.</li><li><b>De 1 a 5 anos:</b> renda fixa que vence perto da data em que você vai usar.</li><li><b>Mais de 5 anos:</b> dá para incluir uma parte em ações, fundos imobiliários e exterior, se você aceitar as oscilações.</li></ul>']],
  ex:{t:'Quanto guardar para a reserva',r:()=>[rs('Seus gastos por mês (exemplo)',brl2(3000)),rs('Reserva de 6 meses',brl2(18000)),rs('Guardando R$ 500 por mês','36 meses',1)],o:'Sem contar o rendimento, que encurta esse prazo. Na aba Metas o app faz essa conta com os seus números.'},
  q:{p:'Você tem uma dívida no cartão e R$ 1.000 sobrando. O que costuma fazer mais sentido?',o:['Comprar ações para tentar pagar a dívida','Pagar a dívida do cartão','Deixar na poupança'],c:1,e:'Os juros do cartão são muito maiores do que o rendimento de qualquer investimento comum.'}},
@@ -1461,32 +1494,136 @@ const AULAS=[
  pa:['Decida se prefere a bolsa brasileira ou uma conta fora.','Comece por um ETF amplo, se quiser simplicidade.','Compre aos poucos, para pegar cotações diferentes do dólar.'],
  q:{p:'Uma ação americana ficou parada e o dólar subiu 8%. Em reais, o seu BDR tende a:',o:['Ficar igual','Subir perto de 8%','Cair 8%'],c:1,e:'O BDR acompanha a ação e também o dólar.'}}
 ];
-const CHK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+// aulas novas, com base em CVM, FGC, Susep e nas leis (dezembro de 2026)
+AULAS.push(
+{id:'perfil',n:'Qual é o seu perfil',r:'Quanto de oscilação combina com você, e por que responder com sinceridade.',lb:['Questionário','Três perfis','Suas perguntas'],sec:[
+ ['O questionário do banco ou da corretora','<p>Antes de vender um investimento, a instituição precisa saber quem você é: seus objetivos, sua renda, sua experiência e quanto risco aceita. Esse questionário se chama <b>suitability</b>.</p><p>Responda o que é verdade hoje. Mudar as respostas só para liberar um produto tira justamente a proteção que ele oferece.</p>'],
+ ['Os três perfis mais comuns','<ul><li><b>Conservador:</b> prefere segurança e saque fácil, mesmo ganhando menos.</li><li><b>Moderado:</b> aceita um pouco de oscilação em uma parte do dinheiro.</li><li><b>Arrojado:</b> aceita quedas grandes em troca da chance de ganhar mais no longo prazo.</li></ul><p>O perfil muda com a vida: um filho, um emprego novo ou a aposentadoria pedem uma nova resposta.</p>'],
+ ['Três perguntas para fazer a você','<ul><li>Quando vou precisar deste dinheiro?</li><li>Se ele cair 30% amanhã, eu consigo esperar sem vender?</li><li>Se eu perder uma parte, isso atrapalha as minhas contas?</li></ul><p>Se a segunda ou a terceira resposta incomodar, fique com os investimentos de risco mais baixo.</p>']],
+ ex:{t:'Como é uma queda de 30%, em reais',r:()=>[rs('Você tinha em ações',brl2(1e4)),rs('Depois da queda',brl2(7e3)),rs('Diferença na tela','−'+brl2(3e3),1)],o:'Quem não aguenta ver isso costuma vender na pior hora. Melhor descobrir antes de investir.'},
+ q:{p:'A corretora diz que um produto não combina com o seu perfil. O que faz mais sentido?',o:['Mudar as respostas para poder comprar','Entender o motivo antes de decidir','Pedir para outra pessoa comprar por você'],c:1,e:'O aviso existe para proteger você. Vale entender qual risco ele está mostrando.'}},
+{id:'protecao',n:'Quem protege o seu dinheiro',r:'O que o FGC cobre, até quanto, e o que fica de fora.',lb:['O que cobre','Limites','O que não cobre'],sec:[
+ ['O que o FGC cobre','<p>O Fundo Garantidor de Créditos devolve o dinheiro, dentro de um limite, se o banco quebrar. Ele vale para:</p><ul><li>Conta corrente e poupança</li><li>CDB e RDB</li><li>LCI e LCA</li></ul><p>Você não paga nada nem precisa se cadastrar antes.</p>'],
+ ['Os dois limites','<ul><li><b>R$ 250 mil</b> por CPF em cada instituição ou grupo financeiro.</li><li><b>R$ 1 milhão</b> por CPF em um período de 4 anos, somando todas as instituições.</li></ul><p>Bancos do mesmo grupo contam como um só. Em conta conjunta, o limite é dividido entre os donos.</p>'],
+ ['O que o FGC não cobre','<p>Ficam de fora ações, fundos, fundos imobiliários, ETFs, debêntures, CRI, CRA, previdência e criptoativos.</p><p>O Tesouro Direto também não tem FGC, por outro motivo: quem garante o pagamento é o próprio Tesouro Nacional.</p>']],
+ ex:{t:'R$ 300 mil: em um banco ou em dois?',r:()=>[rs('Tudo em um banco: protegido',brl2(25e4)),rs('Tudo em um banco: fora da proteção',brl2(5e4)),rs('R$ 150 mil em cada um de dois grupos: protegido',brl2(3e5),1)],o:'Os rendimentos também contam para o limite. Por isso, deixe uma folga.'},
+ q:{p:'Você tem R$ 200 mil em CDB e R$ 100 mil em LCI no mesmo banco. Quanto o FGC cobre?',o:['R$ 300 mil, porque são produtos diferentes','R$ 250 mil','R$ 200 mil'],c:1,e:'O limite soma tudo o que você tem na mesma instituição, e não vale por produto.'},
+ fo:[['FGC: como funciona a garantia','https://www.fgc.org.br/sobre-garantia-fgc'],['FGC: perguntas frequentes','https://www.fgc.org.br/faq']]},
+{id:'golpes',n:'Como fugir de golpes',r:'Os sinais de alerta e como conferir uma oferta antes de mandar dinheiro.',lb:['Confira agora','Sinais','Como checar','Se já caiu'],sec:[
+ ['Confira uma oferta','<p>Marque o que aconteceu com você:</p><div class="sin" id="sin"><label><input type="checkbox">Prometeram ganho alto com pouco ou nenhum risco</label><label><input type="checkbox">Pediram para decidir rápido, senão eu perco a chance</label><label><input type="checkbox">Mandaram depositar na conta de uma pessoa</label><label><input type="checkbox">Preciso pagar uma taxa antes para liberar o dinheiro</label><label><input type="checkbox">Ganho mais se eu trouxer outras pessoas</label><label><input type="checkbox">Não achei a empresa nos registros da CVM ou do Banco Central</label></div><div class="sir" id="sir" role="status"></div>'],
+ ['Os sinais mais comuns','<ul><li><b>Retorno alto e risco baixo juntos.</b> Os dois não andam de mãos dadas.</li><li><b>Pressa.</b> Quem é sério deixa você pensar.</li><li><b>Fórmula secreta</b> ou dica quente em grupo de mensagens.</li><li><b>Taxa adiantada</b> para liberar um ganho ou “ações esquecidas”.</li><li><b>Contato diferente</b> do que está no cadastro oficial.</li></ul>'],
+ ['Como checar antes','<ol><li>Procure o nome da empresa e do profissional no site da CVM.</li><li>Compare telefone, e-mail e site com os do cadastro. Golpistas copiam o nome de empresas de verdade.</li><li>Veja a lista de ofertas irregulares da CVM.</li><li>Para bancos e financeiras, use a busca de instituições no site do Banco Central.</li></ol><p>Estar no cadastro não garante que o investimento é bom. Só mostra que a empresa pode funcionar.</p>'],
+ ['Se você já mandou dinheiro','<ol><li>Pare de pagar, mesmo que prometam devolver tudo.</li><li>Fale com o seu banco na hora. Se foi Pix, pergunte como pedir a devolução por golpe.</li><li>Guarde conversas, comprovantes e números de telefone.</li><li>Faça um boletim de ocorrência.</li><li>Avise a CVM pelo 0800 025 9666.</li></ol>']],
+ ex:{t:'“Garantimos 10% ao mês”: faça a conta',r:()=>[rs('R$ 10.000 no CDI de hoje, em 1 ano',brl2(1e4*(1+S.taxas.cdi/100))),rs('R$ 10.000 a 10% ao mês, em 1 ano',brl2(1e4*1.1**12)),rs('Rendimento prometido por ano',pct((1.1**12-1)*100,0),1)],o:'Uma promessa tão acima dos juros do país não é oportunidade. É sinal de alerta.'},
+ q:{p:'Um conhecido oferece 5% ao mês garantidos, mas só até hoje. O que você faz?',o:['Coloca pouco, para testar','Não manda dinheiro e confere a empresa na CVM','Chama amigos para entrar junto'],c:1,e:'Ganho garantido e pressa são dois sinais de golpe. Muitos pagam no começo só para ganhar confiança.'},
+ fo:[['CVM: principais sinais de fraude',CVM+'/investir/cuidados-ao-investir/evitando-problemas/bandeira-vermelha-os-principais-sinais-de-fraude'],['CVM: consultar profissionais',CVM+'/ferramentas/consulta-a-profissionais-de-mercado'],['CVM: ofertas irregulares','https://www.gov.br/cvm/pt-br/assuntos/protecao/alertas/ofertas-atuacoes-irregulares']]},
+{id:'previdencia',k:'x',n:'Previdência privada',r:'PGBL e VGBL: planos para o longo prazo, com regras próprias de imposto.',f:{Rende:'Depende do fundo',Imposto:'Depende do plano e da tabela',Saque:'Depois da carência',Risco:'Depende do fundo',Proteção:'Não tem FGC'},
+ oq:'<p>É um plano para juntar dinheiro por muitos anos. O valor vai para um fundo, que pode ter renda fixa, ações ou os dois. Por isso, o risco depende do fundo que você escolher.</p>',
+ ga:'<p>Existem dois tipos:</p><ul><li><b>PGBL:</b> permite descontar os depósitos no Imposto de Renda, até 12% da renda tributável do ano, para quem faz a declaração completa e contribui para a previdência oficial. No resgate, o imposto incide sobre tudo.</li><li><b>VGBL:</b> não permite esse desconto. No resgate, o imposto incide só sobre o rendimento.</li></ul>',
+ ex:{t:'O peso da taxa: R$ 10.000 por 20 anos, rendendo 10% ao ano',r:()=>[rs('Com taxa de 0,8% ao ano',brl2(1e4*(1.1*.992)**20)),rs('Com taxa de 2% ao ano',brl2(1e4*(1.1*.98)**20)),rs('Diferença',brl2(1e4*((1.1*.992)**20-(1.1*.98)**20)),1)],o:'Antes do imposto. Compare a taxa antes de olhar a propaganda.'},
+ si:['Dinheiro para daqui a 10 anos ou mais','Quem faz a declaração completa, no caso do PGBL'],no:['Reserva de emergência','Quem pode precisar do dinheiro em poucos anos'],
+ cu:['Escolher PGBL sem fazer a declaração completa.','Aceitar o plano do banco sem comparar as taxas.','Achar que o rendimento é garantido.'],
+ pa:['Veja qual declaração de imposto você faz.','Compare a taxa de administração e o tipo de fundo.','Leia a carência e as regras de saque antes de assinar.'],
+ q:{p:'Quem costuma aproveitar melhor o PGBL?',o:['Quem faz a declaração simplificada','Quem faz a declaração completa e contribui para a previdência oficial','Quem vai usar o dinheiro no ano que vem'],c:1,e:'O desconto do PGBL no imposto só existe na declaração completa.'}},
+{id:'credito',k:'x',n:'Debêntures, CRI e CRA',r:'Emprestar para empresas: pode pagar mais, mas não tem a proteção do FGC.',f:{Rende:'CDI, IPCA ou taxa fixa',Imposto:'Muda conforme o título',Saque:'No vencimento ou na venda',Risco:'Médio a alto',Proteção:'Não tem FGC'},
+ oq:'<p>Na <b>debênture</b>, você empresta dinheiro a uma empresa. No <b>CRI</b> e no <b>CRA</b>, compra o direito de receber pagamentos do setor imobiliário ou do agronegócio.</p><p>Parecem com um CDB, mas com uma diferença grande: se quem deve não pagar, o FGC não cobre.</p>',
+ ga:'<p>Você recebe juros combinados na compra, que podem seguir o CDI, a inflação ou uma taxa fixa. Em geral pagam mais que um CDB, porque o risco é maior.</p>',
+ ex:{t:'Uma empresa deixou de pagar',r:()=>[rs('Se os R$ 10.000 estavam só nela, você pode perder até',brl2(1e4)),rs('Se estavam divididos em 10 empresas, até',brl2(1e3),1)],o:'No pior caso, em que nada é recuperado. Dividir não elimina o risco, mas diminui o estrago.'},
+ im:'<p>CRI e CRA emitidos a partir de 1º de janeiro de 2027 pagam 5% sobre o rendimento. Os emitidos e pagos até 31/12/2026 seguem a regra antiga. As debêntures comuns seguem a tabela de 22,5% a 15%, e algumas, chamadas de incentivadas, têm regra própria. Confira no documento da oferta.</p>',
+ si:['Quem já tem reserva e outros investimentos','Dinheiro que pode ficar até o vencimento'],no:['Primeiro investimento','Reserva de emergência','Quem conta com a proteção do FGC'],
+ cu:['Escolher só pela taxa, sem olhar quem vai pagar.','Pensar que é igual a um CDB.','Precisar vender antes e não achar comprador.'],
+ pa:['Descubra quem é o devedor e se há garantias.','Leia o vencimento e se dá para vender antes.','Coloque só uma parte pequena em cada empresa.'],
+ q:{p:'A empresa da sua debênture quebrou. O FGC devolve o dinheiro?',o:['Sim, até R$ 250 mil','Não, debênture não tem FGC','Sim, mas só a metade'],c:1,e:'O FGC cobre produtos de bancos, como CDB, LCI e poupança.'}},
+{id:'cripto',k:'x',n:'Criptoativos',r:'Bitcoin e outros: oscilam muito e não têm garantia de ninguém.',f:{Rende:'Nada garantido',Imposto:'Confira na Receita Federal',Saque:'Depende da plataforma',Risco:'Muito alto',Proteção:'Não tem'},
+ oq:'<p>São ativos digitais registrados em uma rede de computadores. O mais conhecido é o Bitcoin. Nenhum governo ou autoridade garante o valor deles.</p>',
+ ga:'<p>Só há ganho se alguém pagar mais do que você pagou. Eles não pagam juros nem aluguel, e o preço pode mudar muito em um único dia.</p>',
+ ex:{t:'Quanto precisa subir depois de cair 70%',r:()=>[rs('Você tinha',brl2(1e4)),rs('Caiu 70%',brl2(3e3)),rs('Para voltar aos R$ 10.000, precisa subir',pct((1/.3-1)*100,0),1)],o:'Quedas desse tamanho já aconteceram com criptoativos conhecidos.'},
+ si:['Quem já tem reserva e carteira diversificada','Um valor que você aceita perder por inteiro'],no:['Primeiro investimento','Reserva de emergência','Dinheiro com data para ser usado'],
+ cu:['Entrar por medo de ficar de fora.','Perder a senha ou a chave de acesso: pode não haver como recuperar.','Acreditar em robô ou plataforma que promete ganho fixo.'],
+ pa:['Faça antes a aula sobre golpes.','Confira a plataforma no Banco Central e na CVM.','Se decidir entrar, use um valor bem pequeno.'],
+ q:{p:'Uma plataforma promete 3% ao mês fixo com Bitcoin. O que isso indica?',o:['Uma boa oportunidade','Um sinal de golpe','Que ela tem FGC'],c:1,e:'O preço do Bitcoin sobe e desce. Ninguém consegue garantir um ganho fixo com ele.'}}
+);
+Object.assign(AULAS.find(a=>a.id==='comecar'),{lb:['Dívidas','Reserva','Objetivos'],fo:[['CVM: reserva de emergência',CVM+'/investir/antes-de-investir/defina-seus-objetivos/emergencias-e-aposentadoria']]});
+Object.assign(AULAS.find(a=>a.id==='previdencia'),{fo:[['Lei 9.532 de 1997, artigo 11','https://www.planalto.gov.br/ccivil_03/leis/l9532.htm'],['Lei 11.053 de 2004','https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11053.htm']]});
+Object.assign(AULAS.find(a=>a.id==='risco'),{lb:['Risco','Prazo','Liquidez','Dividir']});
+Object.assign(AULAS.find(a=>a.id==='juros'),{lb:['Juros','Inflação','Juro real']});
+Object.assign(AULAS.find(a=>a.id==='custos'),{lb:['Renda fixa','Bolsa','LCI e LCA','Custos'],fo:[['Lei 15.588 de 2026','https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/L15588.htm'],['Lei 11.033 de 2004','https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11033.htm']]});
+Object.assign(AULAS.find(a=>a.id==='perfil'),{fo:[['CVM: entenda o suitability',CVM+'/investir/antes-de-investir/respeite-o-seu-perfil-de-investidor/entenda-o-suitability']]});
+// riscos de cada investimento: nível de 1 a 5 (0 = depende), resumo, o que pode dar errado, quem garante e fonte oficial
+const TI=CVM+'/investir/tipos-de-investimentos',RISCO={
+'tesouro-selic':[1,'Oscila muito pouco.',[['O preço muda','Quase nada. Vender antes do vencimento raramente dá prejuízo.'],['Quem deve não paga','É o risco de o governo federal não pagar, considerado o menor do país.'],['A inflação ganha','Pode acontecer se a Selic ficar abaixo da inflação.']],'O Tesouro Nacional. Não tem FGC.',['CVM: títulos públicos',TI+'/titulos-publicos']],
+poupanca:[1,'O maior risco é perder para a inflação.',[['Render pouco','É o risco mais comum. Em alguns anos ela perde para a inflação.'],['O banco quebrar','O FGC devolve até o limite.'],['Sacar na hora errada','Antes do aniversário, você perde o rendimento daquele mês.']],'O FGC, até R$ 250 mil por CPF em cada grupo financeiro.',['CVM: títulos bancários',TI+'/titulos-bancarios']],
+cdb:[1,'Baixo dentro do limite do FGC.',[['O banco quebrar','O FGC devolve até o limite. O que passar dele fica em risco.'],['Precisar antes da hora','Sem liquidez diária, você pode não conseguir sacar ou receber menos.'],['A inflação ganhar','Vale mais para os prefixados, que têm taxa fechada.']],'O FGC, até R$ 250 mil por CPF em cada grupo financeiro.',['CVM: títulos bancários',TI+'/titulos-bancarios']],
+lci:[1,'Baixo dentro do limite do FGC, mas o dinheiro fica preso.',[['Precisar antes da hora','É o principal cuidado: durante a carência, não dá para resgatar.'],['O banco quebrar','O FGC devolve até o limite.']],'O FGC, até R$ 250 mil por CPF em cada grupo financeiro.',['CVM: LCI e LCA',TI+'/titulos-bancarios/letra-de-credito-imobiliario-lci-e-letra-de-credito-do-agronegocio-lca']],
+'tesouro-prefixado':[2,'Pode cair se você vender antes do vencimento.',[['O preço cair','Se os juros do país subirem, o título vale menos até o vencimento.'],['A inflação disparar','A taxa é fixa, então o ganho de verdade encolhe.'],['Quem deve não paga','É o risco de o governo federal não pagar, considerado o menor do país.']],'O Tesouro Nacional. Não tem FGC.',['CVM: títulos públicos',TI+'/titulos-publicos']],
+'tesouro-ipca':[2,'Protege da inflação, mas oscila no caminho.',[['O preço cair','Nos títulos longos a queda pode ser grande. Só vira prejuízo se você vender.'],['Quem deve não paga','É o risco de o governo federal não pagar, considerado o menor do país.']],'O Tesouro Nacional. Não tem FGC.',['CVM: títulos públicos',TI+'/titulos-publicos']],
+fii:[3,'A cota cai e o rendimento pode parar.',[['O preço cair','A cota é negociada na bolsa e muda todo dia.'],['Imóvel vazio ou inquilino que não paga','O valor mensal diminui ou deixa de vir.'],['Não achar comprador','Fundos pequenos têm poucos negócios por dia.']],'Ninguém. Não tem FGC.',['CVM: riscos dos fundos imobiliários',TI+'/fundos-de-investimentos-imobiliarios-fii/principais-riscos']],
+credito:[3,'Sem FGC: depende de a empresa pagar.',[['A empresa não pagar','Você pode perder parte ou tudo o que colocou nela.'],['Não achar comprador','Vender antes do vencimento pode ser difícil.'],['O preço cair','Se os juros subirem, o título vale menos antes do vencimento.']],'Ninguém. Não tem FGC.',['CVM: debêntures',TI+'/debentures']],
+etf:[4,'Cai junto com o índice, mas dividido entre muitas empresas.',[['O preço cair','Se o índice cair 30%, a cota cai perto disso.'],['O dólar mudar','Vale para os ETFs que seguem índices de fora.'],['Não achar comprador','Alguns ETFs têm poucos negócios por dia.']],'Ninguém. Não tem FGC.',['CVM: riscos dos ETFs',TI+'/etfs/riscos']],
+acoes:[4,'Podem cair muito, e a empresa pode quebrar.',[['O preço cair','Quedas de 30% ou mais já aconteceram e podem levar anos para voltar.'],['A empresa quebrar','Os sócios são os últimos a receber. Você pode perder tudo o que pôs nela.'],['Não achar comprador','Empresas pequenas têm poucos negócios por dia.']],'Ninguém. Não tem FGC.',['CVM: ações',TI+'/acoes']],
+exterior:[4,'Soma o risco da ação com o do dólar.',[['O preço cair','Vale o mesmo risco das ações.'],['O dólar cair','Seu investimento perde valor em reais, mesmo que a ação suba.'],['Regras diferentes','A empresa segue leis e relatórios de outro país.']],'Ninguém. Não tem FGC.',['CVM: BDRs',TI+'/brazilian-depositary-receipts-bdrs']],
+cripto:[5,'Pode perder quase tudo em pouco tempo.',[['O preço despencar','Oscila muito mais que a bolsa, até no mesmo dia.'],['Perder o acesso','Ataques, golpes ou a perda da chave podem levar tudo.'],['Não conseguir vender','A plataforma pode travar, ou não haver comprador.']],'Ninguém.',['CVM: fraudes com criptoativos',CVM+'/investir/cuidados-ao-investir/evitando-problemas/principais-fraudes-e-esquemas-irregulares/criptoativos-e-icos']],
+previdencia:[0,'Vai do baixo ao alto, conforme o fundo.',[['O fundo render mal','Não existe rendimento mínimo garantido.'],['As taxas comerem o ganho','Uma taxa alta pesa muito em prazos longos.'],['Precisar antes da hora','Há carência, e sair cedo pode custar mais imposto.']],'Não tem FGC.',['Susep: PGBL e VGBL','https://www.gov.br/susep/pt-br/assuntos/meu-futuro-seguro/seguros-previdencia-e-capitalizacao/providencia-complementar-aberta/pgbl-vgbl']]};
+const ETAPAS=[
+['Arrume a casa','Dívidas, reserva e o seu perfil.',['comecar','perfil']],
+['Entenda o básico','Risco, juros, inflação e imposto.',['risco','juros','custos']],
+['Proteja o seu dinheiro','FGC e golpes, antes de aplicar.',['protecao','golpes']],
+['Comece pelo risco mais baixo','Para a reserva e os primeiros reais.',['tesouro-selic','cdb','lci','poupanca']],
+['Pense no longo prazo','Para objetivos de muitos anos.',['tesouro-prefixado','tesouro-ipca','previdencia']],
+['Aceite mais risco, se fizer sentido','Só depois da reserva pronta.',['fii','etf','acoes','exterior','credito','cripto']]];
+{const o=ETAPAS.flatMap(e=>e[2]);AULAS.sort((a,b)=>o.indexOf(a.id)-o.indexOf(b.id))}
 $('apCmpD').open=innerWidth>760;
-const feita=a=>!!(S.aulas&&S.aulas[a.id]);
-function renderAprender(id){
- const a=AULAS.find(x=>x.id===id),B=AULAS.filter(x=>!x.k),M=AULAS.filter(x=>x.k),nf=AULAS.filter(feita).length;
- $('apIdx').hidden=!!a;$('apAula').hidden=!a;
- const li=(x,on)=>`<li><a href="#aprender/${x.id}"${on?' aria-current="page"':''}>${x.k?`<i style="background:${cor(x.k)}"></i>`:''}<span><b>${x.n}</b>${a?'':`<small>${x.r}</small>`}</span>${feita(x)?`<em>${CHK}<span class="so">Concluída</span></em>`:''}</a></li>`;
- if(!a){
-  const px=AULAS.find(x=>!feita(x));
-  $('apTopo').innerHTML=`<div><h2>${nf?px?`Você concluiu ${nf} de ${AULAS.length} aulas`:'Você concluiu todas as aulas':`${AULAS.length} aulas curtas, com exemplos em reais`}</h2><p>${px?'Cada aula termina com uma pergunta. Acertou, ela fica marcada como concluída.':'Volte a qualquer aula quando quiser revisar.'}</p></div>${px?`<a class="btn acc" href="#aprender/${px.id}">${nf?`Continuar: ${px.n}`:'Começar pela primeira aula'}</a>`:''}<div class="pb" role="img" aria-label="${nf} de ${AULAS.length} aulas concluídas"><i style="width:${nf/AULAS.length*100}%"></i></div>`;
-  $('apBase').innerHTML=B.map(x=>li(x)).join('');$('apMod').innerHTML=M.map(x=>li(x)).join('');
-  $('apCmp').innerHTML=`<thead><tr><th>Investimento</th><th>Como rende</th><th>Imposto</th><th>Saque</th><th>Risco</th><th>Proteção</th></tr></thead><tbody>${M.map(x=>`<tr><th scope="row"><a href="#aprender/${x.id}">${x.n}</a></th>${Object.entries(x.f).map(([k,v])=>`<td data-l="${k}">${v}</td>`).join('')}</tr>`).join('')}</tbody>`;
-  return}
- const i=AULAS.indexOf(a),nx=AULAS[i+1],ul=L=>`<ul>${L.map(t=>`<li>${t}</li>`).join('')}</ul>`,s=(t,h)=>`<section><h2>${t}</h2>${h}</section>`;
+const CHK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',SETA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+const feita=a=>!!(S.aulas&&S.aulas[a.id]),aula=id=>AULAS.find(x=>x.id===id);
+const nivel=n=>n?`<span class="nvl" role="img" aria-label="Risco ${n} de 5">${[1,2,3,4,5].map(i=>`<i${i<=n?' class="c"':''}></i>`).join('')}</span>`:'<span class="nvl" style="font-size:14px;color:var(--mute)">Depende</span>';
+const FAIXAS=[['Risco mais baixo','Bons para a reserva e para começar.',[1]],['Oscila no caminho','Pagam o combinado se você ficar até o vencimento.',[2]],['Pede mais estudo','Sem FGC. Dá para perder dinheiro.',[3]],['Pode cair muito','Só com prazo longo e um valor que você aceita ver cair.',[4,5]],['Depende da escolha','O risco é o do fundo que estiver dentro.',[0]]];
+let passo=0;
+// passos de uma aula: [rótulo, conteúdo]. Investimentos têm sempre os mesmos cinco
+function passosDe(a){
+ const ul=L=>`<ul>${L.map(t=>`<li>${t}</li>`).join('')}</ul>`,s=(t,h)=>`<section><h2>${t}</h2>${h}</section>`;
  const ex=`<section class="exm"><h2>${a.ex.t}</h2><dl>${a.ex.r().map(([k,v,f])=>`<div${f?' class="fim"':''}><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>${a.ex.o?`<p>${a.ex.o}</p>`:''}</section>`;
- $('apMenu').innerHTML=`<p class="mh">A base</p><ul>${B.map(x=>li(x,x===a)).join('')}</ul><p class="mh">Investimentos</p><ul>${M.map(x=>li(x,x===a)).join('')}</ul>`;
- $('apTxt').innerHTML=`<div class="ahd"><h1 id="apH" tabindex="-1">${a.n}</h1><p>${a.r}</p></div>`
-  +(a.f?`<dl class="fts">${Object.entries(a.f).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`:'')
-  +(a.k?s('O que é',a.oq)+s('Como você ganha dinheiro',a.ga)+ex+(a.im?s('Imposto',a.im):'')
-   +`<section class="sn2"><div><h2>Combina com</h2>${ul(a.si)}</div><div><h2>Não combina com</h2>${ul(a.no)}</div></section>`
-   +s('Erros comuns',ul(a.cu))+s('Passo a passo para começar',`<ol>${a.pa.map(t=>`<li>${t}</li>`).join('')}</ol>`)
-   :a.sec.map(([t,h])=>s(t,h)).join('')+ex)
-  +`<section class="qz"><h2>Confira se entendeu</h2><p>${a.q.p}</p><div>${a.q.o.map((o,n)=>`<button type="button" data-q="${n}">${o}</button>`).join('')}</div><p id="qzR" role="status">${feita(a)?'Você já concluiu esta aula. Pode responder de novo para revisar.':''}</p></section>`
-  +`<div class="pn" role="navigation" aria-label="Aula anterior e próxima">${i?`<a class="btn ghost" href="#aprender/${AULAS[i-1].id}">Anterior: ${AULAS[i-1].n}</a>`:''}${nx?`<a class="btn" href="#aprender/${nx.id}">Próxima: ${nx.n}</a>`:'<a class="btn" href="#aprender">Ver todas as aulas</a>'}</div><p class="note">Conteúdo educativo, com regras conferidas em dezembro de 2026. Não é recomendação de investimento.</p>`;
+ const fonte=L=>L?.length?`<p class="fon">Fonte oficial: ${L.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${n}</a>`).join(', ')}</p>`:'';
+ const qz=['Teste',`<section class="qz"><h2>${a.q.p}</h2><div>${a.q.o.map((o,n)=>`<button type="button" data-q="${n}">${o}</button>`).join('')}</div><p id="qzR" role="status">${feita(a)?'Você já concluiu esta aula. Pode responder de novo para revisar.':''}</p></section>`];
+ if(!a.k)return[...a.sec.map(([t,h],i)=>[a.lb[i],s(t,h)+(i===a.sec.length-1?fonte(a.fo):'')]),['Exemplo',ex],qz];
+ const R=RISCO[a.id],sm={poupanca:'poup',cdb:'cdb',lci:'lci','tesouro-selic':'tsel','tesouro-ipca':'tipca',acoes:'acoes',fii:'fii',exterior:'sp'}[a.id];
+ return[
+ ['Resumo',s('O que é',a.oq)+`<dl class="fts">${Object.entries(a.f).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`],
+ ['Ganhos',s('Como você ganha dinheiro',a.ga)+ex+(a.im?s('Imposto',a.im):'')],
+ ['Riscos',`<section><h2>O que pode dar errado</h2><p>${R[1]} ${R[0]?nivel(R[0]):''}</p><dl class="rtp">${R[2].map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl><div class="gar"><b>Quem garante</b><p>${R[3]}</p></div></section>`+s('Erros comuns',ul(a.cu))+fonte([R[4],...(a.fo||[])])],
+ ['Começar',`<section class="sn2"><div><h2>Combina com</h2>${ul(a.si)}</div><div><h2>Não combina com</h2>${ul(a.no)}</div></section>`+s('Passo a passo',`<ol>${a.pa.map(t=>`<li>${t}</li>`).join('')}</ol>`)+(sm?`<div class="liga"><a class="btn ghost" href="#simulador" data-sim="${sm}">Ver no Simulador</a></div>`:'')],
+ qz]}
+function golpe(){const n=$('sin').querySelectorAll(':checked').length,r=$('sir');r.className='sir'+(n?' al':'');
+ r.innerHTML=!n?'<b>Nenhum sinal marcado</b><p>Isso não garante que a oferta é boa. Confira o cadastro da empresa antes de mandar dinheiro.</p>':n===1?'<b>Atenção: 1 sinal de alerta</b><p>Não mande dinheiro ainda. Veja o passo “Como checar”.</p>':`<b>Cuidado: ${n} sinais de alerta</b><p>Tem cara de golpe. Não mande dinheiro nem documentos.</p>`}
+function mostraPasso(a,foco){const P=passosDe(a),i=AULAS.indexOf(a),nx=AULAS[i+1];passo=Math.max(0,Math.min(P.length-1,passo));
+ document.querySelectorAll('.psn button').forEach((b,k)=>{b.setAttribute('aria-selected',k===passo);b.tabIndex=k===passo?0:-1;if(k===passo&&foco)b.parentNode.scrollTo({left:b.offsetLeft-b.parentNode.offsetLeft-60,behavior:CALMO.matches?'auto':'smooth'})});
+ $('psc').innerHTML=P[passo][1];$('psc').setAttribute('aria-labelledby','ps-'+passo);
+ $('psp').innerHTML=(passo?`<button class="btn ghost" type="button" data-p="${passo-1}">Voltar</button>`:'')+(passo<P.length-1?`<button class="btn" type="button" data-p="${passo+1}">Continuar: ${P[passo+1][0]}</button>`:nx?`<a class="btn" href="#aprender/${nx.id}">Próxima aula: ${nx.n}</a>`:'<a class="btn" href="#aprender">Ver todas as aulas</a>');
+ if($('sin'))golpe();
+ if(foco){history.replaceState(null,'',`#aprender/${a.id}${passo?'/'+(passo+1):''}`);const y=$('apTxt').getBoundingClientRect().top;if(y<0)scrollBy({top:y-90,behavior:'instant'})}}
+function renderAprender(id){
+ const a=aula(id),nf=AULAS.filter(feita).length;
+ $('apIdx').hidden=!!a;$('apAula').hidden=!a;
+ const li=(x,on)=>`<li><a href="#aprender/${x.id}"${on?' aria-current="page"':''}><span><b>${x.n}</b>${a?'':`<small>${x.r}</small>`}</span>${feita(x)?`<em>${CHK}<span class="so">Concluída</span></em>`:''}</a></li>`;
+ if(!a){
+  const px=AULAS.find(x=>!feita(x)),ea=ETAPAS.findIndex(e=>e[2].some(i=>!feita(aula(i))));
+  $('apTopo').innerHTML=`<div><h2>${nf?px?`Você concluiu ${nf} de ${AULAS.length} aulas`:'Você concluiu todas as aulas':'Nunca investiu? Comece aqui'}</h2><p>${px?nf?`Etapa ${ea+1} de ${ETAPAS.length}: ${ETAPAS[ea][0].toLowerCase()}.`:`São ${ETAPAS.length} etapas, em passos curtos e com exemplos em reais.`:'Volte a qualquer aula quando quiser revisar.'}</p></div>${px?`<a class="btn acc" href="#aprender/${px.id}">${nf?`Continuar: ${px.n}`:'Começar a primeira aula'}</a>`:''}<div class="pb" role="img" aria-label="${nf} de ${AULAS.length} aulas concluídas"><i style="width:${nf/AULAS.length*100}%"></i></div>`;
+  $('apEsq').innerHTML=[['Onde guardar a minha reserva','#aprender/tesouro-selic'],['Ver os riscos de cada um','risco'],['Quem protege o meu dinheiro','#aprender/protecao'],['Conferir se é golpe','#aprender/golpes']].map(([t,h])=>`<li><a href="${h==='risco'?'#aprender':h}"${h==='risco'?' data-ir="apRisco"':''}><span>${t}</span>${SETA}</a></li>`).join('');
+  $('apEtp').innerHTML=ETAPAS.map(([t,r,L],i)=>{const n=L.filter(x=>feita(aula(x))).length,ok=n===L.length;return`<li class="${ok?'ok':i===ea?'at':''}"><span class="bo" aria-hidden="true">${ok?CHK:i+1}</span><details${i===ea?' open':''}><summary><b>${t}</b><span>${ok?'Concluída':n?`${n} de ${L.length}`:`${L.length} aulas`}</span><small>${r}</small></summary><ul class="apl">${L.map(x=>li(aula(x))).join('')}</ul></details></li>`}).join('');
+  $('apEsc').innerHTML=FAIXAS.map(([t,r,N])=>`<div class="rkg"><h3>${t}</h3><p>${r}</p><ul class="rkl">${Object.entries(RISCO).filter(([,v])=>N.includes(v[0])).map(([k,v])=>`<li><a href="#aprender/${k}/3"><b>${aula(k).n}</b>${nivel(v[0])}<small>${v[1]}</small></a></li>`).join('')}</ul></div>`).join('');
+  $('apCmp').innerHTML=`<thead><tr><th>Investimento</th><th>Como rende</th><th>Imposto</th><th>Saque</th><th>Risco</th><th>Proteção</th></tr></thead><tbody>${AULAS.filter(x=>x.k).map(x=>`<tr><th scope="row"><a href="#aprender/${x.id}">${x.n}</a></th>${Object.entries(x.f).map(([k,v])=>`<td data-l="${k}">${v}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  return}
+ passo=(parseInt(location.hash.split('/')[2])||1)-1;
+ $('apMenu').innerHTML=ETAPAS.map(([t,,L])=>`<p class="mh">${t}</p><ul>${L.map(x=>li(aula(x),x===a.id)).join('')}</ul>`).join('');
+ $('apTxt').innerHTML=`<div class="ahd"><h1 id="apH" tabindex="-1">${a.n}</h1><p>${a.r}</p></div><div class="psn" role="tablist" aria-label="Passos da aula">${passosDe(a).map(([t],k)=>`<button type="button" role="tab" id="ps-${k}" aria-controls="psc" data-p="${k}">${t}</button>`).join('')}</div><div class="psc" id="psc" role="tabpanel" tabindex="-1"></div><div class="psp" id="psp"></div><p class="note">Conteúdo educativo, com regras conferidas em dezembro de 2026. Não é recomendação de investimento.</p>`;
+ mostraPasso(a);
 }
-$('apTxt').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const a=AULAS.find(x=>x.id===location.hash.split('/')[1]);if(!a)return;
+$('apIdx').addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(!b)return;e.preventDefault();const p=$(b.dataset.ir);p.focus({preventScroll:true});p.scrollIntoView({block:'start',behavior:CALMO.matches?'auto':'smooth'})});
+$('apTxt').addEventListener('change',e=>{if(e.target.closest('#sin'))golpe()});
+$('apTxt').addEventListener('keydown',e=>{const t=e.target.closest('[role=tab]');if(!t)return;const n=t.parentNode.children.length,k={ArrowRight:(passo+1)%n,ArrowLeft:(passo+n-1)%n,Home:0,End:n-1}[e.key];if(k==null)return;e.preventDefault();passo=k;mostraPasso(aula(location.hash.split('/')[1]),1);$('ps-'+k).focus()});
+$('apTxt').addEventListener('click',e=>{const a=aula(location.hash.split('/')[1]);if(!a)return;
+ const p=e.target.closest('[data-p]');if(p){passo=+p.dataset.p;mostraPasso(a,1);if(!p.role)$('psc').focus({preventScroll:true});return}
+ const m=e.target.closest('[data-sim]');if(m){const v=vagas(),i=m.dataset.sim;if(!v.includes(i)){const l=v.indexOf(null);v[l<0?2:l]=i;S.sim.comp=v;save()}return}
+ const b=e.target.closest('[data-q]');if(!b)return;
  const ok=+b.dataset.q===a.q.c;b.parentNode.querySelectorAll('button').forEach(x=>x.className='');b.className=ok?'ok':'no';
  $('qzR').textContent=(ok?'Certo! ':'Ainda não. ')+(ok?a.q.e+' Aula concluída.':'Releia as opções e tente outra.');
  if(ok&&!feita(a)){(S.aulas||={})[a.id]=1;save();$('apMenu').querySelector('[aria-current]').insertAdjacentHTML('beforeend',`<em>${CHK}<span class="so">Concluída</span></em>`)}});
@@ -1506,7 +1643,7 @@ const GLOS=[
  ['Dividendos','Parte do lucro que uma empresa distribui a quem tem ações dela.'],
  ['Marcação a mercado','O preço que um título teria se fosse vendido hoje. Muda todo dia, mesmo na renda fixa.'],
  ['DARF','A guia usada para pagar imposto por conta própria, como no lucro com ações.'],
- ['Reserva de emergência','Dinheiro para imprevistos, em geral de 3 a 12 meses de gastos, guardado em algo seguro e de saque rápido.']
+ ['Reserva de emergência','Dinheiro para imprevistos, em geral de 6 a 12 meses de gastos, guardado em algo seguro e de saque rápido.']
 ];
 $('glos').innerHTML=GLOS.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
 
