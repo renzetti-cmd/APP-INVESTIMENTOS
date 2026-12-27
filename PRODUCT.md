@@ -24,6 +24,7 @@ Simulador, metas, taxas do dia e a seção Aprender existem hoje como apoio a es
 - Renda fixa: o valor de hoje é estimado com o CDI, a inflação e a poupança de cada mês (Banco Central). A pessoa pode informar o saldo bruto que o banco mostra, e a conta segue a partir dele.
 - Vencimento e banco são opcionais. Depois do vencimento, a estimativa para na data, e a aplicação continua no total até a pessoa registrar o resgate. O app não supõe renovação.
 - Limite do FGC (R$ 250 mil por pessoa em cada instituição ou grupo, conferido em dezembro de 2026): o app soma, antes do imposto, só poupança, CDB, RDB, LCI e LCA com o banco preenchido. Bancos do mesmo grupo com nomes diferentes não são reconhecidos.
+- Mês a mês: o ganho do mês não conta depósitos nem resgates. Meses sem preço guardado aparecem sem registro, nunca com valor inventado. Dividendos são anotados à parte, pelo valor que caiu na conta.
 - Ao salvar um lançamento parecido com outro (só poupança, CDB, RDB, LCI e LCA), o app pergunta se é o mesmo banco e se é a mesma aplicação. A pessoa decide: juntar em um cartão, manter separado ou tirar o que foi lançado em dobro. Nada é unido sozinho, e cada depósito mantém data e imposto próprios.
 - Ações, fundos imobiliários e exterior: a pessoa informa o valor atual que aparece na corretora.
 - Selic, CDI e IPCA 12 meses vêm da API do Banco Central (séries SGS 432, 4389 e 13522). Os índices de cada mês, desde 1995, ficam dentro do app (séries 12, 433, 25 e 195), e os meses novos são buscados e guardados no aparelho.
