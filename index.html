@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rendivo: app de investimentos</title>
 <meta name="claude:search" content="Rendivo, app de investimentos pessoal com cinco partes: simulador que compara poupança, CDB, LCI/LCA, Tesouro, ações, fundos imobiliários e bolsa americana; carteira para registrar aplicações e estimar o valor líquido de hoje; metas com o aporte mensal necessário; taxas Selic, CDI e IPCA do Banco Central; e explicações sobre cada investimento. Página inicial com patrimônio, taxas, comparador e metas; visual em preto, branco e laranja, com tema claro e escuro.">
-<meta name="theme-color" content="#0b0b0c">
+<meta name="theme-color" content="#18191b">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('appinv.theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
 <script>try{if(!sessionStorage.getItem('appinv.aberto'))document.documentElement.classList.add('capa')}catch(e){document.documentElement.classList.add('capa')}</script>
 <link rel="manifest" href="manifest.json">
@@ -19,15 +19,30 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#ecebe7;--card:#fff;--ink:#0b0b0c;--mute:#5f636b;--line:#dcdbd5;--acc:#ff4f00;--ok:#0f766e;--up:#0f766e;--down:#b93800;--focus:#0b0b0c}
-@media (prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--bg:#0a0a0b;--card:#141416;--ink:#f3f3f1;--mute:#9b9fa7;--line:#26282c;--up:#34d399;--down:#ff8a4d;--focus:#ff4f00}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0a0a0b;--card:#141416;--ink:#f3f3f1;--mute:#9b9fa7;--line:#26282c;--up:#34d399;--down:#ff8a4d;--focus:#ff4f00}
-/* Faixa preta, em qualquer tema */
-.ink{--bg:#0b0b0c;--card:#161719;--ink:#f3f3f1;--mute:#9b9fa7;--line:#2a2c31;--up:#34d399;--down:#ff8a4d;--focus:#ff4f00;color-scheme:dark;background:var(--bg);color:var(--ink)}
+:root{color-scheme:light;--bg:#efece5;--card:#fbf9f5;--ink:#1d1d20;--mute:#595c63;--line:#d9d5cb;--acc:#ff4f00;--ok:#0a7044;--up:#0a7044;--down:#b03500;--focus:#1d1d20}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--bg:#18191b;--card:#232427;--ink:#e6e5e0;--mute:#a9adb4;--line:#36383d;--up:#34d399;--down:#ff8a4d;--focus:#ff4f00}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#18191b;--card:#232427;--ink:#e6e5e0;--mute:#a9adb4;--line:#36383d;--up:#34d399;--down:#ff8a4d;--focus:#ff4f00}
+/* Área preta no tema escuro. No claro ela também é clara: ver "tema claro" abaixo */
+.ink{--bg:#18191b;--card:#232427;--ink:#e6e5e0;--mute:#a9adb4;--line:#36383d;--up:#34d399;--down:#ff8a4d;--focus:#ff4f00;color-scheme:dark;background:var(--bg);color:var(--ink)}
 /* blocos coloridos: preto e laranja, em qualquer tema */
 .bloco{border-radius:20px;padding:24px;border:1px solid var(--line)}
 .bloco h2{font-size:20px}
-.org{--bg:#0b0b0c;--card:#161719;--ink:#f3f3f1;--mute:#e8e1dc;--line:rgba(243,243,241,.28);--focus:#fff;color-scheme:dark;background:#0b0b0c linear-gradient(155deg,#0b0b0c 0%,#1a0e09 38%,#5c2008 74%,#a83a08 100%) border-box;color:var(--ink);border-color:transparent}
+.org{--bg:#0b0b0c;--card:#161719;--ink:#f3f3f1;--mute:#e8e1dc;--line:rgba(243,243,241,.28);--up:#34d399;--down:#ffb08a;--focus:#fff;color-scheme:dark;background:#0b0b0c linear-gradient(155deg,#0b0b0c 0%,#1a0e09 38%,#5c2008 74%,#a83a08 100%) border-box;color:var(--ink);border-color:transparent}
+/* tema claro: tudo claro, com no máximo um bloco escuro com degradê (.org) por tela */
+:root[data-theme=light] :is(.ink,.exm,.glos){--bg:#efece5;--card:#fbf9f5;--ink:#1d1d20;--mute:#595c63;--line:#d9d5cb;--up:#0a7044;--down:#b03500;--focus:#1d1d20;color-scheme:light;background:var(--bg);color:var(--ink)}
+:root[data-theme=light] :is(.bloco.ink,.hcard.ink,.exm){background:var(--card);border-color:var(--line)}
+:root[data-theme=light] .st{border-bottom:1px solid var(--line)}
+:root[data-theme=light] .glos{border-top:1px solid var(--line)}
+:root[data-theme=light] .glos dt,:root[data-theme=light] .exm .fim dd{color:var(--down)}
+:root[data-theme=light] .glos dd,:root[data-theme=light] .small{color:var(--mute)}
+:root[data-theme=light] .tt{background:var(--card);border:1px solid var(--line);box-shadow:0 8px 24px rgba(11,11,12,.12)}
+:root[data-theme=light] #gl{background:var(--card);color:var(--ink);border-color:var(--line);--focus:#1d1d20}
+:root[data-theme=light] #gl button{border-color:#85827a}
+@media(max-width:699px){
+:root[data-theme=light] nav{background:rgba(251,249,245,.95);border-color:#d9d5cb;--focus:#1d1d20}
+:root[data-theme=light] nav a{color:#595c63}
+:root[data-theme=light] nav a:is(:hover,[aria-current=page]){color:#1d1d20}
+}
 /* rosca */
 .dn{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px}
 .rc{position:relative;flex:none;width:var(--s)}
@@ -43,11 +58,11 @@
 *{box-sizing:border-box;min-width:0}
 /* o iPhone pinta a faixa do horário com o fundo da página e com o que estiver preso no alto da tela, e ignora o theme-color.
    Por isso a página é escura nos dois temas, há uma tira escura presa no topo e o claro fica só no main */
-:root:root{color-scheme:dark;background:#0b0b0c}
+:root:root{color-scheme:dark;background:#18191b}
 :root[data-theme=light] main{color-scheme:light}
 .topo{display:none}
-@media(max-width:699px){html:not(.capa) .topo{display:block;position:fixed;top:0;left:0;right:0;height:max(6px,env(safe-area-inset-top));z-index:19;background:#0b0b0c;pointer-events:none}}
-body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:#0b0b0c;color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+@media(max-width:699px){html:not(.capa) .topo{display:block;position:fixed;top:0;left:0;right:0;height:max(6px,env(safe-area-inset-top));z-index:19;background:#18191b;pointer-events:none}}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:#18191b;color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-weight:500;line-height:1.1;margin:0}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
@@ -135,7 +150,7 @@ main:focus{outline:0}
 <a class="skip" href="#main">Pular para o conteúdo</a>
 
 <style>
-header{--focus:#ff4f00;background:#0b0b0c;color:#eceef0;padding-top:18px}
+header{--focus:#ff4f00;background:#18191b;color:#eceef0;padding-top:18px}
 @media(min-width:700px){header{position:sticky;top:0;z-index:5}}
 .hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
 .logo{font-size:20px;font-weight:700;display:flex;align-items:center;gap:10px}
@@ -155,7 +170,7 @@ nav a:hover{color:#fff}
 nav a[aria-current=page]{color:#fff;border-color:var(--acc)}
 nav svg{width:18px;height:18px;flex:none}
 @media(max-width:699px){
- nav{position:fixed;left:0;right:0;bottom:0;z-index:20;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;background:rgba(11,11,12,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid #222327;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+ nav{position:fixed;left:0;right:0;bottom:0;z-index:20;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;background:rgba(24,25,27,.95);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid #36383d;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
  nav a{flex-direction:column;gap:3px;padding:8px 0 6px;font-size:12px;letter-spacing:-.01em;border-bottom:0;justify-content:center}
  nav svg{width:22px;height:22px}
  nav a[aria-current=page] svg{color:var(--acc)}
@@ -283,7 +298,7 @@ nav svg{width:18px;height:18px;flex:none}
 .tx dt{font-weight:500}.tx dt small{font-weight:400;font-size:13px;color:var(--mute);margin-left:8px}
 .tx dd{margin:0;font-weight:500;font-size:20px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .tx .b{grid-column:1/-1;height:10px;border-radius:0 4px 4px 0;background:#ff4f00;min-width:3px}
-.tx .b.inf{background:#f3f3f1}
+.tx .b.inf{background:var(--ink)}
 .seg2{display:inline-flex;border:1px solid var(--ink);border-radius:10px;padding:3px}
 .seg2 button{background:none;border:0;color:var(--ink);border-radius:7px;padding:6px 14px;min-height:44px;cursor:pointer;font-size:14px;font-weight:500}
 @media(max-width:420px){.seg2{display:grid;grid-template-columns:repeat(4,1fr);width:100%}.seg2 button{padding:6px 2px}}
@@ -542,7 +557,7 @@ details.bk textarea{width:100%;min-height:90px;font:13px ui-monospace,monospace;
 <div class="dsx"><button class="btn acc" type="button" id="cNova">Adicionar aplicação</button><button class="eye" type="button"></button></div>
 </div>
 <div class="wrap cc2">
-<div class="bloco ink"><h2 style="margin-bottom:16px">Do que é feito o seu dinheiro</h2><div id="kpis"></div></div>
+<div class="bloco org"><h2 style="margin-bottom:16px">Do que é feito o seu dinheiro</h2><div id="kpis"></div></div>
 <div class="panel" id="pTipoC"><h2>Por tipo</h2><div id="alloc"></div></div>
 </div>
 <div class="wrap cgrid">
@@ -711,7 +726,7 @@ details.bk textarea{width:100%;min-height:90px;font:13px ui-monospace,monospace;
 .fts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,136px),1fr));gap:16px 20px;margin:28px 0 0;padding:16px 0;border-block:1px solid var(--line)}
 .fts dt{font-size:13px;color:var(--mute)}.fts dd{margin:2px 0 0;font-weight:500;font-size:16px;line-height:1.35}
 @media(max-width:480px){.fts{grid-template-columns:minmax(0,1fr);gap:0}.fts div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:6px 0;align-items:baseline}.fts dd{margin:0}}
-.apx .exm{--ink:#f3f3f1;--mute:#c3c5ca;--line:#2a2c31;background:#0b0b0c;color:var(--ink);border:1px solid #2a2c31;border-radius:20px;padding:24px}
+.apx .exm{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:24px}
 .exm h2{font-size:20px!important}.exm dl{margin:14px 0 0;font-variant-numeric:tabular-nums}
 .exm dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
 .exm dt{color:var(--mute);flex:1 1 180px}.exm dd{margin:0;font-weight:500;font-size:18px}
@@ -726,7 +741,7 @@ details.bk textarea{width:100%;min-height:90px;font:13px ui-monospace,monospace;
 .pn .btn{text-decoration:none;display:inline-flex;align-items:center}.pn .btn:last-child{margin-left:auto}
 @media(max-width:860px){.aul{grid-template-columns:minmax(0,1fr);padding-top:12px}.apm{display:none}}
 @media(max-width:560px){.pn .btn{width:100%;margin:0}}
-.glos{background:#0b0b0c;color:#eceef0;padding:32px 0 40px;margin-top:20px}
+.glos{background:var(--card);color:var(--ink);padding:32px 0 40px;margin-top:20px}
 .glos h2{font-size:clamp(24px,3.5vw,32px);margin-bottom:14px}
 .glos dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px 28px;margin:0}
 .glos dt{color:var(--acc);font-weight:500}.glos dd{margin:2px 0 0;color:#c4c8ce;font-size:15px}
@@ -884,6 +899,8 @@ let graf=null;
 // Com aberta:true, são 8 fios que viram 16 aos poucos, um em cada vão, conforme q sobe. espiral:cor pinta um par de fios da própria malha (só enfeite).
 // ler(w,h,n) devolve o alvo {x,b,t,v,p,q,cores,alfa,borda}; q de 0 a 1 diz quantos fios aparecem.
 const CALMO=matchMedia('(prefers-reduced-motion:reduce)');
+// cores das linhas em cada tema: contorno, linha do que foi guardado, rendimento e malha do Início
+const tinta=()=>document.documentElement.dataset.theme==='light'?{fundo:'#fbf9f5',guardou:'#1d1d20',verde:'#0a9a5c',malha:['#ff9a5c','#ff4f00','#d64200']}:{fundo:'#18191b',guardou:'#e6e5e0',verde:'#34d399',malha:['#c23c00','#ff4f00','#ffa766']};
 function fios(cv,ler){
  const g=cv.getContext('2d'),N=90,MAX=42,LS=['x','b','t','v','p'];let alvo=null,at=null,fase=0,gas=0,id=0,ant=0,visto=false,w=0,h=0;
  const naCapa=()=>document.documentElement.classList.contains('capa');
@@ -899,18 +916,18 @@ function fios(cv,ler){
     if(d===frente){solto?g.moveTo(at.x[i],y):g.lineTo(at.x[i],y);solto=false}else{if(!solto)g.lineTo(at.x[i],y);solto=true}}
    g.stroke()}
   g.globalAlpha=1}
- function pinta(){g.clearRect(0,0,w,h);if(!at||!alvo)return;if(alvo.tubo){tubo();return}
+ function pinta(){g.clearRect(0,0,w,h);if(!at||!alvo)return;if(alvo.tubo){tubo();return}const T=tinta();
   const ab=alvo.aberta,Z=ab?16:alvo.fios,F=Z||8+(MAX-8)*at.q,voltas=(2+3*at.q)*Math.PI*2;g.lineJoin='round';g.lineWidth=1;
   for(let k=0;k<F;k++){const s=k%2?1:-1,f=(ab?(k>>1)*Math.PI/2+(k>7?Math.PI/4:0):Z?(k>>1)*Math.PI*4/Z:k*2.39996)+fase*s;g.globalAlpha=Math.min(1,F-k,ab&&k>7?at.q*1.8:1)*alvo.alfa;g.strokeStyle=alvo.cores[k%alvo.cores.length];g.beginPath();
    for(let i=0;i<N;i++){const y=at.b[i]+(at.t[i]-at.b[i])*(.5+.5*Math.sin(f+s*voltas*i/(N-1)));i?g.lineTo(at.x[i],y):g.moveTo(at.x[i],y)}g.stroke()}
   g.globalAlpha=1;
   const linha=(c,l,Y)=>{g.strokeStyle=c;g.lineWidth=l;g.beginPath();for(let i=0;i<N;i++)i?g.lineTo(at.x[i],Y(i)):g.moveTo(at.x[i],Y(i));g.stroke()};
   const verde=()=>{if(alvo.espiral)for(const s of[1,-1])linha(alvo.espiral,2,i=>at.b[i]+(at.t[i]-at.b[i])*(.5+.5*Math.sin(fase*s+s*voltas*i/(N-1))));
-   if(!at.v)return;const Y=i=>at.v[i];linha('#0b0b0c',6,Y);linha('#34d399',2.5,Y)};
+   if(!at.v)return;const Y=i=>at.v[i];linha(T.fundo,6,Y);linha(T.verde,2.5,Y)};
   if(!alvo.borda){verde();return}
-  linha('#ffb27a',2,i=>at.t[i]);linha('#0b0b0c',5,i=>at.p[i]);linha('#f3f3f1',2,i=>at.p[i]);verde();g.lineWidth=2;
-  g.beginPath();g.arc(at.x[N-1],at.t[N-1],6,0,7);g.fillStyle='#ff4f00';g.fill();g.strokeStyle='#f3f3f1';g.stroke();
-  g.beginPath();g.arc(at.x[N-1],at.v[N-1],4.5,0,7);g.fillStyle='#34d399';g.fill()}
+  linha('#ffb27a',2,i=>at.t[i]);linha(T.fundo,5,i=>at.p[i]);linha(T.guardou,2,i=>at.p[i]);verde();g.lineWidth=2;
+  g.beginPath();g.arc(at.x[N-1],at.t[N-1],6,0,7);g.fillStyle='#ff4f00';g.fill();g.strokeStyle=T.fundo;g.stroke();
+  g.beginPath();g.arc(at.x[N-1],at.v[N-1],4.5,0,7);g.fillStyle=T.verde;g.fill()}
  function passo(n){id=0;if(!visto||document.hidden)return;const dt=Math.min(.05,(n-ant)/1000);ant=n;
   if(alvo&&at&&!naCapa()){const k=1-Math.exp(-dt*7);for(const c of LS)if(at[c])for(let i=0;i<N;i++)at[c][i]+=(alvo[c][i]-at[c][i])*k;at.q+=(alvo.q-at.q)*k;fase+=dt*(.35+gas);gas*=Math.exp(-dt*1.8);pinta()}
   id=requestAnimationFrame(passo)}
@@ -922,6 +939,7 @@ function fios(cv,ler){
  new IntersectionObserver(e=>{visto=e[e.length-1].isIntersecting;anda()}).observe(cv);
  new ResizeObserver(()=>{if(cv.clientWidth!==w||cv.clientHeight!==h){at=null;muda()}}).observe(cv);
  document.addEventListener('visibilitychange',anda);CALMO.addEventListener('change',()=>muda());
+ new MutationObserver(()=>muda()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
  return muda}
 const simLin=fios($('boxL'),(w,h,N)=>{if(!graf||!graf.L.length)return null;const{L,meses,ini,mes,W,p,y}=graf,o=[...L].sort((a,b)=>b.fim-a.fim)[0],e={x:[],b:[],t:[]};
  for(let i=0;i<N;i++){const m=meses*i/(N-1),a=Math.min(meses-1,Math.floor(m)),v=o.pts[a]+(o.pts[a+1]-o.pts[a])*(m-a),b=ini+mes*m;e.x.push(p.l+(W-p.l-p.r)*m/meses);e.b.push(y(b));e.t.push(y(Math.max(b,v)))}
@@ -954,7 +972,7 @@ function drawSim0(){
  let ip=`M${x(0)},${y(ini)}`;for(let m=1;m<=meses;m++)ip+=`L${x(m).toFixed(1)},${y(ini+mes*m).toFixed(1)}`;
  s+=`<path d="${ip}" fill="none" class="i" stroke-dasharray="4 4" stroke-width="1.5"/>`;
  L.forEach(o=>{s+=`<path d="${o.pts.map((v,m)=>(m?'L':'M')+x(m).toFixed(1)+','+y(v).toFixed(1)).join('')}" fill="none" stroke="${col(o.a,true)}" stroke-width="2" stroke-linejoin="round"/>`});
- s+=`<line id="cx" y1="${p.t}" y2="${H-p.b}" stroke="#f3f3f1" stroke-width="1" visibility="hidden"/>`;
+ s+=`<line id="cx" y1="${p.t}" y2="${H-p.b}" style="stroke:var(--ink)" stroke-width="1" visibility="hidden"/>`;
  graf={L:[...L],meses,ini,mes,W,p,y};$('tt').hidden=true;
  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
  simLin(true);L.sort((a,b)=>b.fim-a.fim);
@@ -1035,8 +1053,8 @@ function renderCart0(f){
  papeis();
  const T=totais(),g=T.l-T.v,n=S.cart.length,imp=T.b-T.l;
  // com ganho: aplicado + rendimento + imposto; com perda: o que sobrou + imposto + perda
- const P=g>=0?[{n:'Você aplicou',v:T.v,c:'#f3f3f1'},{n:'Rendeu, já sem o imposto',v:g,c:'#ff4f00'},{n:'Imposto estimado',v:imp,c:'#7d8189'}]
-  :[{n:'Sobraria hoje',v:T.l,c:'#f3f3f1'},...(imp>0?[{n:'Imposto estimado',v:imp,c:'#7d8189'}]:[]),{n:`Perda sobre os ${hv(T.v)} aplicados`,v:-g,c:'#b93800'}];
+ const P=g>=0?[{n:'Você aplicou',v:T.v,c:'#f3f3f1'},{n:'Rendeu, já sem o imposto',v:g,c:'#34d399'},{n:'Imposto estimado',v:imp,c:'#a99f98'}]
+  :[{n:'Sobraria hoje',v:T.l,c:'#f3f3f1'},...(imp>0?[{n:'Imposto estimado',v:imp,c:'#a99f98'}]:[]),{n:`Perda sobre os ${hv(T.v)} aplicados`,v:-g,c:'#ff8a4d'}];
  const t=S.hide?'R$ ••••':brl2(T.l);
  $('kpis').innerHTML=`<div class="dn">${rosca(P,230,`<span>Se resgatar hoje</span><b style="font-size:${Math.min(27,300/t.length)}px">${t}</b>${T.v&&!S.hide?`<span class="${g<0?'gd':'gu'}">${g>=0?'+':'−'}${pct(Math.abs(g/T.v*100))}</span>`:''}`,13)}<div style="flex:1 1 210px">${legenda(P,p=>hv(p.v))}<p class="note">${n?`Antes do imposto, vale ${hv(T.b)}.${!S.hide&&S.cart.some(x=>x.tipo==='acoes')?acoesIsentas()?' Suas ações entram sem imposto: vender tudo ainda caberia no limite de R$ 20 mil por mês.':' Suas ações entram com 15% sobre o ganho: vender tudo passaria do limite de R$ 20 mil por mês. Vendendo aos poucos, pode ser isento.':''}`:'Adicione uma aplicação e o círculo mostra quanto é seu, quanto rendeu e quanto vai de imposto.'}</p></div></div>`;
  if(!n){$('lista').innerHTML='<div class="empty"><p>Nenhuma aplicação ainda. Você precisa de três coisas: onde aplicou, quanto e em que dia.</p><div class="fbtns"><button class="btn" type="button" data-vz="1">Adicionar a primeira</button><button class="btn ghost" type="button" data-vz="2">Ver um exemplo preenchido</button></div></div>';$('alloc').innerHTML='<p class="note">Aqui você vai ver como seu dinheiro se divide entre CDB, Tesouro, ações e outros tipos.</p>';return}
@@ -1449,7 +1467,7 @@ function idade(it){if(it.qtd&&!it.hoje)return{t:'sem preço de hoje',velho:true}
 // malha decorativa das boas-vindas: poucos fios, para ficar aberta; menos ainda quando a faixa é baixa
 fios($('hMalha'),(w,h,N)=>{const e={x:[],b:[],t:[]},[a,b,z]=h<200?[.34,.6,.92]:[.74,.79,.7]; // onde começa (topo e base) e onde a base termina
  for(let i=0;i<N;i++){const u=i/(N-1),c=u**1.6;e.x.push(w*u);e.t.push(h*a*(1-c)+3*c);e.b.push(h*b*(1-c)+h*z*c)}
- return{...e,tubo:true,espiral:'#34d399',q:h<100?.15:.3,fios:h<100?20:h<200?24:32,cores:['#c23c00','#ff4f00','#ffa766']}})();
+ return{...e,tubo:true,espiral:tinta().verde,q:h<100?.15:.3,fios:h<100?20:h<200?24:32,cores:tinta().malha}})();
 // quanto vira guardando todo mês, com as linhas do rendimento
 let gMes=Math.min(3000,Math.max(100,+S.sim.gMes||500)),gAnos=[5,10,15].includes(S.sim.gAnos)?S.sim.gAnos:15,gR=null;
 const homeLin=fios($('gLin'),(w,h,N)=>{if(!gR)return null;
@@ -1632,7 +1650,7 @@ const trava=v=>resto().forEach(e=>e.inert=v);
 const faixa=c=>document.querySelector('meta[name=theme-color]').content=c;
 function entrar(){try{sessionStorage.setItem('appinv.aberto','1')}catch(e){}
  trava(false);pinta();capa.classList.add('sai');oR.sai();
- const fim=()=>{H.classList.remove('capa');faixa('#0b0b0c');capa.classList.remove('sai');A.innerHTML='';oR.fecha();$('main').focus({preventScroll:true})};
+ const fim=()=>{H.classList.remove('capa');faixa('#18191b');capa.classList.remove('sai');A.innerHTML='';oR.fecha();$('main').focus({preventScroll:true})};
  matchMedia('(prefers-reduced-motion:reduce)').matches?fim():setTimeout(fim,980)}
 function abrir(){H.classList.add('capa');trava(true);inicio();capa.classList.remove('vai');
  capa.scrollTop=0;oR.abre();faixa('#f1efe9');capa.classList.add('vai');capa.focus({preventScroll:true})}
