@@ -41,7 +41,12 @@
 .lg i{width:12px;height:12px;border-radius:4px;align-self:center}
 .lg dt{overflow-wrap:anywhere}.lg dd{margin:0;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
 *{box-sizing:border-box;min-width:0}
-/* o fundo de trás é escuro nos dois temas: o iPhone pinta com ele a faixa do horário e da bateria. O claro fica no main */
+/* o iPhone pinta a faixa do horário com o fundo da página e com o que estiver preso no alto da tela, e ignora o theme-color.
+   Por isso a página é escura nos dois temas, há uma tira escura presa no topo e o claro fica só no main */
+:root:root{color-scheme:dark;background:#0b0b0c}
+:root[data-theme=light] main{color-scheme:light}
+.topo{display:none}
+@media(max-width:699px){html:not(.capa) .topo{display:block;position:fixed;top:0;left:0;right:0;height:max(6px,env(safe-area-inset-top));z-index:19;background:#0b0b0c;pointer-events:none}}
 body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:#0b0b0c;color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-weight:500;line-height:1.1;margin:0}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
@@ -72,7 +77,7 @@ main:focus{outline:0}
 <style>
 #capa{display:none}
 .capa #capa{display:block;position:fixed;inset:0;z-index:100;overflow:hidden auto;background:#f1efe9;color:#0b0b0c;outline:0;color-scheme:light;--ink:#0b0b0c;--focus:#0b0b0c;user-select:none;-webkit-user-select:none}
-.capa,.capa body{overflow:hidden;background:#f1efe9}
+.capa,.capa body{overflow:hidden}
 #capa:not(.vai)>*{visibility:hidden}
 /* o R em camadas é desenhado aqui e reage ao dedo */
 .cp-m{position:fixed;inset:0;width:100%;height:100%;touch-action:pan-y}
@@ -160,6 +165,7 @@ nav svg{width:18px;height:18px;flex:none}
  .taxas .t1{display:none}
 }
 </style>
+<div class="topo" aria-hidden="true"></div>
 <header><div class="wrap">
 <div class="hd">
 <div class="logo"><svg viewBox="122 104 268 304" aria-hidden="true"><path fill="#f3f3f1" fill-rule="evenodd" d="M122 104H278a90 90 0 0 1 0 180H202V408H122ZM202 172V216H270a22 22 0 0 0 0-44Z"/><path fill="#ff4f00" d="M226 308H322L390 408H294Z"/></svg>Rendivo</div>
