@@ -147,6 +147,7 @@ main:focus{outline:0}
 </div>
 
 <div class="falha" id="falha" role="alert" hidden><div class="wrap"><p>Não consegui salvar neste aparelho. O que você mudar agora pode se perder. Libere espaço ou baixe uma cópia.</p><button type="button" id="falhaB">Baixar cópia</button></div></div>
+<div class="falha" id="danif" role="alert" hidden><div class="wrap"><p>Não consegui ler os dados que estavam salvos aqui. Guardei o arquivo original para você não perder nada. Se tiver uma cópia, traga em Carteira, “Seus dados”.</p><button type="button" id="danifB">Baixar arquivo original</button><button type="button" id="danifX">Já resolvi</button></div></div>
 <a class="skip" href="#main">Pular para o conteúdo</a>
 
 <style>
@@ -220,6 +221,7 @@ nav svg{width:18px;height:18px;flex:none}
 .at2{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-size:15px;text-underline-offset:3px}
 .sem{margin:0 0 6px;font-size:16px;color:var(--mute)}
 .lemb{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:20px}.lemb p{margin:0;flex:1 1 300px}.lemb .acts1{margin:0}
+.rec{margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:14px;max-width:62ch}.rec p{margin:0 0 12px;font-size:15px;line-height:1.5}
 /* celular de quem já tem carteira: faixa menor, para o saldo e os botões aparecerem logo */
 @media(max-width:699px){.tem .fac .wrap{padding-top:14px;gap:2px}.tem .fac .oi{font-size:16px;margin-bottom:6px}.tem .fac h1{font-size:23px;line-height:1.12;letter-spacing:-.03em}.tem .malha{height:104px}.tem .hero{padding-top:16px}}
 /* saldo */
@@ -340,6 +342,7 @@ nav svg{width:18px;height:18px;flex:none}
    <div class="acts1" style="margin-top:16px"><a class="btn acc" href="#carteira" data-focus="cNome">Adicionar aplicação</a><a class="more" id="hSec" href="#carteira"></a></div>
    <dl class="brk" id="hBrk"></dl>
    <div class="calc" id="hCalcL"><span id="hCalc"></span><button type="button" class="atz" id="hRetry" hidden>Tentar de novo</button></div>
+   <div class="rec" id="hRec" hidden><p id="hRecT"></p><button class="btn ghost" type="button" id="hRecB">Entendi</button></div>
  </div>
  <div id="hTrA">
  <div class="hcard ink gua" id="hTr">
@@ -563,6 +566,7 @@ details.bk summary{cursor:pointer;min-height:44px;padding:11px 0}details.bk{bord
 details.bk textarea{width:100%;min-height:90px;font:13px ui-monospace,monospace;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#0b0b0c;color:#fff;padding:10px 12px 10px 16px;border-radius:12px;display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:21;width:max-content;max-width:min(560px,calc(100% - 24px));font-size:14px;border:1px solid #3a3d42;--focus:#fff}
 @media(max-width:699px){.toast{left:12px;right:12px;width:auto;max-width:none;transform:none}}
+@media(max-width:860px){body:has(#pForm.on,.lf) .toast{bottom:auto!important;top:calc(12px + env(safe-area-inset-top))}}
 .toast button{flex:none;background:var(--acc);border:0;color:#0b0b0c;border-radius:8px;min-height:44px;padding:4px 12px;cursor:pointer;font-weight:500}
 </style>
 <section id="v-carteira" class="view" aria-label="Minha carteira" hidden>
@@ -615,7 +619,7 @@ details.bk textarea{width:100%;min-height:90px;font:13px ui-monospace,monospace;
 <div class="demo" id="cDemo" role="status" hidden></div>
 <div class="fbtns"><button class="btn" type="submit" id="fOk">Adicionar</button><button class="btn ghost" type="button" id="fCancel">Fechar</button></div>
 </form>
-<p class="note">Renda fixa: o valor de hoje é estimado com as taxas atuais e dias corridos, já com o IOF dos primeiros 30 dias e sem taxas do banco. Ações, fundos imobiliários e exterior: você informa o preço de hoje que aparece na corretora.</p>
+<p class="note">Renda fixa: o valor de hoje é estimado com o CDI, a inflação e a poupança de cada mês, já com o IOF dos primeiros 30 dias e sem taxas do banco. Se o banco mostrar outro número, toque em “Valor do banco” na aplicação. Ações, fundos imobiliários e exterior: você informa o preço de hoje que aparece na corretora.</p>
 </div>
 <div class="panel" id="pDados"><h2>Seus dados</h2>
 <p style="margin:0">Tudo fica só neste aparelho e neste navegador. Se eles forem limpos, só uma cópia traz seus dados de volta.</p>
@@ -854,7 +858,7 @@ const nf=(v,min,max)=>v.toLocaleString('pt-BR',{minimumFractionDigits:min,maximu
 const put=(x,v)=>{const e=el(x);v=v===''||v==null?NaN:+v;e.value=isFinite(v)?nf(v,e.dataset.n==='brl'?2:0,casas(e)):'';e._v=e.value;e.setCustomValidity('')};
 function mascara(t,d,neg){const m=neg&&/^\s*[-−]/.test(t)?'-':'',s=t.replace(/[^\d,]/g,''),i=s.indexOf(','),dec=i<0||!d?null:s.slice(i+1).replace(/,/g,'').slice(0,d);
  let a=(i<0?s:s.slice(0,i)).replace(/^0+(?=\d)/,'').slice(0,12).replace(/\B(?=(\d{3})+$)/g,'.');if(dec!=null&&!a)a='0';return m+a+(dec!=null?','+dec:'')}
-const valida=e=>{if('pos'in e.dataset)e.setCustomValidity(e.value&&!(num(e)>0)?'Digite um número maior que zero.':'')};
+const valida=e=>{if(e.dataset.n!=='pct'&&num(e)<0)e.setCustomValidity('Digite o valor sem o sinal de menos.');else if(!('pos'in e.dataset))e.setCustomValidity('');else e.setCustomValidity(e.value&&!(num(e)>0)?'Digite um número maior que zero.':'')};
 document.addEventListener('input',ev=>{const e=ev.target;if(!e.dataset||!e.dataset.n)return;
  let t=e.value,c=e.selectionEnd??t.length;const tipo=ev.inputType||'',dg=x=>x.replace(/[^\d,]/g,'');
  if(ev.data==='.'&&t[c-1]==='.')t=t.slice(0,c-1)+(t.includes(',')?'':',')+t.slice(c); // teclado que só tem ponto
@@ -862,7 +866,7 @@ document.addEventListener('input',ev=>{const e=ev.target;if(!e.dataset||!e.datas
   if(p>v&&v>=0)t=t.replace(/,/g,'').replace('.',',');else if(v<0&&/^\D*\d+\.\d{1,2}\s*$/.test(t))t=t.replace('.',',');c=t.length}
  else if(tipo.startsWith('deleteContent')&&e._v&&dg(e._v)===dg(t)){ // apagou só o ponto: apaga o número vizinho
   if(tipo.endsWith('Forward'))t=t.slice(0,c)+t.slice(c+1);else if(c){t=t.slice(0,c-1)+t.slice(c);c--}}
- const dir=dg(t.slice(c)).length;t=mascara(t,casas(e),e.dataset.n==='pct');
+ const dir=dg(t.slice(c)).length;t=mascara(t,casas(e),e.dataset.n==='pct'||!!e.closest('#fCart,#fPrecos,#fMeta,.lf'));
  let p=t.length;for(let k=0;p>0&&k<dir;p--)if(/[\d,]/.test(t[p-1]))k++;
  e.value=e._v=t;if(document.activeElement===e)e.setSelectionRange(p,p);valida(e)},true);
 document.addEventListener('focusout',ev=>{const e=ev.target;if(e.dataset&&e.dataset.n==='brl'&&e.value){const v=num(e);e.value=e._v=isFinite(v)?nf(v,2,casas(e)):''}});
@@ -872,13 +876,16 @@ const KEY='appinv.v1';
 const DEF={taxas:{selic:13.75,cdi:13.65,ipca:4.5,fonte:'manual',data:'09/12/2026',ts:0},cart:[],metas:[],vendas:[],sim:{cen:1,off:['tsel','tipca','sp']}};
 let S,ult=null; // ult = último texto lido ou gravado, para perceber mudanças de outra aba
 const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
-function carrega(){let j={};try{ult=localStorage.getItem(KEY);j=JSON.parse(ult||'{}')}catch(e){}
+// se o texto salvo não puder ser lido, ele é guardado à parte antes de qualquer gravação
+const DK='appinv.danificado',danos=()=>{try{return Object.keys(localStorage).filter(k=>k.startsWith(DK))}catch(e){return[]}};let travado=false;
+function carrega(){let j={};try{ult=localStorage.getItem(KEY);j=ult?JSON.parse(ult):{}}catch(e){j=null}
+ if(!obj(j)&&ult){travado=false;try{if(!danos().some(k=>localStorage.getItem(k)===ult))localStorage.setItem(danos().length?DK+'.'+Date.now():DK,ult)}catch(e){travado=true}}
  S=Object.assign(structuredClone(DEF),obj(j)?j:{});
  for(const k of['cart','metas','vendas'])S[k]=Array.isArray(S[k])?S[k].filter(obj):[];
  if(!obj(S.taxas))S.taxas=structuredClone(DEF.taxas);S.sim=Object.assign(structuredClone(DEF.sim),obj(S.sim)?S.sim:{});
- S.metas.forEach(m=>{m.iniEm||=ymd(hoje())})} // o que já foi guardado passa a render a partir daqui
+ S.metas.forEach(m=>{m.iniEm||=ymd(hoje())});if(!S.cart.length)S.recalc=1} // o que já foi guardado passa a render a partir daqui
 carrega();
-const save=()=>{try{const t=JSON.stringify(S);localStorage.setItem(KEY,t);ult=t;$('falha').hidden=true;return true}catch(e){$('falha').hidden=false;return false}};
+const save=()=>{try{if(travado)throw 0;const t=JSON.stringify(S);localStorage.setItem(KEY,t);ult=t;$('falha').hidden=true;return true}catch(e){$('falha').hidden=false;return false}};
 // outra aba salvou: usa o que ela gravou, em vez de passar por cima
 function sincroniza(){let t=null;try{t=localStorage.getItem(KEY)}catch(e){return}if(t===ult)return;if(t===null){location.reload();return}
  carrega();desfazer=[];$('toast').hidden=true;if(editId&&!S.cart.some(x=>x.id===editId))resetForm();if(editMeta&&!S.metas.some(x=>x.id===editMeta))resetMeta();showTaxas();renderAll()}
@@ -907,7 +914,7 @@ async function atualizar(manual){
  try{
   // 432 = meta Selic; 4389 = CDI anualizado (base 252); 13522 = IPCA acumulado 12 meses
   const[s,c,i]=await Promise.all([serie(432),serie(4389),serie(13522)]);
-  S.taxas={selic:s.v,cdi:c.v,ipca:i.v,fonte:'bcb',data:c.d,ts:Date.now()};txEstado='';save();showTaxas();renderAll();
+  S.taxas={selic:s.v,cdi:c.v,ipca:i.v,fonte:'bcb',data:c.d,ts:Date.now()};txEstado='';save();showTaxas();renderAll();buscaMeses();
   if(manual)toast('Taxas atualizadas pelo Banco Central.');
  }catch(e){txEstado='erro';renderHome();if(manual)toast('Não consegui falar com o Banco Central agora. Continuo usando os últimos valores. Tente de novo em alguns minutos.')}
  B.forEach((b,i)=>{b.disabled=false;b.textContent=R[i]});
@@ -1080,12 +1087,45 @@ $('cTipo').innerHTML=TIPOS.map(t=>`<option value="${t.k}">${t.n}</option>`).join
 function taxaAno(it){const T=S.taxas;
  switch(it.modo){case'cdi':return T.cdi*(+it.taxa||0)/100;case'pre':return +it.taxa||0;
   case'ipca':return((1+T.ipca/100)*(1+(+it.taxa||0)/100)-1)*100;case'poup':return poupAno(T);default:return null}}
+// ---------- índices oficiais de cada mês (Banco Central) ----------
+// variação % de cada mês desde janeiro de 1995: CDI (série 12, somada por mês), IPCA (433) e poupança (25 = regra antiga; 195 = depósitos desde 4/5/2012, começando em maio de 2012)
+// os meses que faltarem são buscados e guardados em appinv.hist
+const HIST={cdi:'3.475,3.2375,4.4082,4.2199,4.2704,4.0498,4.0089,3.8066,3.2529,3.0566,2.8382,2.726,2.5601,2.3068,2.198,2.0341,2.0046,1.9406,1.9133,1.953,1.8844,1.8569,1.7945,1.7908,1.7406,1.6605,1.6257,1.6563,1.5784,1.5919,1.6059,1.5808,1.5811,1.6817,2.9848,2.9151,2.6663,2.1073,2.1803,1.6948,1.6277,1.5969,1.694,1.4726,2.4926,2.9253,2.5756,2.378,2.1742,2.3492,3.2852,2.2755,1.9595,1.6348,1.6226,1.5464,1.4678,1.3745,1.3725,1.5825,1.4413,1.4405,1.4389,1.2838,1.4881,1.3852,1.3015,1.395,1.217,1.2795,1.2156,1.1938,1.2586,1.0096,1.25,1.1804,1.3344,1.2731,1.5015,1.6012,1.3229,1.534,1.3933,1.3936,1.5319,1.2475,1.3699,1.4829,1.4037,1.3097,1.5338,1.4456,1.3808,1.6414,1.5335,1.7341,1.9654,1.8275,1.7731,1.866,1.9594,1.8508,2.0756,1.7646,1.6691,1.6332,1.3381,1.3657,1.2606,1.0796,1.3744,1.1747,1.2249,1.2236,1.2818,1.2861,1.2441,1.2081,1.2488,1.4799,1.3828,1.2159,1.522,1.408,1.5004,1.5844,1.5098,1.6529,1.4997,1.4033,1.3763,1.4668,1.4256,1.1401,1.4183,1.0754,1.2782,1.1822,1.167,1.2513,1.0532,1.0901,1.0173,.9843,1.0784,.8698,1.0486,.9406,1.0221,.9015,.9681,.9878,.8006,.9241,.8398,.8394,.9219,.795,.8385,.8978,.8712,.9482,1.0642,1.0128,1.0985,1.1739,.9958,1.1111,1.0428,.8527,.9665,.8356,.7665,.7514,.7841,.6915,.6915,.6912,.659,.7239,.6582,.5925,.7569,.664,.7501,.7908,.8592,.8863,.8446,.8057,.8056,.9272,.8606,.8424,.9189,.8388,.9853,.9527,.9666,1.0724,.9398,.8807,.8586,.9047,.8853,.7416,.8083,.6999,.7325,.6386,.6754,.6866,.5372,.6073,.5445,.5342,.5866,.4816,.5377,.6008,.5849,.5919,.7088,.6958,.6991,.8034,.7105,.7804,.8398,.7827,.76,.8154,.8583,.8174,.9404,.8595,.9006,.9448,.8379,.9558,.9293,.8185,1.0361,.9483,.9838,1.0658,1.1773,1.1075,1.1075,1.1077,1.0552,1.1613,1.0549,1.0015,1.1605,1.0545,1.1075,1.1605,1.1075,1.2136,1.1075,1.0474,1.0369,1.1218,1.0846,.8638,1.0504,.7853,.9256,.8081,.7972,.8015,.6377,.6431,.5674,.5377,.5834,.4649,.5316,.5175,.5175,.5175,.5422,.5669,.4681,.543,.4936,.4936,.543,.4936,.4688,.5183,.543,.4688,.5678,.5017,.4638,.4793,.3804,.3747,.3766,.2937,.3384,.2849,.2358,.2123,.1943,.1599,.157,.157,.1495,.1644,.1495,.1345,.2011,.2078,.2703,.3078,.3556,.428,.442,.486,.5867,.7691,.7323,.755,.9271,.8343,1.0346,1.0153,1.0348,1.1694,1.072,1.0207,1.0207,1.1233,1.1233,.9181,1.1747,.9181,1.1233,1.072,1.072,1.1375,.9729,.9976,.916,.8945,.9667,.8002,.8317,.8874,.8324,.7883,.9071,.8675,.8352,.928,.793,.9314,1.0132,.9853,.964,1.0559,1.1388,1.0971,1.2757,1.1642,1.2199,1.2757,1.0527,1.2199,1.1642,.997,1.2121,1.0901,1.0734,1.1195,1.2152,1.0931,1.0817,1.072,.9694',ipca:'1.7,1.02,1.55,2.43,2.67,2.26,2.36,.99,.99,1.41,1.47,1.56,1.34,1.03,.35,1.26,1.22,1.19,1.11,.44,.15,.3,.32,.47,1.18,.5,.51,.88,.41,.54,.22,-.02,.06,.23,.17,.43,.71,.46,.34,.24,.5,.02,-.12,-.51,-.22,.02,-.12,.33,.7,1.05,1.1,.56,.3,.19,1.09,.56,.31,1.19,.95,.6,.62,.13,.22,.42,.01,.23,1.61,1.31,.23,.14,.32,.59,.57,.46,.38,.58,.41,.52,1.33,.7,.28,.83,.71,.65,.52,.36,.6,.8,.21,.42,1.19,.65,.72,1.31,3.02,2.1,2.25,1.57,1.23,.97,.61,-.15,.2,.34,.78,.29,.34,.52,.76,.61,.47,.37,.51,.71,.91,.69,.33,.44,.69,.86,.58,.59,.61,.87,.49,-.02,.25,.17,.35,.75,.55,.36,.59,.41,.43,.21,.1,-.21,.19,.05,.21,.33,.31,.48,.44,.44,.37,.25,.28,.28,.24,.47,.18,.3,.38,.74,.54,.49,.48,.55,.79,.74,.53,.28,.26,.45,.36,.28,.48,.55,.2,.48,.47,.36,.24,.15,.24,.28,.41,.37,.75,.78,.52,.57,.43,0,.01,.04,.45,.75,.83,.63,.83,.8,.79,.77,.47,.15,.16,.37,.53,.43,.52,.5,.56,.45,.21,.64,.36,.08,.43,.41,.57,.59,.6,.79,.86,.6,.47,.55,.37,.26,.03,.24,.35,.57,.54,.92,.55,.69,.92,.67,.46,.4,.01,.25,.57,.42,.51,.78,1.24,1.22,1.32,.71,.74,.79,.62,.22,.54,.82,1.01,.96,1.27,.9,.43,.61,.78,.35,.52,.44,.08,.26,.18,.3,.38,.33,.25,.14,.31,-.23,.24,.19,.16,.42,.28,.44,.29,.32,.09,.22,.4,1.26,.33,-.09,.48,.45,-.21,.15,.32,.43,.75,.57,.13,.01,.19,.11,-.04,.1,.51,1.15,.21,.25,.07,-.31,-.38,.26,.36,.24,.64,.86,.89,1.35,.25,.86,.93,.31,.83,.53,.96,.87,1.16,1.25,.95,.73,.54,1.01,1.62,1.06,.47,.67,-.68,-.36,-.29,.59,.41,.62,.53,.84,.71,.61,.23,-.08,.12,.23,.26,.24,.28,.56,.42,.83,.16,.38,.46,.21,.38,-.02,.44,.56,.39,.52,.16,1.31,.56,.43,.26,.24,.26,-.11,.48,.09,.18,.33,.33,.7,.88,.67,.58,.16,.07,-.32,.82,.14,.36',pv:'2.6118,2.3624,2.8113,3.984,3.7633,3.4007,3.5055,3.1175,2.449,2.1623,1.9459,1.8467,1.7589,1.4673,1.318,1.163,1.0917,1.1129,1.088,1.1306,1.1653,1.2456,1.3187,1.3761,1.2477,1.1649,1.1348,1.1242,1.1386,1.1568,1.1613,1.1301,1.1506,1.1586,2.0411,1.815,1.6516,.9483,1.404,.9744,.9566,.9938,1.0531,.8768,.9535,1.3936,1.1167,1.2471,1.0189,1.3339,1.6672,1.1122,1.079,.8124,.7948,.796,.7729,.7276,.7008,.8013,.716,.734,.7253,.6308,.7504,.7151,.6555,.7035,.6043,.6323,.6203,.5996,.6376,.537,.6733,.6554,.6836,.6465,.7453,.8453,.6635,.7928,.6938,.6993,.7604,.6177,.6767,.7369,.7113,.659,.7669,.7493,.6965,.7782,.7657,.8627,.9902,.9137,.8801,.9205,.9673,.9187,1.0492,.9058,.8381,.8229,.6785,.6908,.6286,.546,.6787,.5878,.6554,.677,.6962,.7015,.6737,.6114,.6152,.7412,.6889,.5967,.7648,.7013,.754,.8008,.7588,.8483,.765,.711,.6939,.728,.7338,.5729,.7083,.5859,.6897,.6947,.676,.7448,.6529,.6884,.6288,.653,.72,.5725,.6885,.6278,.6697,.5959,.6476,.6473,.5354,.6148,.5593,.5643,.6015,.5244,.5411,.596,.574,.6152,.6924,.6582,.698,.7519,.6626,.716,.6849,.5453,.6445,.5456,.5451,.5659,.6056,.5198,.5,.5,.5,.5536,.5,.5,.5796,.5,.5513,.5592,.6157,.5914,.5706,.5474,.5338,.6413,.5719,.5527,.6218,.5371,.6578,.612,.6235,.7086,.6008,.5623,.5648,.5942,.5868,.5,.6073,.5228,.547,.5,.5145,.5124,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.521,.5,.5079,.5925,.5208,.5496,.6132,.554,.5267,.5461,.5607,.5467,.6059,.5605,.5877,.6043,.5485,.6058,.5882,.5169,.6302,.6079,.6159,.6822,.7317,.6876,.693,.6799,.6303,.7261,.6327,.5962,.7179,.6311,.6541,.7053,.6629,.7558,.6583,.6609,.6435,.6858,.6708,.5304,.6527,.5,.5768,.5539,.5626,.5512,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.549,.5608,.5,.5976,.5558,.6671,.6491,.6639,.7421,.6814,.6501,.6515,.7082,.7091,.5834,.7404,.5825,.7158,.6808,.6589,.7171,.6136,.6061,.5779,.5693,.5879,.5079,.5333,.6028,.5874,.5367,.5743,.5711,.5678,.5982,.5652,.5826,.6698,.6331,.6097,.6697,.6721,.6707,.6767,.6731,.6751,.6767,.6642,.6751,.6727,.6213,.6744,.6687,.6695,.6718,.6738,.6701,.6698,.6624,.6202,.6714',pn:'.5146,.4828,.4973,.4675,.4273,.4273,.4134,.4134,.4134,.4134,.4134,.4134,.4273,.4551,.4761,.4828,.5079,.5925,.5208,.5496,.6132,.554,.5267,.5461,.5607,.5467,.6059,.5605,.5877,.6043,.5485,.6058,.5882,.5169,.6302,.6079,.6159,.6822,.7317,.6876,.693,.6799,.6303,.7261,.6327,.5962,.7179,.6311,.6541,.7053,.6629,.7558,.6583,.6609,.6435,.6858,.6708,.5304,.6527,.5,.5768,.5539,.5626,.5512,.5,.469,.4273,.4273,.3994,.3994,.3855,.3715,.3715,.3715,.3715,.3715,.3715,.3715,.3715,.3715,.3715,.3715,.3715,.3715,.3715,.3715,.3715,.3434,.3434,.3153,.2871,.2871,.2588,.2588,.2446,.2162,.2162,.1733,.1303,.1303,.1159,.1159,.1159,.1159,.1159,.1159,.1159,.159,.159,.2019,.2446,.2446,.3012,.3575,.4412,.4902,.5608,.5,.5976,.5558,.6671,.6491,.6639,.7421,.6814,.6501,.6515,.7082,.7091,.5834,.7404,.5825,.7158,.6808,.6589,.7171,.6136,.6061,.5779,.5693,.5879,.5079,.5333,.6028,.5874,.5367,.5743,.5711,.5678,.5982,.5652,.5826,.6698,.6331,.6097,.6697,.6721,.6707,.6767,.6731,.6751,.6767,.6642,.6751,.6727,.6213,.6744,.6687,.6695,.6718,.6738,.6701,.6698,.6624,.6202,.6714'};
+for(const k in HIST)HIST[k]=HIST[k].split(',').map(Number);
+const HK='appinv.hist',PN0=208,mesN=(a,m)=>(a-1995)*12+m; // PN0 = maio de 2012
+let HX={};try{const j=JSON.parse(localStorage.getItem(HK));if(obj(j))HX=j}catch(e){}
+function indice(k,i){const j=k==='pn'?i-PN0:i,b=HIST[k];if(j<0)return null;if(j<b.length)return b[j];const v=HX[k]?.[i];return typeof v==='number'&&isFinite(v)&&Math.abs(v)<100?v:null}
+// soma os meses conhecidos entre duas datas (em log) e conta os dias que ainda não têm índice
+function acumula(k,a,b){let ln=0,n=0,x=a;while(x<b){const y=x.getFullYear(),m=x.getMonth(),f=new Date(y,m+1,1),ate=f<b?f:b,q=dias(x,ate),v=indice(k,mesN(y,m));
+ if(v==null)n+=q;else ln+=Math.log(1+v/100)*q/dias(new Date(y,m,1),f);x=ate}return[ln,n]}
+// quanto R$ 1 virou depois de d dias; meses sem índice usam a taxa atual
+function fator(it,d){const t=+it.taxa||0,a=pd(it.data),b=new Date(a.getFullYear(),a.getMonth(),a.getDate()+d),ano=taxaAno(it)/100;
+ if(it.modo==='cdi'){const[l,n]=acumula('cdi',a,b);return Math.exp(l*t/100)*(1+ano)**(n/365)}
+ if(it.modo==='ipca'){const[l,n]=acumula('ipca',a,b);return Math.exp(l)*(1+S.taxas.ipca/100)**(n/365)*(1+t/100)**(d/365)}
+ if(it.modo==='poup'){ // só rende no aniversário; dias 29, 30 e 31 contam como dia 1º do mês seguinte
+  const k=it.data<'2012-05-04'?'pv':'pn',tarde=a.getDate()>28,y=a.getFullYear(),m=a.getMonth()+(tarde?1:0),dd=tarde?1:a.getDate(),r=k==='pv'?.5:((1+ano)**(1/12)-1)*100;let f=1;
+  for(let j=1;new Date(y,m+j,dd)<=b;j++)f*=1+(indice(k,mesN(y,m+j-1))??r)/100;return f}
+ return(1+ano)**(d/365)}
+async function buscaMeses(){const h=hoje(),at=mesN(h.getFullYear(),h.getMonth()),falta=(k,fim)=>{for(let i=k==='pn'?PN0:0;i<=fim;i++)if(indice(k,i)==null)return i;return null},dt=i=>`01/${String(i%12+1).padStart(2,'0')}/${1995+Math.floor(i/12)}`,quem=x=>mesN(+x.data.slice(6),+x.data.slice(3,5)-1);let mudou=false;
+ const pega=async(k,s,fim,junta)=>{const i=falta(k,fim);if(i==null)return;const c=new AbortController(),to=setTimeout(()=>c.abort(),9000);
+  try{const r=await fetch(`https://api.bcb.gov.br/dados/serie/bcdata.sgs.${s}/dados?formato=json&dataInicial=${dt(i)}&dataFinal=${h.toLocaleDateString('pt-BR')}`,{signal:c.signal});if(!r.ok)return;const L=await r.json(),o={};if(!Array.isArray(L))return;junta(L,o);
+   for(const m in o)if(+m<=fim&&isFinite(o[m])&&indice(k,+m)==null){(HX[k]||={})[m]=+o[m].toFixed(4);mudou=true}}catch(e){}finally{clearTimeout(to)}};
+ const dia1=(L,o)=>L.forEach(x=>{if(x.data.startsWith('01/'))o[quem(x)]=+x.valor});
+ await Promise.all([
+  // o mês do CDI só vale depois de completo, quando já existe dia do mês seguinte
+  pega('cdi',12,at-1,(L,o)=>{const ult=Math.max(...L.map(quem)),f={};L.forEach(x=>{const m=quem(x);f[m]=(f[m]??1)*(1+x.valor/100)});for(const m in f)if(+m<ult)o[m]=(f[m]-1)*100}),
+  pega('ipca',433,at-1,(L,o)=>L.forEach(x=>{o[quem(x)]=+x.valor})),pega('pv',25,at,dia1),pega('pn',195,at,dia1)]);
+ if(mudou){try{localStorage.setItem(HK,JSON.stringify(HX))}catch(e){}renderAll()}}
 // IOF sobre o rendimento, por dia corrido; zero a partir do 30º dia
 const IOF=[96,93,90,86,83,80,76,73,70,66,63,60,56,53,50,46,43,40,36,33,30,26,23,20,16,13,10,6,3];
 const LIM=20000; // vendas de ações até este total no mês não pagam imposto
 const vendasMes=d=>S.vendas.filter(v=>v.tipo==='acoes'&&v.d.slice(0,7)===d.slice(0,7)).reduce((a,v)=>a+v.rec,0);
 const semHoje=it=>it.modo==='manual'&&(it.atual==null||it.atual==='');
-function bruto(it,d){const v=+it.valor||0;return it.modo==='manual'?(semHoje(it)?v:+it.atual||0):v*(1+taxaAno(it)/100)**(d/365)}
+let antigo=false; // true só para mostrar quanto dava a conta de antes, no aviso de recálculo
+const conf=it=>obj(it.conf)&&it.conf.v>0&&it.conf.d>=it.data?it.conf:null; // saldo bruto que a pessoa viu no banco: {v, d}
+function bruto(it,d){const v=+it.valor||0;if(it.modo==='manual')return semHoje(it)?v:+it.atual||0;if(antigo)return v*(1+taxaAno(it)/100)**(d/365);
+ const c=conf(it);return c?c.v*fator(it,d)/fator(it,dias(pd(it.data),pd(c.d))):v*fator(it,d)}
+const escala=(it,k)=>it.conf?{conf:{...it.conf,v:cent(it.conf.v*k)}}:{};
 const diasDe=it=>Math.max(0,dias(pd(it.data),hoje()));
 // vender todas as ações hoje caberia no limite de isenção?
 const acoesIsentas=()=>vendasMes(ymd(hoje()))+S.cart.reduce((a,x)=>a+(x.tipo==='acoes'?bruto(x,diasDe(x)):0),0)<=LIM;
@@ -1097,7 +1137,10 @@ function calc(it,ex=0){
  const ir=iof+(g-iof)*al;
  return{d,v,bruto:b,ir,iof,liq:b-ir,al};
 }
-function totais(){return S.cart.reduce((a,it)=>{const c=calc(it);a.v+=c.v;a.b+=c.bruto;a.l+=c.liq;return a},{v:0,b:0,l:0})}
+// em ações e em fundos imobiliários, o prejuízo de um desconta do lucro do outro (cr = imposto a menos)
+function totais(ex=0){const a={v:0,b:0,l:0,cr:0},N={};
+ S.cart.forEach(it=>{const c=calc(it,ex);a.v+=c.v;a.b+=c.bruto;a.l+=c.liq;if(it.tipo==='acoes'||it.tipo==='fii'){const n=N[it.tipo]||={g:0,ir:0,al:0};n.g+=c.bruto-c.v;n.ir+=c.ir;n.al=Math.max(n.al,c.al)}});
+ for(const n of Object.values(N))a.cr+=Math.max(0,n.ir-Math.max(0,n.g)*n.al);a.l+=a.cr;return a}
 // rosca: partes [{n,v,c}], com o valor no centro
 function rosca(P,tam,centro,esp=16){const R=60-esp/2,C=2*Math.PI*R,tot=P.reduce((a,p)=>a+p.v,0),vis=P.filter(p=>p.v>0);let off=0;
  return`<div class="rc" style="--s:${tam}px"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="${R}" fill="none" stroke="var(--line)" stroke-width="${esp}"/>${tot>0&&!S.hide?vis.map(p=>{const L=p.v/tot*C,g=vis.length>1?1.5:0,x=`<circle cx="60" cy="60" r="${R}" fill="none" stroke="${p.c}" stroke-width="${esp}" stroke-dasharray="${Math.max(.6,L-g).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}"><title>${p.n}: ${pct(p.v/tot*100,0)}</title></circle>`;off+=L;return x}).join(''):''}</svg><div>${centro}</div></div>`}
@@ -1123,17 +1166,17 @@ function renderCart0(f){
  const P=g>=0?[{n:'Você aplicou',v:T.v,c:'#f3f3f1'},{n:'Rendeu, já sem o imposto',v:g,c:'#34d399'},{n:'Imposto estimado',v:imp,c:'#a99f98'}]
   :[{n:'Sobraria hoje',v:T.l,c:'#f3f3f1'},...(imp>0?[{n:'Imposto estimado',v:imp,c:'#a99f98'}]:[]),{n:`Perda sobre os ${hv(T.v)} aplicados`,v:-g,c:'#ff8a4d'}];
  const t=S.hide?'R$ ••••':brl2(T.l);
- $('kpis').innerHTML=`<div class="dn">${rosca(P,230,`<span>Se resgatar hoje</span><b style="font-size:${Math.min(27,300/t.length)}px">${t}</b>${T.v&&!S.hide?`<span class="${g<0?'gd':'gu'}">${g>=0?'+':'−'}${pct(Math.abs(g/T.v*100))}</span>`:''}`,13)}<div style="flex:1 1 210px">${legenda(P,p=>hv(p.v))}<p class="note">${n?`Antes do imposto, vale ${hv(T.b)}.${!S.hide&&S.cart.some(x=>x.tipo==='acoes')?acoesIsentas()?' Suas ações entram sem imposto: vender tudo ainda caberia no limite de R$ 20 mil por mês.':' Suas ações entram com 15% sobre o ganho: vender tudo passaria do limite de R$ 20 mil por mês. Vendendo aos poucos, pode ser isento.':''}`:'Adicione uma aplicação e o círculo mostra quanto é seu, quanto rendeu e quanto vai de imposto.'}</p></div></div>`;
+ $('kpis').innerHTML=`<div class="dn">${rosca(P,230,`<span>Se resgatar hoje</span><b style="font-size:${Math.min(27,300/t.length)}px">${t}</b>${T.v&&!S.hide?`<span class="${g<0?'gd':'gu'}">${g>=0?'+':'−'}${pct(Math.abs(g/T.v*100))}</span>`:''}`,13)}<div style="flex:1 1 210px">${legenda(P,p=>hv(p.v))}<p class="note">${n?`Antes do imposto, vale ${hv(T.b)}.${!S.hide&&S.cart.some(x=>x.tipo==='acoes')?acoesIsentas()?' Suas ações entram sem imposto: vender tudo ainda caberia no limite de R$ 20 mil por mês.':' Suas ações entram com 15% sobre o ganho: vender tudo passaria do limite de R$ 20 mil por mês. Vendendo aos poucos, pode ser isento.':''}${!S.hide&&T.cr>=1?` O prejuízo de uns desconta do lucro de outros do mesmo tipo: ${brl2(T.cr)} a menos de imposto.`:''}`:'Adicione uma aplicação e o círculo mostra quanto é seu, quanto rendeu e quanto vai de imposto.'}</p></div></div>`;
  if(!n){$('lista').innerHTML='<div class="empty"><p>Nenhuma aplicação ainda. Você precisa de três coisas: onde aplicou, quanto e em que dia.</p><div class="fbtns"><button class="btn" type="button" data-vz="1">Adicionar a primeira</button><button class="btn ghost" type="button" data-vz="2">Ver um exemplo preenchido</button></div></div>';$('alloc').innerHTML='<p class="note">Aqui você vai ver como seu dinheiro se divide entre CDB, Tesouro, ações e outros tipos.</p>';return}
  const rows=S.cart.map(it=>({it,c:calc(it)})).sort((a,b)=>b.c.liq-a.c.liq),pc=partes(rows.map(x=>x.c.liq));
  $('lista').innerHTML=rows.map(({it,c},ix)=>{const g=c.liq-c.v,k=tipo(it.tipo).k,cot=it.qtd&&COT[it.tipo],aberto=compraId===it.id,C=it.compras||[],id=esc(it.id),nm=esc(it.nome),f=T.l>0?c.liq/T.l:0;
   const rend=it.modo==='manual'?idade(it).t:it.modo==='cdi'?`${nf(+it.taxa||0,0,2)}% do CDI`:it.modo==='pre'?`${pct(+it.taxa)} a.a.`:it.modo==='ipca'?`IPCA + ${pct(+it.taxa)}`:'regra da poupança';
-  return`<article class="ac" id="ap-${esc(it.id)}" tabindex="-1">${rosca([{n:'Parte da carteira',v:f,c:TC[k]},{n:'Restante',v:1-f,c:'var(--line)'}],68,`<b>${S.hide?'••':pc[ix]+'%'}</b>`,13)}<div><h3>${esc(it.nome)}</h3><div class="i">${tipo(it.tipo).n}, ${rend}.${it.qtd&&!S.hide&&COT[it.tipo]?` ${un(it.tipo,+it.qtd)} × ${preco(cent(it.valor/it.qtd))}.`:''} Aplicou ${hv(c.v)} ${c.d===0?'hoje':`há ${c.d} ${c.d===1?'dia':'dias'}`}.</div></div><div class="v">${hv(c.liq)}${ganho(it,c)}</div><div class="acts">${cot?`<button type="button" class="pri" data-cp="${id}" aria-expanded="${aberto&&acao==='compra'}" aria-label="Comprar mais ${nm}">Comprar mais</button>`:''}<button type="button" data-vd="${id}" aria-expanded="${aberto&&acao==='venda'}" aria-label="${cot?'Vender':'Resgatar'} ${nm}">${cot?'Vender':'Resgatar'}</button><button type="button" data-ed="${id}" aria-label="Editar ${nm}">Editar</button><button type="button" data-del="${id}" aria-label="Excluir ${nm}">Excluir</button></div>${aberto?acao==='venda'?formVenda(it):cot?formCompra(it):'':''}${C.length>1&&cot?`<details class="hs" id="hs-${id}"><summary>${C.length} compras</summary><ul>${C.map((x,i)=>`<li><span>${pd(x.d).toLocaleDateString('pt-BR')}</span>${S.hide?'':`${un(it.tipo,+x.q)} × ${preco(+x.p)}`}<b>${hv(x.q*x.p)}</b><button type="button" data-ce="${i}" data-a="${id}" aria-label="Corrigir compra de ${pd(x.d).toLocaleDateString('pt-BR')}">Corrigir</button><button type="button" data-cr="${i}" data-a="${id}" aria-label="Remover compra de ${pd(x.d).toLocaleDateString('pt-BR')}">Remover</button></li>`).join('')}</ul></details>`:''}</article>`}).join('')+'<p class="note">O círculo mostra quanto cada aplicação pesa na sua carteira.</p>';
+  return`<article class="ac" id="ap-${esc(it.id)}" tabindex="-1">${rosca([{n:'Parte da carteira',v:f,c:TC[k]},{n:'Restante',v:1-f,c:'var(--line)'}],68,`<b>${S.hide?'••':pc[ix]+'%'}</b>`,13)}<div><h3>${esc(it.nome)}</h3><div class="i">${tipo(it.tipo).n}, ${rend}.${it.qtd&&!S.hide&&COT[it.tipo]?` ${un(it.tipo,+it.qtd)} × ${preco(cent(it.valor/it.qtd))}.`:''} Aplicou ${hv(c.v)} ${c.d===0?'hoje':`há ${c.d} ${c.d===1?'dia':'dias'}`}.${it.modo!=='manual'&&conf(it)?` Segue o saldo do banco de ${pd(it.conf.d).toLocaleDateString('pt-BR')}.`:''}</div></div><div class="v">${hv(c.liq)}${ganho(it,c)}</div><div class="acts">${cot?`<button type="button" class="pri" data-cp="${id}" aria-expanded="${aberto&&acao==='compra'}" aria-label="Comprar mais ${nm}">Comprar mais</button>`:''}<button type="button" data-vd="${id}" aria-expanded="${aberto&&acao==='venda'}" aria-label="${cot?'Vender':'Resgatar'} ${nm}">${cot?'Vender':'Resgatar'}</button>${it.modo==='manual'?'':`<button type="button" data-bc="${id}" aria-expanded="${aberto&&acao==='banco'}" aria-label="Valor do banco para ${nm}">Valor do banco</button>`}<button type="button" data-ed="${id}" aria-label="Editar ${nm}">Editar</button><button type="button" data-del="${id}" aria-label="Excluir ${nm}">Excluir</button></div>${aberto?acao==='banco'?formBanco(it):acao==='venda'?formVenda(it):cot?formCompra(it):'':''}${C.length>1&&cot?`<details class="hs" id="hs-${id}"><summary>${C.length} compras</summary><ul>${C.map((x,i)=>`<li><span>${pd(x.d).toLocaleDateString('pt-BR')}</span>${S.hide?'':`${un(it.tipo,+x.q)} × ${preco(+x.p)}`}<b>${hv(x.q*x.p)}</b><button type="button" data-ce="${i}" data-a="${id}" aria-label="Corrigir compra de ${pd(x.d).toLocaleDateString('pt-BR')}">Corrigir</button><button type="button" data-cr="${i}" data-a="${id}" aria-label="Remover compra de ${pd(x.d).toLocaleDateString('pt-BR')}">Remover</button></li>`).join('')}</ul></details>`:''}</article>`}).join('')+'<p class="note">O círculo mostra quanto cada aplicação pesa na sua carteira.</p>';
  $('alloc').innerHTML=tipoRosca(porTipo(rows),170);
 }
 // ganho de uma aplicação; avisa quando falta o preço ou quando já saiu imposto
 const ganho=(it,c,curto)=>{if(S.hide)return'';if(semHoje(it))return'<small class="sp">falta o preço de hoje</small>';const g=c.liq-c.v;return`<small class="${g>=0?'up':'down'}">${g>=0?'+':'−'}${brl2(Math.abs(g))}${c.ir>=.005&&!curto?' sem o imposto':''}</small>`};
-function novaAp(){if(editId)resetForm();$('pForm').classList.add('on');$('cNome').focus()}
+function novaAp(){quieto();if(editId)resetForm();$('pForm').classList.add('on');$('cNome').focus()}
 $('cNova').addEventListener('click',novaAp);
 let editId=null;
 // papéis comprados por quantidade: ações, fundos imobiliários e exterior
@@ -1165,7 +1208,8 @@ const formCompra=it=>{const x=compraI==null?null:comprasDe(it)[compraI],k=COT[it
 const formVenda=it=>{const h=ymd(hoje()),k=it.qtd&&COT[it.tipo],D=`<div><label for="zD">Data ${k?'da venda':'do resgate'}</label><input class="fld" id="zD" type="date" value="${h}" min="${it.data}" max="${h}" required></div>`,B=`<p class="err" id="zE" role="alert"></p><div class="fbtns"><button class="btn" type="submit">${k?'Registrar venda':'Registrar resgate'}</button><button class="btn ghost" type="button" data-cx="1">Cancelar</button></div></form>`;
  return`<form class="lf" data-k="v-${esc(it.id)}" autocomplete="off"><div class="formrow">`+(k?`<div><label for="zQ">${k.lq} vendeu</label><input class="fld" id="zQ" type="text" inputmode="decimal" data-n="qtd" data-d="${k.d}" data-pos placeholder="0" required></div><div><label for="zP">Preço da venda (R$)</label><input class="fld" id="zP" type="text" inputmode="decimal" data-n="brl" data-d="4" data-pos placeholder="0,00" required></div>${D}<div><button class="btn ghost" type="button" data-zt="1">Vendi tudo</button></div></div><div class="demo" id="zR" role="status"></div>`
  :`<div><label for="zV">Quanto caiu na conta (R$)</label><input class="fld" id="zV" type="text" inputmode="decimal" data-n="brl" data-pos placeholder="0,00" required></div>${D}</div><label class="chk"><input type="checkbox" id="zT"> Resgatei tudo</label>${S.hide?'':`<p class="note">Pela estimativa do app, hoje sobrariam ${brl2(calc(it).liq)}, já sem o imposto. Use o valor que o banco pagou.</p>`}`)+B};
-const MIND='1990-01-01';
+const formBanco=it=>{const h=ymd(hoje());return`<form class="lf" data-k="b-${esc(it.id)}" autocomplete="off"><div class="formrow"><div><label for="bV">Saldo bruto no banco (R$)</label><input class="fld" id="bV" type="text" inputmode="decimal" data-n="brl" data-pos placeholder="0,00" required></div><div><label for="bD">Data desse saldo</label><input class="fld" id="bD" type="date" value="${h}" min="${it.data}" max="${h}" required></div></div><p class="note">Copie o valor antes do imposto. O app continua a conta a partir dele, sem mudar o que você aplicou nem a data.${S.hide?'':` Hoje o app calcula ${brl2(calc(it).bruto)}.`}</p><p class="err" id="bE" role="alert"></p><div class="fbtns"><button class="btn" type="submit">Usar este valor</button>${conf(it)?'<button class="btn ghost" type="button" data-bx="1">Voltar à estimativa</button>':''}<button class="btn ghost" type="button" data-cx="1">Cancelar</button></div></form>`};
+const MIND='1995-01-01';
 const vendasDe=(id,V=S.vendas)=>V.filter(v=>v.ap===id&&v.q);
 // refaz quantidade, custo e preço médio a partir das compras e vendas, em ordem de data; null se faltar papel em alguma data
 function refaz(it,V=S.vendas){let q=0,v=0;const C=comprasDe(it),custo={};
@@ -1181,17 +1225,21 @@ const foca=id=>{const e=$(id);if(e){e.focus({preventScroll:true});e.scrollIntoVi
 function renderVendas(){const V=[...S.vendas].reverse().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0),t=V.reduce((a,v)=>a+v.rec-v.custo,0);$('pVen').hidden=!V.length;if(!V.length)return;
  $('venT').innerHTML=S.hide?'':`Resultado somado: ${res(t)}`;
  $('ven').innerHTML=V.map(v=>{const g=v.rec-v.custo;return`<li><span>${pd(v.d).toLocaleDateString('pt-BR')}</span><strong>${esc(v.nome)}</strong>${S.hide?'':`<span>${v.q&&COT[v.tipo]?`${un(v.tipo,v.q)} × ${preco(v.p)}`:'resgate'}</span>`}<b>${hv(v.rec)}${S.hide?'':`<small class="${g<0?'down':'up'}">${g<0?'−':'+'}${brl2(Math.abs(g))}</small>`}</b><button type="button" data-vr="${esc(v.id)}" aria-label="Remover ${v.q?'venda':'resgate'} de ${esc(v.nome)}">Remover</button></li>`}).join('')}
-$('ven').addEventListener('click',e=>{const b=e.target.closest('[data-vr]');if(!b)return;const v=S.vendas.find(x=>x.id===b.dataset.vr);if(!v)return;const volta=foto(),it=S.cart.find(x=>x.id===v.ap);let V=S.vendas.filter(x=>x!==v);
+$('ven').addEventListener('click',e=>{const b=e.target.closest('[data-vr]');if(!b)return;const v=S.vendas.find(x=>x.id===b.dataset.vr);if(!v)return;const volta=foto(),it=S.cart.find(x=>x.id===v.ap);let V=S.vendas.filter(x=>x!==v),volto=!!it;
  if(it&&v.q){const n=refaz(it,V);if(n){troca(n.it);V=n.V}}
- else if(it)troca({...it,valor:cent(it.valor+v.custo),atual:it.atual==null?it.atual:cent(it.atual+(v.da||0))});
- else if(v.antes)S.cart=[...S.cart,v.antes];
- S.vendas=V;pronto();$('pVen').hidden?$('hLista').focus():$('pVen').querySelector('summary').focus();toast(`${v.q?'Venda':'Resgate'} de “${v.nome}” removid${v.q?'a':'o'}${it||v.antes?', e o valor voltou para a carteira':''}.`,volta)});
-function editarAp(id,foco='cNome'){const it=S.cart.find(x=>x.id===id);if(!it)return;editId=it.id;$('pForm').classList.add('on');$('cImp').value=it.imp||'reg';
+ else if(it)troca({...it,...escala(it,it.valor>0?(it.valor+v.custo)/it.valor:1),valor:cent(it.valor+v.custo),atual:it.atual==null?it.atual:cent(it.atual+(v.da||0))});
+ else{ // a posição estava zerada: parte de como ela era antes da venda final e refaz a conta com as vendas que ficaram
+  const w=v.antes?v:V.find(x=>x.ap===v.ap&&x.antes),b=w&&w.antes;let n=null;
+  if(b&&v.q){const r=refaz(b,V);if(r&&r.it.qtd>0){n=r.it;V=r.V}}
+  else if(b)n=w===v?b:{...b,...escala(b,b.valor>0?v.custo/b.valor:1),valor:v.custo,atual:b.atual==null?b.atual:v.da||0};
+  if(n){S.cart=[...S.cart,n];volto=true;V=V.map(x=>{if(x.id!==w.id)return x;const{antes,...r}=x;return r})}}
+ S.vendas=V;pronto();$('pVen').hidden?$('hLista').focus():$('pVen').querySelector('summary').focus();toast(`${v.q?'Venda':'Resgate'} de “${v.nome}” removid${v.q?'a':'o'}${volto?', e o valor voltou para a carteira':''}.`,volta)});
+function editarAp(id,foco='cNome'){quieto();const it=S.cart.find(x=>x.id===id);if(!it)return;editId=it.id;$('pForm').classList.add('on');$('cImp').value=it.imp||'reg';
   $('cNome').value=it.nome;$('cTipo').value=it.tipo;$('cModo').value=it.modo;$('cPor').value=it.qtd?'qtd':'valor';$('cQtd').dataset.d=COT[it.tipo]?.d??0;put('cQtd',it.qtd);put('cPreco',it.qtd?it.valor/it.qtd:'');put('cHoje',it.hoje);put('cValor',it.valor);$('cData').value=it.data;put('cTaxa',it.taxa||'');put('cAtual',it.modo==='manual'?it.atual:'');modoUI();trava(it);limites();
   $('fTit').textContent='Editar aplicação';$('fOk').textContent='Salvar';$('fCancel').textContent='Cancelar edição';$('fCancel').classList.remove('soCel');$(foco).focus()}
 // com várias compras ou vendas, quantidade e preço médio são calculados: corrige-se cada lançamento
 function trava(it){const t=!!(it&&it.qtd&&(it.compras?.length>1||vendasDe(it.id).length));['cQtd','cPreco','cData'].forEach(i=>$(i).readOnly=t);['cTipo','cPor'].forEach(i=>$(i).disabled=t);$('cTrava').hidden=!t}
-function limites(){$('cData').min=MIND;$('cData').max=ymd(hoje());const a=hoje();a.setDate(a.getDate()+1);const m=S.metas.find(x=>x.id===editMeta);$('mData').min=m&&m.data<ymd(a)?m.data:ymd(a)}
+function limites(){{const e=S.cart.find(x=>x.id===editId);$('cData').min=e&&e.data<MIND?e.data:MIND}$('cData').max=ymd(hoje());const a=hoje();a.setDate(a.getDate()+1);const m=S.metas.find(x=>x.id===editMeta);$('mData').min=m&&m.data<ymd(a)?m.data:ymd(a)}
 const nomeOk=i=>{const e=$(i);e.setCustomValidity(e.value.trim()?'':'Escreva um nome.');return e.reportValidity()};
 ['cNome','mNome'].forEach(i=>$(i).addEventListener('input',()=>$(i).setCustomValidity('')));
 function modoUI(){const m=$('cModo').value,k=$('cTipo').value,co=COT[k],q=porQtd();
@@ -1204,7 +1252,11 @@ function modoUI(){const m=$('cModo').value,k=$('cTipo').value,co=COT[k],q=porQtd
 function resetForm(){editId=null;$('fCart').reset();$('cNome').setCustomValidity('');trava();limites();$('pForm').classList.remove('on');$('cTipo').value='cdb';$('cData').value=ymd(hoje());tipoDefaults();$('fTit').textContent='Adicionar aplicação';$('fOk').textContent='Adicionar';$('fCancel').textContent='Fechar';$('fCancel').classList.add('soCel')}
 function tipoDefaults(){const t=tipo($('cTipo').value);$('cModo').value=t.modo;put('cTaxa',t.taxa);modoUI()}
 $('cPor').addEventListener('change',modoUI);$('cTipo').addEventListener('change',tipoDefaults);$('cModo').addEventListener('change',modoUI);
-$('fCart').addEventListener('submit',e=>{e.preventDefault();limites();if(!nomeOk('cNome')||!$('fCart').reportValidity())return;
+// taxa fora do comum: pergunta uma vez antes de aceitar
+function taxaOk(){const e=$('cTaxa'),v=num(e),m=$('cModo').value;if($('wTaxa').hidden)return true;const pct1=nf(v,0,2)+'%',n=m==='cdi'?'do CDI':'ao ano';
+ const ruim=v<0||v>(m==='cdi'?1000:200),raro=m==='cdi'?v<50||v>200:v>(m==='pre'?30:15);if(!ruim&&(!raro||e.dataset.ok===e.value))return true;
+ e.setCustomValidity(ruim?`${pct1} ${n} não é uma taxa possível. Confira no banco.`:`${pct1} ${n} é fora do comum. Se estiver certo, toque em “${$('fOk').textContent}” de novo.`);e.reportValidity();e.setCustomValidity('');if(!ruim)e.dataset.ok=e.value;return false}
+$('fCart').addEventListener('submit',e=>{e.preventDefault();limites();if(!nomeOk('cNome')||!$('fCart').reportValidity()||!taxaOk())return;
  const h0=ymd(hoje()),old=S.cart.find(x=>x.id===editId),antes=S.cart.length,man=$('cModo').value==='manual',at=num('cAtual')||0;
  let it={id:old?old.id:uid(),nome:$('cNome').value.trim(),tipo:$('cTipo').value,modo:$('cModo').value,valor:num('cValor')||0,data:$('cData').value,taxa:num('cTaxa')||0,
   // a data do valor só muda quando o valor muda
@@ -1218,6 +1270,7 @@ $('fCart').addEventListener('submit',e=>{e.preventDefault();limites();if(!nomeOk
   else Object.assign(it,{modo:'manual',taxa:0,qtd:q,valor:igual?old.valor:cent(q*p),data:preso?old.data:it.data,compras:preso?comprasDe(old):[{d:it.data,q,p}],hoje:ref.hoje,atual:ref.hoje?cent(q*ref.hoje):null,atualEm:ref.em});
   // o preço de hoje vale para todas as compras do mesmo papel
   if(h>0)irm.filter(x=>x.id!==it.id).forEach(x=>troca({...x,hoje:h,atual:cent(x.qtd*h),atualEm:ref.em}))}
+ if(old?.conf&&it.modo!=='manual'&&['valor','data','modo','taxa','tipo'].every(k=>old[k]===it[k]))it.conf=old.conf;
  if(old)troca(it);else if(!S.cart.some(x=>x.id===it.id))S.cart=[...S.cart,it];
  resetForm();if(save())toast(msg+(S.hide?'':` Total da carteira: ${brl2(totais().l)}.`));renderAll();foca('ap-'+it.id);
  if(!antes)try{navigator.storage?.persist?.()}catch(x){}});
@@ -1227,11 +1280,13 @@ $('lista').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  if(D.ed)editarAp(D.ed);
  if(D.cp){abre(D.cp,'compra');$('xQ')?.focus()}
  if(D.vd){abre(D.vd,'venda');($('zQ')||$('zV'))?.focus()}
+if(D.bc){abre(D.bc,'banco');$('bV')?.focus()}
+ if(D.bx&&it){const{conf:_,...r}=it;troca(r);pronto();foca('ap-'+it.id);toast(`“${it.nome}” voltou para a estimativa do app.`,volta)}
  if(D.ce){abre(D.a,'compra',+D.ce);if(compraId){$('lista').dispatchEvent(new Event('input'));$('xQ').focus()}}
  if(D.cr&&it){const n=refaz({...it,compras:comprasDe(it).filter((x,i)=>i!==+D.cr)});if(!n||!(n.it.qtd>0)){toast('Essa compra não pode sair: você já registrou a venda desses papéis.');return}
   troca(n.it);S.vendas=n.V;pronto();foca('ap-'+it.id);toast(`Compra removida de “${it.nome}”.`,volta)}
  if(D.zt&&it){put('zQ',it.qtd);$('lista').dispatchEvent(new Event('input'));$('zP').focus()}
- if(D.cx){const i=compraId,a=acao;compraId=compraI=null;renderCart(1);$('lista').querySelector(`[data-${a==='venda'?'vd':'cp'}="${CSS.escape(i)}"]`)?.focus()}
+ if(D.cx){const i=compraId,a=acao;compraId=compraI=null;renderCart(1);$('lista').querySelector(`[data-${a==='banco'?'bc':a==='venda'?'vd':'cp'}="${CSS.escape(i)}"]`)?.focus()}
  if(D.del){const x=S.cart.find(y=>y.id===D.del);if(!x)return;const L=[...$('lista').querySelectorAll('.ac')].map(y=>y.id),p=L.indexOf('ap-'+x.id),viz=L[p+1]||L[p-1];
   S.cart=S.cart.filter(y=>y!==x);if(editId===x.id)resetForm();if(compraId===x.id)compraId=null;save();renderAll();viz?foca(viz):$('hLista').focus();
   toast(`“${x.nome}” excluída.`,()=>{volta();foca('ap-'+x.id)})}
@@ -1243,6 +1298,9 @@ $('lista').addEventListener('input',()=>{const it=S.cart.find(x=>x.id===compraId
   $('zR').innerHTML=q>0&&p>0?`<div class="tt1"><span>${un(it.tipo,q)} × ${preco(p)}</span><b>${brl2(r)}</b></div>${S.hide?'':`<div><span>${g<0?'Perda':'Lucro'} sobre o preço médio</span>${res(cent(g),it.valor*q/it.qtd)}</div>`}<p class="note">${g<=0?'Sem lucro, não há imposto nesta venda.':it.tipo==='acoes'?m<=LIM?'Suas vendas de ações neste mês ficam dentro de R$ 20 mil: em venda comum, o lucro é isento.':`Suas vendas de ações neste mês passam de R$ 20 mil: separe perto de ${brl2(g*.15)} para o imposto (DARF).`:`Separe perto de ${brl2(g*(it.tipo==='fii'?.2:.15))} para o imposto.`}</p>`:''}
  if($('zT')&&$('zT').checked&&!$('zV').value)put('zV',cent(calc(it).liq))});
 $('lista').addEventListener('submit',e=>{e.preventDefault();const it=S.cart.find(x=>x.id===compraId);if(!it)return;const volta=foto(),erro=(i,t,c)=>{$(i).textContent=t;$(c).focus()};
+ if(acao==='banco'){const v=num('bV'),d=$('bD').value;if(!(v>0&&d))return;const c=(+it.valor||0)*fator(it,Math.max(0,dias(pd(it.data),pd(d)))),r=v/c;
+  if((r<.6||r>1.5)&&e.target.dataset.ok!==`${v}`){e.target.dataset.ok=`${v}`;return erro('bE',`Está longe da estimativa para essa data${S.hide?'':`, de ${brl2(c)}`}. Se o número do banco for esse mesmo, toque de novo em “Usar este valor”.`,'bV')}
+  troca({...it,conf:{v:cent(v),d}});pronto();foca('ap-'+it.id);toast(`“${it.nome}” agora segue o saldo do banco.`,volta);return}
  if(acao==='compra'){const q=num('xQ'),p=num('xP'),d=$('xD').value,C=comprasDe(it),i=compraI;if(!(q>0&&p>0&&d))return;
   const n=refaz({...it,compras:i==null?[...C,{d,q,p}]:C.map((x,j)=>j===i?{d,q,p}:x)});if(!n||!(n.it.qtd>0))return erro('xE','Com esses números, você teria vendido mais do que comprou. Confira a quantidade e a data.','xQ');
   troca(n.it);S.vendas=n.V;pronto();foca('ap-'+it.id);toast(i==null?`Compra ${S.hide?'':`de ${un(it.tipo,q)} `}somada em “${it.nome}”.`:`Compra de “${it.nome}” corrigida.`,volta);return}
@@ -1254,7 +1312,7 @@ $('lista').addEventListener('submit',e=>{e.preventDefault();const it=S.cart.find
  else{v.d=$('zD').value;v.rec=num('zV');if(!(v.rec>0&&v.d))return;const L=calc(it,-Math.max(0,dias(pd(v.d),hoje()))).liq,tudo=$('zT').checked;
   if(!tudo&&v.rec>=L)return erro('zE',`${S.hide?'O valor passa da estimativa do app':`O app estima ${brl2(L)} nessa data, e você digitou mais`}. Se resgatou tudo, marque “Resgatei tudo”.`,'zT');
   const f=tudo?1:v.rec/L;v.custo=cent(it.valor*f);v.da=it.atual==null?0:cent(it.atual*f);
-  if(tudo){S.cart=S.cart.filter(x=>x!==it);v.antes=it}else troca({...it,valor:cent(it.valor-v.custo),atual:it.atual==null?it.atual:cent(it.atual-v.da)});S.vendas=[...S.vendas,v]}
+  if(tudo){S.cart=S.cart.filter(x=>x!==it);v.antes=it}else troca({...it,...escala(it,1-f),valor:cent(it.valor-v.custo),atual:it.atual==null?it.atual:cent(it.atual-v.da)});S.vendas=[...S.vendas,v]}
  pronto();$('ap-'+it.id)?foca('ap-'+it.id):$('hLista').focus();toast(`${v.q?'Venda':'Resgate'} de “${it.nome}” registrad${v.q?'a':'o'}.`,volta)});
 // Esc fecha o que estiver aberto
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const l=e.target.closest?.('.lf');if(l){l.querySelector('[data-cx],[data-lx]')?.click();return}
@@ -1278,7 +1336,7 @@ function confereCopia(t){let j;try{j=JSON.parse(t)}catch(e){throw'Isso não é u
  if(!obj(j)||!Array.isArray(j.cart)||!Array.isArray(j.metas))throw'Isso não é uma cópia do Rendivo, ou veio cortado.';
  const n=v=>typeof v==='number'&&isFinite(v),dt=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&ymd(pd(s))===s,tx=s=>typeof s==='string'&&!!s.trim(),op=(v,f)=>v==null||f(v),ids=new Set(),id=x=>{const i=tx(x.id)&&!ids.has(x.id)?x.id:uid();ids.add(i);return i};
  const compra=x=>obj(x)&&dt(x.d)&&n(x.q)&&x.q>0&&n(x.p)&&x.p>=0;
- const apl=x=>obj(x)&&tx(x.nome)&&TIPOS.some(t=>t.k===x.tipo)&&['cdi','pre','ipca','poup','manual'].includes(x.modo)&&n(x.valor)&&x.valor>=0&&dt(x.data)&&op(x.taxa,n)&&op(x.atual,n)&&op(x.hoje,n)&&op(x.atualEm,dt)&&op(x.qtd,v=>n(v)&&v>0)&&op(x.imp,v=>['isento','reg','r15','fii'].includes(v))&&op(x.compras,c=>Array.isArray(c)&&c.every(compra));
+ const apl=x=>obj(x)&&tx(x.nome)&&TIPOS.some(t=>t.k===x.tipo)&&['cdi','pre','ipca','poup','manual'].includes(x.modo)&&n(x.valor)&&x.valor>=0&&x.valor<1e13&&dt(x.data)&&op(x.taxa,v=>n(v)&&v>-100&&v<=1e4)&&op(x.conf,c=>obj(c)&&n(c.v)&&c.v>0&&c.v<1e13&&dt(c.d))&&op(x.atual,n)&&op(x.hoje,n)&&op(x.atualEm,dt)&&op(x.qtd,v=>n(v)&&v>0)&&op(x.imp,v=>['isento','reg','r15','fii'].includes(v))&&op(x.compras,c=>Array.isArray(c)&&c.every(compra));
  const lista=(L,ok,nome)=>L.map((x,i)=>{if(!ok(x))throw`Há um problema ${nome} número ${i+1} desta cópia.`;return{...x,id:id(x)}});
  return{cart:lista(j.cart,apl,'na aplicação'),
   metas:lista(j.metas,x=>obj(x)&&tx(x.nome)&&n(x.alvo)&&dt(x.data)&&op(x.ini,n)&&op(x.taxa,n)&&op(x.iniEm,dt)&&op(x.lanc,l=>Array.isArray(l)&&l.every(y=>obj(y)&&n(y.v)&&dt(y.d))),'na meta').map(m=>({...m,iniEm:m.iniEm||ymd(hoje())})),
@@ -1704,10 +1762,10 @@ function homeSaldo(){
  $('hBal').innerHTML=S.hide?t:esc(t.slice(0,i))+'<small>'+esc(t.slice(i))+'</small>';
  $('hChg').innerHTML=!n?'Adicione sua primeira aplicação e acompanhe aqui quanto ela vale, já sem o imposto.':S.hide?'Ganho ou perda escondido':Math.abs(g)<.005?falta?'O ganho aparece quando você informar o preço de hoje.':'Sem ganho nem perda desde que você aplicou':`<b class="${g>0?'gu':'gd'}">${g>0?'Ganho':'Perda'} de ${brl2(Math.abs(g))}</b>${T.v?` (${g>0?'+':'−'}${pct(Math.abs(g/T.v*100))})`:''} desde que você aplicou`;
  $('hBrk').innerHTML=`<div><dt>Você aplicou</dt><dd>${hv(T.v)}</dd></div><div><dt>Antes do imposto</dt><dd>${hv(T.b)}</dd></div><div><dt>${gb('Imposto estimado')}</dt><dd>${hv(T.b-T.l)}</dd></div>`;
- $('hCalc').textContent=(fixa?`Estimativa com ${taxasTxt()}.`:'Total com os valores que você informou.')+(txEstado==='erro'&&fixa?' Não consegui atualizar agora.':'');
+ $('hCalc').textContent=(fixa?`Estimativa com o CDI e a inflação de cada mês. No mês atual, ${taxasTxt()}.`:'Total com os valores que você informou.')+(txEstado==='erro'&&fixa?' Não consegui atualizar agora.':'');
  $('hRetry').hidden=!(txEstado==='erro'&&fixa);
  if(fixa){
-  const P=[];for(let m=0;m<=12;m++)P.push(S.cart.reduce((a,it)=>a+calc(it,Math.round(m*365/12)).liq,0));
+  const P=[];for(let m=0;m<=12;m++)P.push(totais(Math.round(m*365/12)).l);
   const up=P[0]?(P[12]/P[0]-1)*100:0,f=hoje();f.setFullYear(f.getFullYear()+1);
   $('hCard').innerHTML=`<h2>Projeção para daqui a 12 meses</h2><div class="proj">${hv(P[12])}</div><p>${S.hide?'':`<b class="${up>=0?'gu':'gd'}" style="font-weight:500">${up>=0?'+':'−'}${pct(Math.abs(up),1)}</b> depois do imposto, se`}${S.hide?'Se':''} as taxas não mudarem.${manual?' Os valores que você informa ficam parados na conta.':''}</p>${S.hide?'':spark(P)+`<div class="ends"><span>Hoje<b>${brl(P[0])}</b></span><span>${mesAno(f)}<b>${brl(P[12])}</b></span></div>`}`;
  }
@@ -1770,6 +1828,7 @@ paintTheme();
 // avisos: cada exclusão ou lançamento pode ser desfeito, do mais novo para o mais antigo
 let desfazer=[];
 function mostra(t,rot){$('toastTxt').textContent=t;$('toastBtn').hidden=!rot;$('toastBtn').textContent=rot||'';$('toast').hidden=false;tempo()}
+const quieto=()=>{if(!desfazer.length)$('toast').hidden=true};
 function tempo(){clearTimeout(toast.t);toast.t=setTimeout(()=>{const e=$('toast');if(e.matches(':hover')||e.contains(document.activeElement)){tempo();return}e.hidden=true;desfazer=[]},desfazer.length?10000:7000)}
 function toast(t,fn,rot='Desfazer'){if(fn)desfazer.push({t,fn,rot});else desfazer=[];mostra(t,fn&&rot)}
 $('toastBtn').addEventListener('click',()=>{const x=desfazer.pop();x&&x.fn();const y=desfazer[desfazer.length-1];if(y)mostra(y.t,y.rot);else if(!x||$('toastTxt').textContent===x.t)$('toast').hidden=true;
@@ -1779,8 +1838,13 @@ const copia=()=>JSON.stringify({app:'Rendivo',em:ymd(hoje()),cart:S.cart,metas:S
 function guardou(){S.bk=Date.now();save();renderDados();lembrete()}
 function baixarCopia(){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([copia()],{type:'application/json'}));a.href=u;a.download=`rendivo-copia-${ymd(hoje())}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3e4);guardou();toast('Cópia baixada. Guarde o arquivo fora deste aparelho, como no seu e-mail ou na nuvem.')}
 const diasCopia=()=>S.bk?Math.floor((Date.now()-S.bk)/864e5):null;
-function renderDados(){const d=diasCopia();$('bkSt').textContent=d==null?'Você ainda não guardou nenhuma cópia.':d===0?'Última cópia: hoje.':d===1?'Última cópia: ontem.':`Última cópia: há ${d} dias.`}
-function lembrete(){const d=diasCopia();$('hLemb').hidden=!(S.cart.length+S.metas.length>1&&(d==null||d>30)&&Date.now()>(S.bkAdia||0));$('hLembT').textContent=d==null?'Seus dados existem só neste aparelho. Guarde uma cópia para não perder tudo se o navegador for limpo.':`Sua última cópia tem ${d} dias. Guarde uma nova para não perder o que mudou.`}
+$('danifB').addEventListener('click',()=>{const k=danos().sort().pop();if(!k)return;const a=document.createElement('a'),u=URL.createObjectURL(new Blob([localStorage.getItem(k)],{type:'text/plain'}));a.href=u;a.download='rendivo-dados-originais.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3e4)});
+$('danifX').addEventListener('click',()=>{S.danOk=danos().length;save();renderDados();$('main').focus({preventScroll:true})});
+function renderDados(){$('danif').hidden=!travado&&danos().length<=(S.danOk||0);const d=diasCopia();$('bkSt').textContent=d==null?'Você ainda não guardou nenhuma cópia.':d===0?'Última cópia: hoje.':d===1?'Última cópia: ontem.':`Última cópia: há ${d} dias.`}
+// a conta mudou: mostra uma vez quanto dava antes e quanto dá agora
+function recalculo(){let v=false;if(!S.recalc){antigo=true;const a=totais().l;antigo=false;const b=totais().l;v=Math.abs(a-b)>=1;if(v)$('hRecT').innerHTML=`<b style="font-weight:500">Seu saldo foi recalculado.</b> Antes, o app usava a taxa de hoje para todo o período. Agora usa o CDI, a inflação e a poupança de cada mês.${S.hide?'':` O total passou de ${brl2(a)} para ${brl2(b)}.`} O que você lançou não mudou.`}$('hRec').hidden=!v;return v}
+$('hRecB').addEventListener('click',()=>{S.recalc=1;save();lembrete();$('main').focus({preventScroll:true})});
+function lembrete(){const d=diasCopia(),rec=recalculo();$('hLemb').hidden=rec||!(S.cart.length+S.metas.length>1&&(d==null||d>30)&&Date.now()>(S.bkAdia||0));$('hLembT').textContent=d==null?'Seus dados existem só neste aparelho. Guarde uma cópia para não perder tudo se o navegador for limpo.':`Sua última cópia tem ${d} dias. Guarde uma nova para não perder o que mudou.`}
 $('hLembS').addEventListener('click',baixarCopia);$('hLembN').addEventListener('click',()=>{S.bkAdia=Date.now()+7*864e5;save();lembrete();$('main').focus({preventScroll:true})});
 $('bkBaixa').addEventListener('click',baixarCopia);$('falhaB').addEventListener('click',baixarCopia);
 function renderAll(){renderDados();drawSim();renderCart();renderMetas();renderHome()}
@@ -1793,9 +1857,12 @@ function route(){const[h,sub]=location.hash.slice(1).split('/'),v=VIEWS.includes
  VIEWS.forEach(n=>$('v-'+n).hidden=n!==v);document.body.dataset.view=v;
  document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(v==='inicio')renderHome();if(v==='simulador')drawSim();if(v==='carteira')renderCart();if(v==='metas')renderMetas();if(v==='aprender')renderAprender(sub)}
-addEventListener('hashchange',()=>{route();scrollTo(0,0);if(location.hash.startsWith('#aprender/'))$('apH')?.focus({preventScroll:true});if(depois){const f=depois;depois=null;f()}});
+addEventListener('hashchange',()=>{quieto();route();scrollTo(0,0);if(location.hash.startsWith('#aprender/'))$('apH')?.focus({preventScroll:true});if(depois){const f=depois;depois=null;f()}});
 showTaxas();resetForm();resetMeta();route();renderAll();
-if(S.taxas.fonte!=='bcb'||Date.now()-(S.taxas.ts||0)>12*36e5)atualizar(false);
+const velhas=()=>S.taxas.fonte!=='bcb'||Date.now()-(S.taxas.ts||0)>12*36e5;
+velhas()?atualizar(false):buscaMeses();
+// app que ficou aberto de um dia para o outro
+let diaVisto=ymd(hoje());document.addEventListener('visibilitychange',()=>{if(document.hidden)return;const d=ymd(hoje());if(d!==diaVisto){diaVisto=d;renderAll()}if(velhas())atualizar(false)});
 if('serviceWorker'in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 }
 </script>
@@ -1884,7 +1951,7 @@ A.addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)
  if(c==='livre'&&!ler())entrar();
  if(c==='login')form(false);if(c==='criar')form(true);if(c==='volta')inicio(true);if(c==='esqueci')esqueci();
  if(c==='ver'){const i=$('cpS'),v=i.type==='password';i.type=v?'text':'password';if($('cpS2'))$('cpS2').type=i.type;b.textContent=v?'Ocultar':'Mostrar';b.setAttribute('aria-pressed',v)}
- if(c==='apagar'){if(b.dataset.ok){['appinv.v1',K].forEach(k=>localStorage.removeItem(k));location.reload()}else{b.dataset.ok=1;b.textContent='Toque de novo para apagar tudo'}}});
+ if(c==='apagar'){if(b.dataset.ok){['appinv.v1',K,...Object.keys(localStorage).filter(k=>k.startsWith('appinv.danificado'))].forEach(k=>localStorage.removeItem(k));location.reload()}else{b.dataset.ok=1;b.textContent='Toque de novo para apagar tudo'}}});
 // cabeçalho e Carteira
 function pinta(){const a=ler();$('sair').hidden=!a;
  $('acBox').innerHTML=a?'<p class="note">O app pede a senha sempre que é aberto neste aparelho. Para trocar ou tirar, confirme a senha atual.</p><label for="acS">Senha atual</label><input class="fld" id="acS" type="password" autocomplete="current-password"><div class="fbtns" style="margin-top:12px"><button class="btn ghost" type="button" data-ac="tirar">Tirar a senha</button></div>'

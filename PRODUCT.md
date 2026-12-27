@@ -21,9 +21,9 @@ Simulador, metas, taxas do dia e a seção Aprender existem hoje como apoio a es
 ## Operating Context
 
 - A pessoa registra à mão o que já aplicou. O app não se conecta a bancos nem corretoras.
-- Renda fixa: o valor de hoje é estimado com as taxas atuais.
+- Renda fixa: o valor de hoje é estimado com o CDI, a inflação e a poupança de cada mês (Banco Central). A pessoa pode informar o saldo bruto que o banco mostra, e a conta segue a partir dele.
 - Ações, fundos imobiliários e exterior: a pessoa informa o valor atual que aparece na corretora.
-- Selic, CDI e IPCA 12 meses vêm da API do Banco Central (séries SGS 432, 4389 e 13522).
+- Selic, CDI e IPCA 12 meses vêm da API do Banco Central (séries SGS 432, 4389 e 13522). Os índices de cada mês, desde 1995, ficam dentro do app (séries 12, 433, 25 e 195), e os meses novos são buscados e guardados no aparelho.
 
 ## Capabilities and Constraints
 
@@ -35,7 +35,7 @@ Como o app é hoje (observado no código):
 - Dados da carteira e das metas salvos só no aparelho (localStorage), com backup manual por copiar e colar.
 - Abre sem internet (`sw.js`). A versão do cache deve mudar a cada atualização do app.
 - Temas claro e escuro, e botão para esconder os valores.
-- As estimativas de renda fixa usam dias corridos, já consideram o IOF dos primeiros 30 dias e não consideram taxas do banco.
+- As estimativas de renda fixa usam os índices mensais, já consideram o IOF dos primeiros 30 dias e não consideram taxas do banco.
 
 O dono não marcou como regra fixa: dados só no aparelho, publicação gratuita e simples, e funcionamento sem internet. São características atuais; confirme antes de mudar qualquer uma delas.
 
