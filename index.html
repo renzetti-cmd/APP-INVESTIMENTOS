@@ -216,12 +216,12 @@ nav svg{width:18px;height:18px;flex:none}
 .fac h1{font-size:clamp(30px,4.2vw,55px);letter-spacing:-.04em;line-height:1.03;text-wrap:balance}
 .fac .tx0{padding-bottom:36px}
 .malha{display:block;width:calc(100% + 72px);margin-left:-72px;height:270px}
-@media(max-width:699px){.fac .wrap{grid-template-columns:minmax(0,1fr);gap:4px;padding-top:26px}.fac .tx0{padding:0}.malha{height:116px;width:calc(100% + 32px);margin-inline:-16px}}
+@media(max-width:699px){.fac .wrap{grid-template-columns:minmax(0,1fr);gap:4px;padding-top:26px}.fac .tx0{padding:0}.malha{height:132px;width:calc(100% + 32px);margin-inline:-16px}}
 .at2{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-size:15px;text-underline-offset:3px}
 .sem{margin:0 0 6px;font-size:16px;color:var(--mute)}
 .lemb{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:20px}.lemb p{margin:0;flex:1 1 300px}.lemb .acts1{margin:0}
 /* celular de quem já tem carteira: faixa menor, para o saldo e os botões aparecerem logo */
-@media(max-width:699px){.tem .fac .wrap{padding-top:14px;gap:2px}.tem .fac .oi{font-size:16px;margin-bottom:6px}.tem .fac h1{font-size:23px;line-height:1.12;letter-spacing:-.03em}.tem .malha{height:84px}.tem .hero{padding-top:16px}}
+@media(max-width:699px){.tem .fac .wrap{padding-top:14px;gap:2px}.tem .fac .oi{font-size:16px;margin-bottom:6px}.tem .fac h1{font-size:23px;line-height:1.12;letter-spacing:-.03em}.tem .malha{height:104px}.tem .hero{padding-top:16px}}
 /* saldo */
 .hero{padding:28px 0 36px}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px 48px;align-items:end}
@@ -907,16 +907,14 @@ function fios(cv,ler){
  function mede(){w=cv.clientWidth;h=cv.clientHeight;if(!w||!h)return false;
   const d=Math.min(2,devicePixelRatio||1),W=Math.round(w*d),H=Math.round(h*d);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
   g.setTransform(d,0,0,d,0,0);alvo=ler(w,h,N);return true}
- // tubo: a malha ganha profundidade. Cada fio dá a volta: atrás fica apagado e fino, na frente fica vivo
- function tubo(){const Z=alvo.fios,V=(2+3*at.q)*Math.PI*2,cor=g.createLinearGradient(0,0,w,0);alvo.cores.forEach((c,i)=>cor.addColorStop(i/(alvo.cores.length-1),c));
-  g.lineJoin=g.lineCap='round';
-  for(const frente of[false,true])for(let k=Z-1;k>=0;k--){const s=k%2?1:-1,f=(k>>1)*Math.PI*4/Z+fase*s,vd=k<2;let solto=true;
-   g.globalAlpha=frente?1:vd?.75:.55;g.strokeStyle=vd?alvo.espiral:cor;g.lineWidth=(vd?2.3:1.15)*(frente?1:.8);g.beginPath();
-   for(let i=0;i<N;i++){const a=f+s*V*i/(N-1),d=Math.cos(a)*s>=0,y=at.b[i]+(at.t[i]-at.b[i])*(.5+.5*Math.sin(a));
-    if(d===frente){solto?g.moveTo(at.x[i],y):g.lineTo(at.x[i],y);solto=false}else{if(!solto)g.lineTo(at.x[i],y);solto=true}}
-   g.stroke()}
-  g.globalAlpha=1}
- function pinta(){g.clearRect(0,0,w,h);if(!at||!alvo)return;if(alvo.tubo){tubo();return}const T=tinta();
+ // trama: malha solta da faixa do Início, com a linha verde por cima e um ponto perto do fim
+ function trama(){const Z=alvo.fios,V=Math.PI*6,fim=w-24;g.lineJoin='round';g.lineWidth=1;g.globalAlpha=alvo.alfa;
+  for(let k=0;k<Z;k++){const s=k%2?1:-1,f=k*2.39996+fase*s;g.strokeStyle=alvo.cores[k%alvo.cores.length];g.beginPath();
+   for(let i=0;i<N;i++){const y=at.b[i]+(at.t[i]-at.b[i])*(.5+.5*Math.sin(f+s*V*i/(N-1)));i?g.lineTo(at.x[i],y):g.moveTo(at.x[i],y)}g.stroke()}
+  const c=fim/w*(N-1),a=Math.floor(c),y=at.t[a]+(at.t[a+1]-at.t[a])*(c-a);
+  g.globalAlpha=1;g.strokeStyle=g.fillStyle=alvo.verde;g.lineWidth=2.5;g.beginPath();g.moveTo(at.x[0],at.t[0]);for(let i=1;i<=a;i++)g.lineTo(at.x[i],at.t[i]);g.lineTo(fim,y);g.stroke();
+  g.beginPath();g.arc(fim,y,5,0,7);g.fill()}
+ function pinta(){g.clearRect(0,0,w,h);if(!at||!alvo)return;if(alvo.trama){trama();return}const T=tinta();
   const ab=alvo.aberta,Z=ab?16:alvo.fios,F=Z||8+(MAX-8)*at.q,voltas=(2+3*at.q)*Math.PI*2;g.lineJoin='round';g.lineWidth=1;
   for(let k=0;k<F;k++){const s=k%2?1:-1,f=(ab?(k>>1)*Math.PI/2+(k>7?Math.PI/4:0):Z?(k>>1)*Math.PI*4/Z:k*2.39996)+fase*s;g.globalAlpha=Math.min(1,F-k,ab&&k>7?at.q*1.8:1)*alvo.alfa;g.strokeStyle=alvo.cores[k%alvo.cores.length];g.beginPath();
    for(let i=0;i<N;i++){const y=at.b[i]+(at.t[i]-at.b[i])*(.5+.5*Math.sin(f+s*voltas*i/(N-1)));i?g.lineTo(at.x[i],y):g.moveTo(at.x[i],y)}g.stroke()}
@@ -1464,10 +1462,10 @@ const gb=(k,t)=>`<button type="button" class="gb" data-g="${k}">${t||k}</button>
 // quando o valor manual foi digitado
 function idade(it){if(it.qtd&&!it.hoje)return{t:'sem preço de hoje',velho:true};if(!it.atualEm)return{t:'informado por você',velho:true};const n=Math.max(0,dias(pd(it.atualEm),hoje()));
  return{t:'informado por você '+(n===0?'hoje':n===1?'ontem':`há ${n} dias`),velho:n>30}}
-// malha decorativa das boas-vindas: poucos fios, para ficar aberta; menos ainda quando a faixa é baixa
-fios($('hMalha'),(w,h,N)=>{const e={x:[],b:[],t:[]},[a,b,z]=h<200?[.34,.6,.92]:[.74,.79,.7]; // onde começa (topo e base) e onde a base termina
- for(let i=0;i<N;i++){const u=i/(N-1),c=u**1.6;e.x.push(w*u);e.t.push(h*a*(1-c)+3*c);e.b.push(h*b*(1-c)+h*z*c)}
- return{...e,tubo:true,espiral:tinta().verde,q:h<100?.15:.3,fios:h<100?20:h<200?24:32,cores:tinta().malha}})();
+// malha decorativa das boas-vindas: nasce fina à esquerda e se abre até a direita
+fios($('hMalha'),(w,h,N)=>{const e={x:[],b:[],t:[]};
+ for(let i=0;i<N;i++){const u=i/(N-1);e.x.push(w*u);e.b.push(h*(.92-.1*u));e.t.push(h*(.78-.71*u**1.5))}
+ return{...e,trama:true,verde:tinta().verde,q:1,fios:26,alfa:.62,cores:tinta().malha}})();
 // quanto vira guardando todo mês, com as linhas do rendimento
 let gMes=Math.min(3000,Math.max(100,+S.sim.gMes||500)),gAnos=[5,10,15].includes(S.sim.gAnos)?S.sim.gAnos:15,gR=null;
 const homeLin=fios($('gLin'),(w,h,N)=>{if(!gR)return null;
